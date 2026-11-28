@@ -19,4 +19,6 @@ bool initEcran(int reglage = 0);
 void afficher();
 // Ne recopie que les lignes y0 à y1 (animation). Retombe sur une copie complète tant
 // que les deux images de l'écran ne contiennent pas encore la même page.
-void afficherLignes(int y0, int y1);  // copie le canevas à l'écran, au prochain changement d'image
+void afficherLignes(int y0, int y1);
+// Ne recopie qu'un rectangle (compte à rebours). Même règle que afficherLignes.
+void afficherZone(int x0, int y0, int x1, int y1);  // copie le canevas à l'écran, au prochain changement d'image

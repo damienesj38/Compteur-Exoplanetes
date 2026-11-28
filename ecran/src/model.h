@@ -43,6 +43,13 @@ struct ExoRecente {
     int distanceAl = -1;   // années-lumière
 };
 
+constexpr int NB_VIDEOS = 9;
+
+struct Video {
+    std::string id, titre, date;  // date AAAA-MM-JJ
+    int vues = -1;
+};
+
 struct Station {
     std::string nom;
     int equipage = 0;
@@ -65,6 +72,9 @@ struct DonneesCompteur {
     ExoRecente exoRecentes[NB_EXO_RECENTES];
     int nbExoRecentes = 0;
     std::string exoSource;
+    std::string chaineYoutube, urlChaine;  // urlChaine : page des vidéos (lien du QR code)
+    Video videos[NB_VIDEOS];
+    int nbVideos = 0;
     Lancement lancements[NB_LANCEMENTS];
     int nbLancements = 0;
     int espaceTotal = VALEUR_ABSENTE;   // humains dans l'espace (stations habitées)

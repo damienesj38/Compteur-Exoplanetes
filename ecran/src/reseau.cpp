@@ -97,6 +97,19 @@ bool lireDonneesCompteur(DonneesCompteur& d) {
     n.chiffreTexte = chaine(c["texte"]);
     n.chiffreExplication = chaine(c["explication"]);
 
+    JsonObjectConst yt = doc["youtube"];
+    n.chaineYoutube = chaine(yt["chaine"]);
+    n.urlChaine = chaine(yt["page"]);
+    if (n.urlChaine.empty()) n.urlChaine = chaine(yt["url"]);
+    for (JsonObjectConst v : yt["videos"].as<JsonArrayConst>()) {
+        if (n.nbVideos >= NB_VIDEOS) break;
+        Video& x = n.videos[n.nbVideos++];
+        x.id = chaine(v["id"]);
+        x.titre = chaine(v["titre"]);
+        x.date = chaine(v["date"]);
+        x.vues = v["vues"] | -1;
+    }
+
     JsonObjectConst er = doc["exo_recentes"];
     n.exoSource = chaine(er["source"]);
     for (JsonObjectConst p : er["liste"].as<JsonArrayConst>()) {

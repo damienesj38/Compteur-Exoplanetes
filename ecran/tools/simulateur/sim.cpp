@@ -12,6 +12,24 @@
 #include "../../src/pages.h"
 #include "../../src/fiches.h"
 #include "../../src/dessins.h"
+#include "../../src/miniatures.h"
+
+// Version simulateur : miniatures lues dans tools/simulateur/miniatures/<id>.jpg
+const Miniature* miniature(const std::string& id) {
+    static Miniature cache[NB_VIDEOS];
+    for (Miniature& m : cache) if (m.jpg && m.id == id) return &m;
+    for (Miniature& m : cache) {
+        if (m.jpg) continue;
+        FILE* f = fopen(("miniatures/" + id + ".jpg").c_str(), "rb");
+        if (!f) return nullptr;
+        m.jpg = new uint8_t[80000];
+        m.taille = fread(m.jpg, 1, 80000, f);
+        fclose(f);
+        m.id = id;
+        return &m;
+    }
+    return nullptr;
+}
 #include "../../src/polices.h"
 
 static void enregistrer(lgfx::LGFX_Sprite& s, const char* nom) {
@@ -163,6 +181,24 @@ int main() {
     }
     ficheChiffre(c, d);
     enregistrer(c, "fiche_chiffre");
+    {   // Vidéos : titres et miniatures repris de la page de la chaîne (capture du 28/11/2026)
+        const char* t[] = {"ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
+                           "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l'Univers !",
+                           "Il découvre une forme géométrique sur Saturne. L'interview de l'astronome amateur Jean-Paul Oger",
+                           "ECLIPSE 2026 : Les Mythes et Légendes avec l'astrophysicienne Yaël Nazé",
+                           "On observe Jupiter depuis Paris avec l'un des meilleurs astrophotographes au monde",
+                           "Explor'Espace 2025 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
+                           "De pilote de chasse à astronaute français : l'incroyable parcours de Philippe Perrin",
+                           "On prend la voie lactée en photo avec Aurélien Fontenoy",
+                           "On observe Jupiter avec l'humoriste Gérémy Crédeville au Festival de l'Alpe d'Huez 2025"};
+        for (int i = 0; i < 9; ++i) {
+            Video& v = d.videos[d.nbVideos++];
+            v.id = "v" + std::to_string(i); v.titre = t[i];
+        }
+        d.urlChaine = "https://www.youtube.com/@Escalesouslesetoiles/videos";
+        ficheYoutube(c, d);
+        enregistrer(c, "fiche_youtube");
+    }
 
     pageAccueil(c, d, m, r, maintenant, e);
     enregistrer(c, "page1_accueil");

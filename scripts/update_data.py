@@ -7,6 +7,7 @@ Sources :
   - exoplanet.eu (compteur de l'Observatoire de Paris), avec la page d'accueil en secours
   - Launch Library 2 (The Space Devs) pour les prochains lancements et les stations habitées
   - NOAA SWPC pour l'indice géomagnétique Kp (aurores)
+  - le flux RSS public de la chaîne YouTube indiquée dans config/reglages.json
   - le service TAP d'exoplanet.eu pour les dernières planètes ajoutées au catalogue,
     avec le NASA Exoplanet Archive en secours
   - JPL Horizons pour les distances du chiffre du jour
@@ -45,6 +46,7 @@ REQ_TAP_EXO = "SELECT TOP 60 * FROM exoplanet.epn_core ORDER BY creation_date DE
 URL_TAP_NASA = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 REQ_TAP_NASA = ("select top 20 pl_name,hostname,discoverymethod,disc_year,pl_bmassj,pl_radj,pl_orbper,sy_dist,"
                 "disc_pubdate from pscomppars where disc_pubdate is not null order by disc_pubdate desc, pl_name")
+URL_FLUX_YOUTUBE = "https://www.youtube.com/feeds/videos.xml?channel_id={}"
 URL_KP = "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json"
 
 UA = "compteur-exoplanetes/1.0 (projet perso, ecran ESP32)"
@@ -510,6 +512,68 @@ def lire_exo_recentes(alertes: list[str]) -> tuple[list[dict], str] | None:
     return None
 
 
+# --------------------------------------------------------------------------- YouTube
+
+def id_chaine_youtube(chaine: str, etat: dict) -> str:
+    """Accepte un identifiant « UC… », une adresse de chaîne ou un pseudo « @… »."""
+    chaine = (chaine or "").strip()
+    m = re.search(r"(UC[\w-]{22})", chaine)
+    if m:
+        return m.group(1)
+    if not chaine:
+        raise ValueError("aucune chaîne indiquée")
+    cache = etat.get("youtube_id") or {}
+    if cache.get("pour") == chaine:
+        return cache["id"]
+    url = chaine if chaine.startswith("http") else "https://www.youtube.com/" + (chaine if chaine.startswith("@") else "@" + chaine)
+    page = telecharger(url)
+    m = (re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', page)
+         or re.search(r'"(?:channelId|externalId)":"(UC[\w-]{22})"', page))
+    if not m:
+        raise ValueError("identifiant de chaîne introuvable")
+    etat["youtube_id"] = {"pour": chaine, "id": m.group(1)}
+    return m.group(1)
+
+
+def page_videos(chaine: str, cid: str) -> str:
+    """Lien du QR code : la page « Vidéos » de la chaîne."""
+    chaine = chaine.strip().rstrip("/")
+    if chaine.startswith("@"):
+        chaine = "https://www.youtube.com/" + chaine
+    if not chaine.startswith("http"):
+        chaine = "https://www.youtube.com/channel/" + cid
+    for fin in ("/videos", "/featured", "/streams", "/shorts"):
+        if chaine.endswith(fin):
+            chaine = chaine[: -len(fin)]
+    return chaine + "/videos"
+
+
+def analyser_flux_youtube(source: str, nombre: int = 8, avec_shorts: bool = False) -> dict:
+    import xml.etree.ElementTree as ET
+    ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+          "media": "http://search.yahoo.com/mrss/"}
+    racine = ET.fromstring(source)
+    videos = []
+    for e in racine.findall("a:entry", ns):
+        vid = e.findtext("yt:videoId", default="", namespaces=ns)
+        lien = (e.find("a:link", ns).get("href") if e.find("a:link", ns) is not None else "") or ""
+        if not vid or ("/shorts/" in lien and not avec_shorts):
+            continue
+        stats = e.find("media:group/media:community/media:statistics", ns)
+        vues = None
+        if stats is not None and (stats.get("views") or "").isdigit():
+            vues = int(stats.get("views"))
+        videos.append({"id": vid, "titre": html.unescape(e.findtext("a:title", default="", namespaces=ns)).strip(),
+                       "date": e.findtext("a:published", default="", namespaces=ns)[:10], "vues": vues,
+                       "court": "/shorts/" in lien})
+        if len(videos) >= nombre:
+            break
+    auteur = racine.find("a:author", ns)
+    return {"chaine": auteur.findtext("a:name", default="", namespaces=ns) if auteur is not None else "",
+            "url": auteur.findtext("a:uri", default="", namespaces=ns) if auteur is not None else "",
+            "videos": videos}
+
+
 def analyser_kp(source: str, maintenant: dt.datetime) -> dict:
     """Indice Kp (NOAA) : dernière valeur mesurée ou estimée, et maximum prévu sur 24 h."""
     lignes = json.loads(source)
@@ -732,7 +796,21 @@ def main() -> int:
             etat["exo_recentes"], etat["exo_recentes_source"] = r
             etat["exo_recentes_le"] = le
 
-    # 5. Chiffre du jour
+    # 5. Vidéos YouTube de la chaîne (toutes les 3 heures)
+    reg_yt = reglages.get("youtube", {})
+    if reg_yt.get("chaine"):
+        dernier = etat.get("youtube_le")
+        if not dernier or maintenant - dt.datetime.fromisoformat(dernier.replace("Z", "+00:00")) > dt.timedelta(hours=3):
+            try:
+                cid = id_chaine_youtube(reg_yt["chaine"], etat)
+                etat["youtube"] = analyser_flux_youtube(telecharger(URL_FLUX_YOUTUBE.format(cid)),
+                                                        reg_yt.get("nombre", 9), reg_yt.get("avec_shorts", False))
+                etat["youtube"]["page"] = page_videos(reg_yt["chaine"], cid)
+                etat["youtube_le"] = le
+            except Exception as e:  # noqa: BLE001
+                alertes.append(f"YouTube : {e}")
+
+    # 6. Chiffre du jour
     chiffre = choisir_chiffre(etat, items, jour, reglages.get("chiffre_du_jour", {"ecart_minimum_jours": 40}),
                               total, alertes)
 
@@ -744,6 +822,7 @@ def main() -> int:
         "lancements": lancements,
         "espace": etat.get("espace"),
         "kp": etat.get("kp"),
+        "youtube": etat.get("youtube"),
         "exo_recentes": {"source": etat.get("exo_recentes_source"), "liste": etat.get("exo_recentes") or []},
         "firmware": reglages.get("firmware", {"version": "0.0.0", "url": ""}),
         "alertes": alertes,

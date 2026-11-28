@@ -24,6 +24,7 @@
 #include "ecran.h"
 #include "fiches.h"
 #include "maj.h"
+#include "miniatures.h"
 #include "pages.h"
 #include "panel_mcu.h"
 #include "polices.h"
@@ -40,6 +41,8 @@ EtatEcran etat;
 PrefsUtilisateur pu;
 int affichageAuDemarrage = 0;
 int imageAnim = 0;
+uint32_t tMiniature = 0;
+time_t derniereSeconde = 0;
 uint32_t tAnim = 0;
 uint32_t tReveil = 0;           // écran rallumé un instant la nuit (luminosité 0)
 bool reveilActif = false;
@@ -92,6 +95,7 @@ void dessiner() {
     else if (etat.vue == 4) ficheAstronautes(canevas, donnees);
     else if (etat.vue == 5) ficheExoplanetes(canevas, donnees);
     else if (etat.vue == 6) ficheChiffre(canevas, donnees);
+    else if (etat.vue == 7) ficheYoutube(canevas, donnees);
     else if (etat.page == 0) pageAccueil(canevas, donnees, meteo, reglages, maintenant, etat);
     else if (etat.page == 1) pageCompteur(canevas, donnees, meteo, maintenant, etat);
     else pageMeteo(canevas, meteo, reglages, maintenant);
@@ -355,6 +359,11 @@ void taches() {
         tDonnees = t;
         majDonnees();
     }
+    // Miniatures YouTube : une à la fois, pour ne jamais bloquer l'écran longtemps
+    if (t - tMiniature > 3000) {
+        tMiniature = t;
+        if (majUneMiniature(donnees) && etat.vue == 7) aRedessiner = true;
+    }
     if (!std::isnan(reglages.lat)) {
         if (premiereMeteo || t - tMeteo > (meteo.ok ? INTERVALLE_METEO : NOUVEL_ESSAI)) {
             premiereMeteo = false;
@@ -456,7 +465,7 @@ void gestes() {
         return;
     }
     if (appuiCourt && etat.page == 0) {
-        const int f = zoneFicheAccueil(xDernier, yDernier);
+        const int f = zoneFicheAccueil(xDernier, yDernier, etat.logo);
         if (f) {
             etat.vue = f;
             imageAnim = 0;
@@ -539,8 +548,21 @@ void loop() {
         aRedessiner = true;
         reglerLuminosite();
     }
+    const bool ecranEteint = heureCalme(maintenant) && pu.lumNuit == 0 && !reveilActif;
     if (aRedessiner && !doigtPose) {
         dessiner();
+        derniereSeconde = maintenant;
+    } else if (maintenant != derniereSeconde && !doigtPose && !menuReinit && !etat.reglages && !etat.alerte &&
+               !ecranEteint && ((etat.page == 0 && etat.vue == 0) || etat.vue == 2)) {
+        // Compte à rebours du prochain lancement, à la seconde : seule sa zone est recopiée.
+        derniereSeconde = maintenant;
+        if (etat.vue == 2) {
+            ficheLancements(canevas, donnees, meteo, maintenant);
+            afficherZone(ZONE_REBOURS_X0, ZONE_REBOURS_Y0, ZONE_REBOURS_X1, ZONE_REBOURS_Y1);
+        } else {
+            blocLancement(canevas, donnees, meteo, maintenant);
+            afficherZone(ZONE_LANCEMENT_X0, ZONE_LANCEMENT_Y0, ZONE_LANCEMENT_X1, ZONE_LANCEMENT_Y1);
+        }
     } else if (etat.vue == 3 && !etat.reglages && !menuReinit && !doigtPose && t - tAnim > 250) {
         // Aurore animée : seul le paysage est redessiné et recopié.
         tAnim = t;

@@ -449,3 +449,38 @@ void iconeEngrenage(Canevas& c, int cx, int cy, uint32_t col, uint32_t fond) {
     c.fillSmoothCircle(cx, cy, 8, C(col));
     c.fillSmoothCircle(cx, cy, 3.5f, C(fond));
 }
+
+int compteRebours(Canevas& c, long s, int x, int y, int largeurMax, int hauteur, uint32_t col) {
+    if (s < 0) s = 0;
+    const long j = s / 86400;
+    char hms[16], jj[8];
+    snprintf(hms, sizeof hms, "%02ld:%02ld:%02ld", (s % 86400) / 3600, (s % 3600) / 60, s % 60);
+    snprintf(jj, sizeof jj, "%ld", j);
+    // Mesure à la taille nominale, puis réduction si besoin
+    int H = hauteur, W = hauteur * 6 / 11, E = std::max(3, hauteur / 7);
+    const Police pj = hauteur >= 40 ? B18 : B15;
+    c.setFont(police(pj));
+    const int lj = c.textWidth("J");
+    auto largeur = [&](int w, int h, int e) {
+        int l = segments(c, hms, 0, 0, w, h, e, 0, true, true, false);
+        if (j > 0) l += segments(c, jj, 0, 0, w, h, e, 0, true, true, false) + 6 + lj + 12;
+        return l;
+    };
+    int l = largeur(W, H, E);
+    if (l > largeurMax) {
+        const float k = static_cast<float>(largeurMax) / l;
+        W = std::max(8, static_cast<int>(W * k));
+        H = std::max(14, static_cast<int>(H * k));
+        E = std::max(2, static_cast<int>(E * k));
+        l = largeur(W, H, E);
+    }
+    int xx = x;
+    const int yy = y + (hauteur - H);
+    if (j > 0) {
+        xx += segments(c, jj, xx, yy, W, H, E, col);
+        texte(c, "J", xx + 6, yy + H - 18, pj, melange(col, 0xFFFFFF, 0.4f));
+        xx += 6 + lj + 12;
+    }
+    segments(c, hms, xx, yy, W, H, E, col);
+    return l;
+}

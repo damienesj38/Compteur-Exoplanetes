@@ -229,3 +229,35 @@ class EquipagesEtExoplanetes(unittest.TestCase):
         self.assertEqual(u.type_exo(1.0, 1.1, 3.0), "jupiter_chaud")
         self.assertTrue(u.decrire_exo(1.0, 1.1, 3.0).startswith("Jupiter chaud, géante gazeuse"))
         self.assertTrue(l[0]["description"].startswith("Planète brûlante de la taille de la Terre"))
+
+
+class YouTube(unittest.TestCase):
+    FLUX = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <title>Escale</title><author><name>Escale sous les étoiles</name><uri>https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv</uri></author>
+ <entry><yt:videoId>AAAAAAAAAAA</yt:videoId><title>Les m&#233;t&#233;orites</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=AAAAAAAAAAA"/><published>2026-11-20T18:00:00+00:00</published>
+  <media:group><media:community><media:statistics views="1234"/></media:community></media:group></entry>
+ <entry><yt:videoId>BBBBBBBBBBB</yt:videoId><title>Un court</title>
+  <link rel="alternate" href="https://www.youtube.com/shorts/BBBBBBBBBBB"/><published>2026-11-19T18:00:00+00:00</published></entry>
+</feed>"""
+
+    def test_flux(self):
+        r = u.analyser_flux_youtube(self.FLUX)
+        self.assertEqual(r["chaine"], "Escale sous les étoiles")
+        self.assertEqual(len(r["videos"]), 1)
+        self.assertEqual(r["videos"][0]["titre"], "Les météorites")
+        self.assertEqual(r["videos"][0]["vues"], 1234)
+        self.assertEqual(r["videos"][0]["date"], "2026-11-20")
+        self.assertEqual(len(u.analyser_flux_youtube(self.FLUX, avec_shorts=True)["videos"]), 2)
+
+    def test_id_chaine(self):
+        self.assertEqual(u.id_chaine_youtube("https://www.youtube.com/channel/UCabcdefghijklmnopqrstuv", {}),
+                         "UCabcdefghijklmnopqrstuv")
+        etat = {"youtube_id": {"pour": "@escale", "id": "UC1234567890123456789012"}}
+        self.assertEqual(u.id_chaine_youtube("@escale", etat), "UC1234567890123456789012")
+
+    def test_page_videos(self):
+        self.assertEqual(u.page_videos("https://www.youtube.com/@Escalesouslesetoiles/videos", "UCx"),
+                         "https://www.youtube.com/@Escalesouslesetoiles/videos")
+        self.assertEqual(u.page_videos("@Escale", "UCx"), "https://www.youtube.com/@Escale/videos")

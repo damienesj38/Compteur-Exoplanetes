@@ -128,7 +128,7 @@ bool initEcran(int n) {
 
 static int imagesIdentiques = 0;
 
-static void copierEtBasculer(int y0, int y1);
+static void copierEtBasculer(int y0, int y1, int x0 = 0, int x1 = L);
 
 void afficher() {
     imagesIdentiques = 1;
@@ -144,7 +144,16 @@ void afficherLignes(int y0, int y1) {
     }
 }
 
-static void copierEtBasculer(int y0, int y1) {
+void afficherZone(int x0, int y0, int x1, int y1) {
+    if (imagesIdentiques < 2) {
+        ++imagesIdentiques;
+        copierEtBasculer(0, H);
+    } else {
+        copierEtBasculer(std::max(0, y0), std::min(H, y1), std::max(0, x0) & ~1, std::min(L, (x1 + 1) & ~1));
+    }
+}
+
+static void copierEtBasculer(int y0, int y1, int x0, int x1) {
     if (!panneau) return;
     const int arriere = 1 - imageAffichee;
     // Le canevas LovyanGFX range ses pixels RGB565 octets inversés : on les remet
@@ -153,12 +162,14 @@ static void copierEtBasculer(int y0, int y1) {
     uint32_t* dst = reinterpret_cast<uint32_t*>(images[arriere]);
     // Copie par tranches de 40 lignes, avec une courte pause entre chacune, pour ne
     // pas monopoliser la PSRAM pendant que l'écran lit l'image affichée.
-    constexpr int TRANCHE = L * 40 / 2;
-    for (int debut = y0 * L / 2; debut < y1 * L / 2; debut += TRANCHE) {
-        const int fin = std::min(debut + TRANCHE, y1 * L / 2);
-        for (int i = debut; i < fin; ++i) {
-            const uint32_t x = src[i];
-            dst[i] = ((x & 0x00FF00FFu) << 8) | ((x >> 8) & 0x00FF00FFu);
+    for (int yt = y0; yt < y1; yt += 40) {
+        const int yf = std::min(yt + 40, y1);
+        for (int y = yt; y < yf; ++y) {
+            const int debut = (y * L + x0) / 2, fin = (y * L + x1) / 2;
+            for (int i = debut; i < fin; ++i) {
+                const uint32_t x = src[i];
+                dst[i] = ((x & 0x00FF00FFu) << 8) | ((x >> 8) & 0x00FF00FFu);
+            }
         }
         vTaskDelay(1);
     }

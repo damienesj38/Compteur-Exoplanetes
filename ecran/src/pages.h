@@ -7,6 +7,9 @@
 #include "model.h"
 #include "rendu.h"
 
+// Case « prochain lancement » de l'accueil, seule (compte à rebours à la seconde).
+constexpr int ZONE_LANCEMENT_X0 = 570, ZONE_LANCEMENT_Y0 = 330, ZONE_LANCEMENT_X1 = 800, ZONE_LANCEMENT_Y1 = 425;
+void blocLancement(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t maintenant);
 void pageAccueil(Canevas& c, const DonneesCompteur& d, const Meteo& m, const Reglages& r, time_t maintenant,
                  const EtatEcran& e);
 void pageCompteur(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t maintenant, const EtatEcran& e);

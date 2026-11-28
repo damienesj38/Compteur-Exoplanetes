@@ -40,6 +40,10 @@ std::string majuscules(const std::string& s);
 int segments(Canevas& c, const std::string& s, int x, int y, int L, int H, int E, uint32_t allume,
              bool fantomes = true, bool halo = true, bool dessiner = true);
 
+// Compte à rebours « 2 J 05:18:42 » (jours seulement s'il en reste), réduit pour tenir dans
+// largeurMax. Renvoie la largeur dessinée.
+int compteRebours(Canevas& c, long secondes, int x, int y, int largeurMax, int hauteur, uint32_t couleur);
+
 // Pictogrammes.
 void picto(Canevas& c, int cx, int cy, int taille, int codeMeteo, int nuages, bool jour);
 void soleil(Canevas& c, int cx, int cy, int r, uint32_t couleur = 0xFFC24A);

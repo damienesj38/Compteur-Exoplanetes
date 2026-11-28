@@ -7,6 +7,7 @@
 #include "astro.h"
 #include "dessins.h"
 #include "logo_escale.h"
+#include "miniatures.h"
 #include "polices.h"
 
 namespace {
@@ -234,16 +235,11 @@ void ficheLancements(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_
         etiquette(c, "PROCHAIN", 54, 91, B15, coul::CORAIL, 2);
         texteLimite(c, la.fuseeComplete.empty() ? la.fusee : la.fuseeComplete, 30, 118, 462, B24, coul::BLANC);
         texteLimite(c, la.mission, 30, 150, 462, S21, coul::CYAN);
-        long s = static_cast<long>(la.net - maintenant);
-        char seg[16];
-        const char* u = "";
-        if (s <= 0) snprintf(seg, sizeof seg, "0:00");
-        else if (s < 100 * 3600L) { snprintf(seg, sizeof seg, "%ld:%02ld", s / 3600, (s % 3600) / 60); u = "H MIN"; }
-        else { snprintf(seg, sizeof seg, "%ld", s / 86400); u = "JOURS"; }
-        const int sw = segments(c, seg, 30, 186, 30, 52, 7, coul::CORAIL);
-        etiquette(c, u, 30 + sw + 12, 224, B12, 0xFFB8A6, 1);
-        texte(c, dateHeure(la.net, dec), 492, 190, B18, coul::BLANC, DROITE);
-        texte(c, la.statut, 492, 218, S16, la.statut == "Feu vert" ? coul::VERT : coul::ORANGE, DROITE);
+        const long s = static_cast<long>(la.net - maintenant);
+        if (s > 0) compteRebours(c, s, 30, 182, 462, 44, coul::CORAIL);
+        else etiquette(c, "DÉCOLLAGE !", 30, 190, B24, coul::ORANGE, 2);
+        texte(c, dateHeure(la.net, dec), 30, 234, S16, coul::BLANC);
+        texte(c, la.statut, 492, 234, S16, la.statut == "Feu vert" ? coul::VERT : coul::ORANGE, DROITE);
         std::string ligne1 = la.operateur;
         std::string ligne2 = la.lieu + (la.pasDeTir.empty() ? "" : " · " + la.pasDeTir);
         std::string ligne3 = la.typeMission + (la.typeMission.empty() || la.orbite.empty() ? "" : " · ") + la.orbite;
@@ -381,4 +377,44 @@ void ficheChiffre(Canevas& c, const DonneesCompteur& d) {
     if (!d.chiffreTexte.empty()) y += texteMultiligne(c, d.chiffreTexte, 60, y, 680, S21, coul::BLANC, 26, 3) + 14;
     if (!d.chiffreExplication.empty())
         texteMultiligne(c, d.chiffreExplication, 60, y, 680, S17, coul::GRIS, 22, (452 - y) / 22);
+}
+
+// ------------------------------------------------------------------ YouTube
+
+void ficheYoutube(Canevas& c, const DonneesCompteur& d) {
+    c.fillScreen(C(coul::FOND));
+    logoEscale(c, 24, 10, 0xE6EAF2, coul::FOND);
+    c.drawFastHLine(0, 63, 800, C(coul::LIGNE));
+    boutonRetour(c);
+    c.fillSmoothRoundRect(222, 22, 34, 24, 7, C(0xFF0033));
+    c.fillTriangle(234, 28, 234, 40, 245, 34, C(0xFFFFFF));
+    if (d.nbVideos == 0) {
+        texte(c, "Aucune émission pour le moment", 400, 200, S21, coul::GRIS, CENTRE);
+        texteMultiligne(c, "Indique l'adresse de la chaîne dans config/reglages.json (rubrique youtube) sur GitHub.", 120,
+                        236, 560, S16, coul::GRIS_FONCE, 20, 2);
+        return;
+    }
+    // Mosaïque 3 × 3 des dernières émissions
+    constexpr int MW = 182, MH = 102, PX = 192, PY = 128, X0 = 12, Y0 = 72;
+    for (int i = 0; i < std::min(d.nbVideos, 9); ++i) {
+        const Video& v = d.videos[i];
+        const int x = X0 + (i % 3) * PX, y = Y0 + (i / 3) * PY;
+        const Miniature* m = miniature(v.id);
+        if (m) {
+            c.drawJpg(m->jpg, m->taille, x, y, MW, MH, 0, 0, MW / 320.0f, MH / 180.0f);
+        } else {
+            c.fillRect(x, y, MW, MH, C(0x1A2436));
+            texteMultiligne(c, v.titre, x + 8, y + 8, MW - 16, S14, coul::GRIS, 17, 5);
+        }
+        c.drawRect(x, y, MW, MH, C(0x2A3446));
+        texteLimite(c, v.titre, x, y + MH + 4, MW, S14, 0xD6DCE6);
+    }
+    // QR code vers la page des vidéos de la chaîne
+    c.drawFastVLine(590, 72, 396, C(coul::LIGNE));
+    const std::string url = d.urlChaine.empty() ? std::string("https://www.youtube.com") : d.urlChaine;
+    c.fillSmoothRoundRect(606, 96, 178, 178, 10, C(0xFFFFFF));
+    c.qrcode(url.c_str(), 615, 105, 160, 3);
+    texte(c, "Toutes nos émissions", 695, 292, S17, coul::BLANC, CENTRE);
+    texteMultiligne(c, "Scanne le code avec ton téléphone pour ouvrir la chaîne YouTube.", 606, 320, 178, S14,
+                    coul::GRIS, 17, 4);
 }

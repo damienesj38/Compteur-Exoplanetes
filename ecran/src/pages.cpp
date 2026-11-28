@@ -229,7 +229,13 @@ void pageAccueil(Canevas& c, const DonneesCompteur& d, const Meteo& m, const Reg
     pointsPage(c, 400, 456, 0);
     iconeEngrenage(c, ENGRENAGE_X, ENGRENAGE_Y, coul::GRIS_FONCE, coul::FOND);
 
-    // --- Prochain lancement
+    blocLancement(c, d, m, maintenant);
+}
+
+void blocLancement(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t maintenant) {
+    // --- Prochain lancement (redessiné seul chaque seconde pour le compte à rebours)
+    const int dec = m.decalageUtc;
+    c.fillRect(570, 330, 230, 150, C(coul::FOND));
     iconeFusee(c, 588, 344, coul::CORAIL);
     etiquette(c, "PROCHAIN LANCEMENT", 612, 347, B15, coul::CORAIL, 1);
     const Lancement* la = prochainLancement(d, maintenant);
@@ -240,21 +246,7 @@ void pageAccueil(Canevas& c, const DonneesCompteur& d, const Meteo& m, const Reg
         if (s <= 0) {
             etiquette(c, "DÉCOLLAGE !", 588, 382, B24, coul::ORANGE, 2);
         } else {
-            char seg[16];
-            const char* u1;
-            const char* u2;
-            if (s < 100 * 3600L) {
-                snprintf(seg, sizeof seg, "%ld:%02ld", s / 3600, (s % 3600) / 60);
-                u1 = "H";
-                u2 = "MIN";
-            } else {
-                snprintf(seg, sizeof seg, "%ld", s / 86400);
-                u1 = "JOURS";
-                u2 = "";
-            }
-            int sw = segments(c, seg, 588, 375, 26, 44, 6, coul::CORAIL);
-            etiquette(c, u1, 588 + sw + 10, *u2 ? 388 : 398, B12, 0xFFB8A6, 1);
-            if (*u2) etiquette(c, u2, 588 + sw + 10, 402, B12, 0xFFB8A6, 1);
+            compteRebours(c, s, 588, 376, 196, 40, coul::CORAIL);
         }
         std::string nom = la->fusee + " · " + la->mission;
         texteLimite(c, nom, 588, 428, 196, S16, coul::BLANC);
@@ -265,6 +257,7 @@ void pageAccueil(Canevas& c, const DonneesCompteur& d, const Meteo& m, const Reg
         texteLimite(c, lieu, 588, 450, 196, S14, coul::GRIS);
     }
 }
+
 
 // ============================================================== page 2 : compteur
 
