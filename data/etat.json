@@ -24,6 +24,7 @@
    "lieu": "Taiyuan Satellite Launch Center, People's Republic of China",
    "lieu_court": "Taiyuan",
    "pays": "CHN",
+   "pays2": "CN",
    "type_mission": "",
    "orbite": "Unknown",
    "description_en": "Details TBD."
@@ -41,6 +42,7 @@
    "lieu": "Vandenberg SFB, CA, USA",
    "lieu_court": "Vandenberg",
    "pays": "USA",
+   "pays2": "US",
    "type_mission": "Mission gouvernementale",
    "orbite": "Orbite basse",
    "description_en": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches."
@@ -58,6 +60,7 @@
    "lieu": "Cape Canaveral SFS, FL, USA",
    "lieu_court": "Cap Canaveral",
    "pays": "USA",
+   "pays2": "US",
    "type_mission": "Ravitaillement",
    "orbite": "Orbite basse",
    "description_en": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA."
@@ -75,6 +78,7 @@
    "lieu": "Haiyang Oriental Spaceport",
    "lieu_court": "Haiyang Oriental Spaceport",
    "pays": "CHN",
+   "pays2": "CN",
    "type_mission": "",
    "orbite": "Unknown",
    "description_en": "Details TBD."
@@ -92,6 +96,7 @@
    "lieu": "Jiuquan Satellite Launch Center, People's Republic of China",
    "lieu_court": "Jiuquan",
    "pays": "CHN",
+   "pays2": "CN",
    "type_mission": "",
    "orbite": "Unknown",
    "description_en": "Details TBD."
@@ -239,7 +244,7 @@
     "equipage": 6
    }
   ],
-  "le": "2026-11-28T17:27:57Z"
+  "le": "2026-11-28T17:32:00Z"
  },
  "kp": {
   "actuel": 2.67,
