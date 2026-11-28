@@ -30,6 +30,7 @@ const Miniature* miniature(const std::string& id) {
     }
     return nullptr;
 }
+void etatMiniatures(int& ok, int& echecs) { ok = 9; echecs = 0; }
 #include "../../src/polices.h"
 
 static void enregistrer(lgfx::LGFX_Sprite& s, const char* nom) {
@@ -226,6 +227,8 @@ int main() {
     }
     ecranReinitialisation(c);
     enregistrer(c, "ecran_reinitialisation");
+    ecranSaisieVille(c, "Saint-Martin-d'Hères", "Ville actuelle : Ville non définie. Tape le nom de la nouvelle, puis Valider.", coul::GRIS);
+    enregistrer(c, "saisie_ville");
     ecranMiseAJour(c, 42, "1.0.1");
     enregistrer(c, "ecran_mise_a_jour");
     // Cas limites : données absentes

@@ -261,3 +261,29 @@ class YouTube(unittest.TestCase):
         self.assertEqual(u.page_videos("https://www.youtube.com/@Escalesouslesetoiles/videos", "UCx"),
                          "https://www.youtube.com/@Escalesouslesetoiles/videos")
         self.assertEqual(u.page_videos("@Escale", "UCx"), "https://www.youtube.com/@Escale/videos")
+
+    def test_miniatures(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow absent")
+        import io, tempfile
+        tampon = io.BytesIO()
+        Image.new("RGB", (320, 180), (200, 30, 30)).save(tampon, "JPEG", progressive=True)
+        anciens = (u.MINIATURES, u.telecharger_binaire)
+        with tempfile.TemporaryDirectory() as d:
+            u.MINIATURES = Path(d)
+            (Path(d) / "vieille.jpg").write_bytes(b"x")
+            u.telecharger_binaire = lambda url: tampon.getvalue()
+            try:
+                videos = [{"id": "AAAAAAAAAAA"}]
+                alertes = []
+                u.preparer_miniatures(videos, alertes)
+                self.assertEqual(alertes, [])
+                self.assertEqual(videos[0]["miniature"], "miniatures/AAAAAAAAAAA.jpg")
+                im = Image.open(Path(d) / "AAAAAAAAAAA.jpg")
+                self.assertEqual(im.size, (182, 102))
+                self.assertFalse(im.info.get("progressive") or im.info.get("progression"))
+                self.assertFalse((Path(d) / "vieille.jpg").exists())
+            finally:
+                u.MINIATURES, u.telecharger_binaire = anciens

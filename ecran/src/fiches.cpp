@@ -400,9 +400,13 @@ void ficheYoutube(Canevas& c, const DonneesCompteur& d) {
         const Video& v = d.videos[i];
         const int x = X0 + (i % 3) * PX, y = Y0 + (i / 3) * PY;
         const Miniature* m = miniature(v.id);
-        if (m) {
-            c.drawJpg(m->jpg, m->taille, x, y, MW, MH, 0, 0, MW / 320.0f, MH / 180.0f);
-        } else {
+        bool dessinee = false;
+        if (m && !m->illisible) {
+            dessinee = m->petite ? c.drawJpg(m->jpg, m->taille, x, y, MW, MH)
+                                 : c.drawJpg(m->jpg, m->taille, x, y, MW, MH, 0, 0, MW / 320.0f, MH / 180.0f);
+            if (!dessinee) m->illisible = true;
+        }
+        if (!dessinee) {
             c.fillRect(x, y, MW, MH, C(0x1A2436));
             texteMultiligne(c, v.titre, x + 8, y + 8, MW - 16, S14, coul::GRIS, 17, 5);
         }
@@ -417,4 +421,11 @@ void ficheYoutube(Canevas& c, const DonneesCompteur& d) {
     texte(c, "Toutes nos émissions", 695, 292, S17, coul::BLANC, CENTRE);
     texteMultiligne(c, "Scanne le code avec ton téléphone pour ouvrir la chaîne YouTube.", 606, 320, 178, S14,
                     coul::GRIS, 17, 4);
+    int ok = 0, echecs = 0;
+    etatMiniatures(ok, echecs);
+    if (ok < std::min(d.nbVideos, 9)) {
+        char b[64];
+        snprintf(b, sizeof b, "Miniatures : %d/%d chargées%s", ok, std::min(d.nbVideos, 9), echecs ? " (nouvel essai)" : "");
+        texte(c, b, 695, 452, B12, coul::GRIS_FONCE, CENTRE);
+    }
 }

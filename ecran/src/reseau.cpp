@@ -107,6 +107,7 @@ bool lireDonneesCompteur(DonneesCompteur& d) {
         x.id = chaine(v["id"]);
         x.titre = chaine(v["titre"]);
         x.date = chaine(v["date"]);
+        x.miniature = chaine(v["miniature"]);
         x.vues = v["vues"] | -1;
     }
 

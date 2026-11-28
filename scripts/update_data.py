@@ -41,7 +41,8 @@ URL_LANCEMENTS = "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=12"
 URL_HORIZONS = "https://ssd.jpl.nasa.gov/api/horizons.api"
 URL_STATIONS = "https://ll.thespacedevs.com/2.3.0/space_stations/?status__ids=1&mode=detailed"
 URL_EXPEDITIONS = "https://ll.thespacedevs.com/2.3.0/expeditions/?is_active=true&mode=detailed&limit=10"
-URL_TAP_EXO = "https://voparis-tap-planeto.obspm.fr/tap/sync"
+# Adresse officielle du service TAP d'exoplanet.eu : en http (le serveur ne répond pas en https)
+URL_TAP_EXO = "http://voparis-tap-planeto.obspm.fr/tap/sync"
 REQ_TAP_EXO = "SELECT TOP 60 * FROM exoplanet.epn_core ORDER BY creation_date DESC"
 URL_TAP_NASA = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 REQ_TAP_NASA = ("select top 20 pl_name,hostname,discoverymethod,disc_year,pl_bmassj,pl_radj,pl_orbper,sy_dist,"
@@ -500,8 +501,8 @@ def lire_exo_recentes(alertes: list[str]) -> tuple[list[dict], str] | None:
     essais = [
         (URL_TAP_EXO, {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "json", "QUERY": REQ_TAP_EXO},
          analyser_exo_eu, "exoplanet.eu"),
-        (URL_TAP_EXO, {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv_header", "QUERY": REQ_TAP_EXO},
-         analyser_exo_eu, "exoplanet.eu"),
+        (URL_TAP_EXO, {"REQUEST": "doQuery", "LANG": "ADQL", "RESPONSEFORMAT": "text/csv;header=present",
+                       "QUERY": REQ_TAP_EXO}, analyser_exo_eu, "exoplanet.eu"),
         (URL_TAP_NASA, {"query": REQ_TAP_NASA, "format": "json"}, analyser_exo_nasa, "NASA Exoplanet Archive"),
     ]
     for url, params, analyse, nom in essais:
@@ -546,6 +547,45 @@ def page_videos(chaine: str, cid: str) -> str:
         if chaine.endswith(fin):
             chaine = chaine[: -len(fin)]
     return chaine + "/videos"
+
+
+MINIATURES = RACINE / "docs" / "miniatures"
+MINIATURE_L, MINIATURE_H = 182, 102  # taille exacte affichée par l'écran
+
+
+def telecharger_binaire(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=40) as rep:
+        return rep.read()
+
+
+def preparer_miniatures(videos: list[dict], alertes: list[str]) -> None:
+    """Réduit les miniatures YouTube à la taille de l'écran, en JPEG classique (non progressif),
+    le seul format que sait décoder l'écran. Sans Pillow, l'écran se rabat sur i.ytimg.com."""
+    try:
+        from PIL import Image  # noqa: PLC0415
+    except ImportError:
+        alertes.append("YouTube : Pillow absent, miniatures non préparées")
+        return
+    import io  # noqa: PLC0415
+    MINIATURES.mkdir(parents=True, exist_ok=True)
+    gardees = set()
+    for v in videos:
+        nom = f"{v['id']}.jpg"
+        chemin = MINIATURES / nom
+        try:
+            if not chemin.exists():
+                brut = telecharger_binaire(f"https://i.ytimg.com/vi/{v['id']}/mqdefault.jpg")
+                im = Image.open(io.BytesIO(brut)).convert("RGB")
+                im = im.resize((MINIATURE_L, MINIATURE_H), Image.LANCZOS)
+                im.save(chemin, "JPEG", quality=85, progressive=False, optimize=True)
+            v["miniature"] = f"miniatures/{nom}"
+            gardees.add(nom)
+        except Exception as e:  # noqa: BLE001
+            alertes.append(f"Miniature {v['id']} : {e}")
+    for f in MINIATURES.glob("*.jpg"):
+        if f.name not in gardees:
+            f.unlink()
 
 
 def analyser_flux_youtube(source: str, nombre: int = 8, avec_shorts: bool = False) -> dict:
@@ -790,7 +830,7 @@ def main() -> int:
     # 4. Dernières exoplanètes ajoutées au catalogue (toutes les 6 heures suffisent)
     dernier = etat.get("exo_recentes_le")
     if not dernier or maintenant - dt.datetime.fromisoformat(dernier.replace("Z", "+00:00")) > dt.timedelta(hours=6) \
-            or not etat.get("exo_recentes"):
+            or not etat.get("exo_recentes") or etat.get("exo_recentes_source") != "exoplanet.eu":
         r = lire_exo_recentes(alertes)
         if r:
             etat["exo_recentes"], etat["exo_recentes_source"] = r
@@ -800,12 +840,15 @@ def main() -> int:
     reg_yt = reglages.get("youtube", {})
     if reg_yt.get("chaine"):
         dernier = etat.get("youtube_le")
-        if not dernier or maintenant - dt.datetime.fromisoformat(dernier.replace("Z", "+00:00")) > dt.timedelta(hours=3):
+        sans_miniature = any("miniature" not in v for v in (etat.get("youtube") or {}).get("videos", []))
+        if not dernier or sans_miniature or \
+                maintenant - dt.datetime.fromisoformat(dernier.replace("Z", "+00:00")) > dt.timedelta(hours=3):
             try:
                 cid = id_chaine_youtube(reg_yt["chaine"], etat)
                 etat["youtube"] = analyser_flux_youtube(telecharger(URL_FLUX_YOUTUBE.format(cid)),
                                                         reg_yt.get("nombre", 9), reg_yt.get("avec_shorts", False))
                 etat["youtube"]["page"] = page_videos(reg_yt["chaine"], cid)
+                preparer_miniatures(etat["youtube"]["videos"], alertes)
                 etat["youtube_le"] = le
             except Exception as e:  # noqa: BLE001
                 alertes.append(f"YouTube : {e}")

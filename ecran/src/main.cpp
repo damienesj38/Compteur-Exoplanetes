@@ -41,6 +41,10 @@ EtatEcran etat;
 PrefsUtilisateur pu;
 int affichageAuDemarrage = 0;
 int imageAnim = 0;
+// Saisie de la ville au clavier
+bool saisieVille = false;
+std::string saisie, infoSaisie;
+uint32_t couleurInfo = coul::GRIS;
 uint32_t tMiniature = 0;
 time_t derniereSeconde = 0;
 uint32_t tAnim = 0;
@@ -92,6 +96,7 @@ void dessinerReglages() {
 void dessiner() {
     const time_t maintenant = time(nullptr);
     if (menuReinit) ecranReinitialisation(canevas);
+    else if (saisieVille) ecranSaisieVille(canevas, saisie, infoSaisie, couleurInfo);
     else if (etat.reglages) dessinerReglages();
     else if (etat.vue == 1) ficheLune(canevas, meteo, maintenant);
     else if (etat.vue == 2) ficheLancements(canevas, donnees, meteo, maintenant);
@@ -167,12 +172,82 @@ void fermerReglages() {
     }
 }
 
+// Enlève le dernier caractère UTF-8 de la saisie.
+void effacerCaractere(std::string& s) {
+    while (!s.empty()) {
+        const unsigned char ch = s.back();
+        s.pop_back();
+        if ((ch & 0xC0) != 0x80) break;  // début de caractère atteint
+    }
+}
+
+// Applique un appui sur le clavier de saisie de la ville.
+void toucherClavier(int x, int y) {
+    const char k = toucheClavier(x, y);
+    if (!k) return;
+    aRedessiner = true;
+    if (k == 27) {  // Annuler
+        saisieVille = false;
+        ouvrirReglages();
+        return;
+    }
+    if (k == '\b') {
+        effacerCaractere(saisie);
+        return;
+    }
+    if (k == '\n') {
+        std::string v = saisie;
+        while (!v.empty() && v.back() == ' ') v.pop_back();
+        if (v.empty()) {
+            infoSaisie = "Tape d'abord le nom de ta ville.";
+            couleurInfo = coul::ORANGE;
+            return;
+        }
+        message("Recherche de la ville…", {"« " + v + " »"});
+        Reglages essai = reglages;
+        String trouve;
+        if (geocoder(String(v.c_str()), essai, trouve)) {
+            prefs.putString("ville", v.c_str());
+            prefs.putDouble("lat", essai.lat);
+            prefs.putDouble("lon", essai.lon);
+            prefs.putString("nom", trouve);
+            reglages.lat = essai.lat;
+            reglages.lon = essai.lon;
+            reglages.ville = trouve.c_str();
+            premiereMeteo = premiereAstro = true;  // nouvelle météo dès que possible
+            saisieVille = false;
+            message("Ville enregistrée", {std::string("Météo et ciel pour ") + trouve.c_str() + "."}, coul::VERT);
+            delay(1500);
+            ouvrirReglages();
+        } else {
+            infoSaisie = "« " + v + " » introuvable. Vérifie l'orthographe, ou essaie une ville voisine.";
+            couleurInfo = coul::ORANGE;
+        }
+        return;
+    }
+    if (saisie.size() >= 40) return;
+    // Majuscule en début de mot, minuscules ensuite (« Saint-Martin-d'Hères »)
+    const bool debutMot = saisie.empty() || saisie.back() == ' ' || saisie.back() == '-' || saisie.back() == '\'';
+    if (k >= 1 && k <= 4) saisie += accentClavier(k, !debutMot);
+    else if (k == ' ' && (saisie.empty() || saisie.back() == ' ')) return;  // pas d'espace au début ni double
+    else saisie += debutMot || !isalpha(static_cast<unsigned char>(k)) ? k : static_cast<char>(tolower(k));
+}
+
 // Applique un appui sur la page Réglages.
 void toucherReglages(int x, int y) {
     const int z = zoneReglages(x, y);
     if (z == Z_AUCUNE) return;
     if (z == Z_RETOUR) { fermerReglages(); return; }
     if (z == Z_WIFI) { etat.reglages = false; menuReinit = true; aRedessiner = true; return; }
+    if (z == Z_VILLE) {
+        etat.reglages = false;
+        saisieVille = true;
+        saisie.clear();
+        infoSaisie = "Ville actuelle : " + reglages.ville + ". Tape le nom de la nouvelle, puis Valider.";
+        couleurInfo = coul::GRIS;
+        aRedessiner = true;
+        return;
+    }
     if (z == Z_ROTATION) {
         pu.rotation = !pu.rotation;
         prefs.putBool("rotation", pu.rotation);
@@ -315,7 +390,7 @@ void localiserVille() {
         reglages.ville = trouve.c_str();
     } else {
         message("Ville introuvable", {"Je n'ai pas trouvé « " + std::string(ville.c_str()) + " ».",
-                                      "Appuie 5 secondes sur l'écran pour corriger la ville. En attendant, la météo reste indisponible."},
+                                      "Corrige-la dans Réglages, « Changer de ville ». En attendant, la météo reste indisponible."},
                 coul::ORANGE);
         meteo.ok = false;
         reglages.ville = ville.c_str();
@@ -372,7 +447,7 @@ void taches() {
         majDonnees();
     }
     // Miniatures YouTube : une à la fois, pour ne jamais bloquer l'écran longtemps
-    if (t - tMiniature > 3000) {
+    if (t - tMiniature > 2000) {
         tMiniature = t;
         if (majUneMiniature(donnees) && etat.vue == 7) aRedessiner = true;
     }
@@ -428,10 +503,6 @@ void gestes() {
             message("Réinitialisation…", {"L'écran va redémarrer sur la page de configuration."}, coul::ORANGE);
             WiFiManager wm;
             wm.resetSettings();
-            prefs.remove("ville");
-            prefs.remove("nom");
-            prefs.remove("lat");
-            prefs.remove("lon");
             prefs.remove("wifi_ssid");
             prefs.remove("wifi_mdp");
             delay(1500);
@@ -454,6 +525,10 @@ void gestes() {
     if (reveilActif) tReveil = t;
     if (etat.reglages) {
         if (appuiCourt) toucherReglages(xDernier, yDernier);
+        return;
+    }
+    if (saisieVille) {
+        if (appuiCourt) toucherClavier(xDernier, yDernier);
         return;
     }
     if (etat.alerte) {  // un toucher arrête l'alerte
@@ -543,7 +618,9 @@ void loop() {
         if (t - tAlerte > DUREE_ALERTE) finirAlerte();
     } else if (alerteEnAttente && !heureCalme(maintenant)) {
         demarrerAlerte();
-    } else if ((etat.page != 0 || etat.reglages || etat.vue) && !menuReinit && t - tInteraction > RETOUR_ACCUEIL) {
+    } else if ((etat.page != 0 || etat.reglages || etat.vue || saisieVille) && !menuReinit &&
+               t - tInteraction > RETOUR_ACCUEIL) {
+        saisieVille = false;
         if (etat.reglages) fermerReglages();
         etat.page = 0;
         etat.vue = 0;
@@ -565,7 +642,7 @@ void loop() {
     if (aRedessiner && !doigtPose) {
         dessiner();
         derniereSeconde = maintenant;
-    } else if (maintenant != derniereSeconde && !doigtPose && !menuReinit && !etat.reglages && !etat.alerte &&
+    } else if (maintenant != derniereSeconde && !doigtPose && !menuReinit && !saisieVille && !etat.reglages && !etat.alerte &&
                !ecranEteint && ((etat.page == 0 && etat.vue == 0) || etat.vue == 2)) {
         // Compte à rebours du prochain lancement, à la seconde : seule sa zone est recopiée.
         derniereSeconde = maintenant;

@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <cstring>
 
 #include "astro.h"
 #include "meteo_analyse.h"
@@ -440,8 +441,9 @@ void ecranConfiguration(Canevas& c, const std::string& nomWifi) {
 }
 
 void ecranReinitialisation(Canevas& c) {
-    ecranMessage(c, "Changer de Wi-Fi ou de ville ?",
-                 {"L'écran va oublier ton Wi-Fi et ta ville, puis rouvrir la page de configuration."}, coul::ORANGE);
+    ecranMessage(c, "Changer de Wi-Fi ?",
+                 {"L'écran va oublier ton Wi-Fi et rouvrir la page de configuration. Ta ville est conservée."},
+                 coul::ORANGE);
     c.fillSmoothRoundRect(BOUTON_OUI_X, BOUTON_Y, BOUTON_L, BOUTON_H, 10, C(0x7A3A12));
     texte(c, "Oui", BOUTON_OUI_X + BOUTON_L / 2, BOUTON_Y + 18, B24, coul::BLANC, CENTRE);
     c.fillSmoothRoundRect(BOUTON_NON_X, BOUTON_Y, BOUTON_L, BOUTON_H, 10, C(0x1F3A5C));
@@ -477,6 +479,7 @@ int zoneReglages(int x, int y) {
     }
     if (y >= REG_BAS_Y - 4 && y <= REG_BAS_Y + REG_BAS_H + 4) {
         if (x >= REG_WIFI_X && x <= REG_WIFI_X + REG_WIFI_L) return Z_WIFI;
+        if (x >= REG_VILLE_X && x <= REG_VILLE_X + REG_VILLE_L) return Z_VILLE;
         if (x >= REG_RETOUR_X && x <= REG_RETOUR_X + REG_RETOUR_L) return Z_RETOUR;
     }
     return Z_AUCUNE;
@@ -522,8 +525,68 @@ void ecranReglages(Canevas& c, const PrefsUtilisateur& p, const std::string& nom
     }
     if (redemarrage)
         texte(c, "L'écran redémarrera en quittant les réglages.", 776, 26, S14, coul::ORANGE, DROITE);
-    boutonReglage(c, REG_WIFI_X, REG_BAS_Y, REG_WIFI_L, REG_BAS_H, "Changer de Wi-Fi ou de ville", 0x5A3417, S17);
+    boutonReglage(c, REG_WIFI_X, REG_BAS_Y, REG_WIFI_L, REG_BAS_H, "Changer de Wi-Fi", 0x5A3417, S17);
+    boutonReglage(c, REG_VILLE_X, REG_BAS_Y, REG_VILLE_L, REG_BAS_H, "Changer de ville", 0x1F3A5C, S17);
     boutonReglage(c, REG_RETOUR_X, REG_BAS_Y, REG_RETOUR_L, REG_BAS_H, "Retour", 0x1E6B45, S17);
     texteLimite(c, infos1, 40, 434, 720, S14, coul::GRIS);
     texteLimite(c, infos2, 40, 454, 720, S14, coul::GRIS_FONCE);
+}
+
+// ============================================================== saisie de la ville
+
+namespace {
+const char* const RANGEES[3] = {"AZERTYUIOP", "QSDFGHJKLM", "WXCVBN-'"};
+constexpr int CL_Y0 = 170, CL_H = 54, CL_PAS = 62, CL_L = 70, CL_ESP = 76, CL_X0 = 23;
+const char* const ACCENTS[4] = {"É", "È", "Ê", "Ç"};
+
+// Rangée 4 : « ÉÈÊÇ » (2 octets chacune en UTF-8).
+std::string toucheTexte(int r, int i) { return r < 3 ? std::string(1, RANGEES[r][i]) : ACCENTS[i]; }
+int nbTouches(int r) { return r < 3 ? static_cast<int>(strlen(RANGEES[r])) : 4; }
+}  // namespace
+
+const char* accentClavier(int n, bool minuscule) {
+    static const char* const MIN[4] = {"é", "è", "ê", "ç"};
+    if (n < 1 || n > 4) return "";
+    return minuscule ? MIN[n - 1] : ACCENTS[n - 1];
+}
+
+void ecranSaisieVille(Canevas& c, const std::string& saisie, const std::string& info, uint32_t couleurInfo) {
+    c.fillScreen(C(coul::FOND));
+    etiquette(c, "TA VILLE (POUR LA MÉTÉO)", 24, 20, B18, coul::CYAN, 2);
+    c.fillSmoothRoundRect(24, 62, 752, 54, 8, C(coul::CASE));
+    c.drawRoundRect(24, 62, 752, 54, 8, C(coul::CYAN));
+    texteLimite(c, saisie.empty() ? std::string("ex. Tencin") : saisie + "_", 40, 75, 720, B24,
+                saisie.empty() ? coul::GRIS_FONCE : coul::BLANC);
+    if (!info.empty()) texteLimite(c, info, 24, 132, 752, S16, couleurInfo);
+    for (int r = 0; r < 4; ++r)
+        for (int i = 0; i < nbTouches(r); ++i) {
+            const int x = CL_X0 + i * CL_ESP, y = CL_Y0 + r * CL_PAS;
+            c.fillSmoothRoundRect(x, y, CL_L, CL_H, 8, C(0x1F3A5C));
+            texte(c, toucheTexte(r, i), x + CL_L / 2, y + 15, B24, coul::BLANC, CENTRE);
+        }
+    // Rangée 3 : effacer ; rangée 4 : espace, annuler et valider
+    const int y3 = CL_Y0 + 2 * CL_PAS, y4 = CL_Y0 + 3 * CL_PAS;
+    c.fillSmoothRoundRect(CL_X0 + 8 * CL_ESP, y3, 2 * CL_ESP - 6, CL_H, 8, C(0x5A3417));
+    texte(c, "Effacer", CL_X0 + 9 * CL_ESP - 3, y3 + 17, S17, coul::BLANC, CENTRE);
+    c.fillSmoothRoundRect(CL_X0 + 4 * CL_ESP, y4, 2 * CL_ESP - 6, CL_H, 8, C(0x1F3A5C));
+    texte(c, "Espace", CL_X0 + 5 * CL_ESP - 3, y4 + 17, S17, coul::BLANC, CENTRE);
+    c.fillSmoothRoundRect(CL_X0 + 6 * CL_ESP, y4, 2 * CL_ESP - 6, CL_H, 8, C(0x3A3F4A));
+    texte(c, "Annuler", CL_X0 + 7 * CL_ESP - 3, y4 + 17, S17, coul::BLANC, CENTRE);
+    c.fillSmoothRoundRect(CL_X0 + 8 * CL_ESP, y4, 2 * CL_ESP - 6, CL_H, 8, C(0x1E6B45));
+    texte(c, "Valider", CL_X0 + 9 * CL_ESP - 3, y4 + 17, S17, coul::BLANC, CENTRE);
+}
+
+char toucheClavier(int x, int y) {
+    if (y < CL_Y0 - 4) return 0;
+    const int r = (y - CL_Y0 + 4) / CL_PAS;
+    if (r > 3) return 0;
+    const int i = (x - CL_X0 + 3) / CL_ESP;
+    if (x < CL_X0 - 3 || i > 9) return 0;
+    if (r == 2 && i >= 8) return '\b';
+    if (r == 3 && (i == 4 || i == 5)) return ' ';
+    if (r == 3 && (i == 6 || i == 7)) return 27;
+    if (r == 3 && i >= 8) return '\n';
+    if (i >= nbTouches(r)) return 0;
+    if (r == 3) return static_cast<char>(1 + i);  // 1 à 4 : lettres accentuées (voir accentClavier)
+    return RANGEES[r][i];
 }

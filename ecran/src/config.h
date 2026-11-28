@@ -3,10 +3,11 @@
 
 #include "board_pins.h"
 
-#define FW_VERSION "1.4.2"
+#define FW_VERSION "1.4.4"
 
 // Fichier publié chaque heure par le dépôt GitHub (compteur, chiffre du jour, lancements).
-#define URL_DONNEES "https://damienesj38.github.io/Compteur-Exoplanetes/data.json"
+#define URL_SITE "https://damienesj38.github.io/Compteur-Exoplanetes/"
+#define URL_DONNEES URL_SITE "data.json"
 
 // Nom du réseau Wi-Fi temporaire ouvert par l'écran pour sa configuration.
 #define NOM_WIFI_CONFIG "Compteur-Exoplanetes"

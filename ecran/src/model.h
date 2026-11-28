@@ -47,6 +47,7 @@ constexpr int NB_VIDEOS = 9;
 
 struct Video {
     std::string id, titre, date;  // date AAAA-MM-JJ
+    std::string miniature;        // chemin sur GitHub Pages (JPEG 182 × 102 préparé par le script)
     int vues = -1;
 };
 
