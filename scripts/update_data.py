@@ -48,6 +48,10 @@ URL_TAP_NASA = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 REQ_TAP_NASA = ("select top 20 pl_name,hostname,discoverymethod,disc_year,pl_bmassj,pl_radj,pl_orbper,sy_dist,"
                 "disc_pubdate from pscomppars where disc_pubdate is not null order by disc_pubdate desc, pl_name")
 URL_FLUX_YOUTUBE = "https://www.youtube.com/feeds/videos.xml?channel_id={}"
+# Le flux de la chaîne ne donne que les 15 dernières mises en ligne, Shorts compris. La playlist
+# automatique « UULF… » (identifiant de chaîne avec UULF à la place de UC) ne contient que les
+# vidéos longues : on la lit en priorité.
+URL_FLUX_VIDEOS_LONGUES = "https://www.youtube.com/feeds/videos.xml?playlist_id=UULF{}"
 URL_KP = "https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json"
 
 UA = "compteur-exoplanetes/1.0 (projet perso, ecran ESP32)"
@@ -840,13 +844,24 @@ def main() -> int:
     reg_yt = reglages.get("youtube", {})
     if reg_yt.get("chaine"):
         dernier = etat.get("youtube_le")
-        sans_miniature = any("miniature" not in v for v in (etat.get("youtube") or {}).get("videos", []))
+        videos_yt = (etat.get("youtube") or {}).get("videos", [])
+        sans_miniature = any("miniature" not in v for v in videos_yt) or len(videos_yt) < reg_yt.get("nombre", 9)
         if not dernier or sans_miniature or \
                 maintenant - dt.datetime.fromisoformat(dernier.replace("Z", "+00:00")) > dt.timedelta(hours=3):
             try:
                 cid = id_chaine_youtube(reg_yt["chaine"], etat)
-                etat["youtube"] = analyser_flux_youtube(telecharger(URL_FLUX_YOUTUBE.format(cid)),
-                                                        reg_yt.get("nombre", 9), reg_yt.get("avec_shorts", False))
+                nombre, shorts = reg_yt.get("nombre", 9), reg_yt.get("avec_shorts", False)
+                yt = None
+                if not shorts:
+                    try:
+                        yt = analyser_flux_youtube(telecharger(URL_FLUX_VIDEOS_LONGUES.format(cid[2:])), nombre, False)
+                        if not yt["videos"]:
+                            yt = None
+                    except Exception as e:  # noqa: BLE001
+                        alertes.append(f"YouTube (vidéos longues) : {e}")
+                if yt is None:
+                    yt = analyser_flux_youtube(telecharger(URL_FLUX_YOUTUBE.format(cid)), nombre, shorts)
+                etat["youtube"] = yt
                 etat["youtube"]["page"] = page_videos(reg_yt["chaine"], cid)
                 preparer_miniatures(etat["youtube"]["videos"], alertes)
                 etat["youtube_le"] = le
