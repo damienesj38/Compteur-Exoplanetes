@@ -23,7 +23,10 @@
    "pas_de_tir": "Launch Complex 9A",
    "lieu": "Taiyuan Satellite Launch Center, People's Republic of China",
    "lieu_court": "Taiyuan",
-   "pays": "CHN"
+   "pays": "CHN",
+   "type_mission": "",
+   "orbite": "Unknown",
+   "description_en": "Details TBD."
   },
   {
    "nom": "Falcon 9 Block 5 | USSF-380",
@@ -37,7 +40,10 @@
    "pas_de_tir": "Space Launch Complex 4E",
    "lieu": "Vandenberg SFB, CA, USA",
    "lieu_court": "Vandenberg",
-   "pays": "USA"
+   "pays": "USA",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Orbite basse",
+   "description_en": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches."
   },
   {
    "nom": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25",
@@ -51,7 +57,10 @@
    "pas_de_tir": "Space Launch Complex 40",
    "lieu": "Cape Canaveral SFS, FL, USA",
    "lieu_court": "Cap Canaveral",
-   "pays": "USA"
+   "pays": "USA",
+   "type_mission": "Ravitaillement",
+   "orbite": "Orbite basse",
+   "description_en": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA."
   },
   {
    "nom": "Kinetica 1 | Unknown Payload",
@@ -65,7 +74,10 @@
    "pas_de_tir": "South China Sea (launch location 4)",
    "lieu": "Haiyang Oriental Spaceport",
    "lieu_court": "Haiyang Oriental Spaceport",
-   "pays": "CHN"
+   "pays": "CHN",
+   "type_mission": "",
+   "orbite": "Unknown",
+   "description_en": "Details TBD."
   },
   {
    "nom": "Kuaizhou 11 | Unknown Payload",
@@ -79,7 +91,10 @@
    "pas_de_tir": "Launch Area 95A",
    "lieu": "Jiuquan Satellite Launch Center, People's Republic of China",
    "lieu_court": "Jiuquan",
-   "pays": "CHN"
+   "pays": "CHN",
+   "type_mission": "",
+   "orbite": "Unknown",
+   "description_en": "Details TBD."
   }
  ],
  "chiffres_vus": {
@@ -103,5 +118,266 @@
   "de": 8718,
   "a": 8739,
   "nombre": 21
- }
+ },
+ "espace": {
+  "total": 13,
+  "stations": [
+   {
+    "nom": "ISS",
+    "astronautes": [
+     {
+      "nom": "Pyotr Dubrov",
+      "pays": "RU",
+      "agence": "Roscosmos",
+      "role": "Commandant",
+      "depuis": "2026-07-14",
+      "jours": 137
+     },
+     {
+      "nom": "Anil Menon",
+      "pays": "US",
+      "agence": "NASA",
+      "role": "Ingénieur de vol",
+      "depuis": "2026-07-14",
+      "jours": 137
+     },
+     {
+      "nom": "Anna Kikina",
+      "pays": "RU",
+      "agence": "Roscosmos",
+      "role": "Ingénieur de vol",
+      "depuis": "2026-07-14",
+      "jours": 137
+     },
+     {
+      "nom": "Joshua Kutryk",
+      "pays": "CA",
+      "agence": "ASC (Canada)",
+      "role": "Ingénieur de vol",
+      "depuis": "2026-10-01",
+      "jours": 58
+     },
+     {
+      "nom": "Luke Delaney",
+      "pays": "US",
+      "agence": "NASA",
+      "role": "Ingénieur de vol",
+      "depuis": "2026-10-01",
+      "jours": 58
+     },
+     {
+      "nom": "Sergey Teteryatnikov",
+      "pays": "RU",
+      "agence": "Roscosmos",
+      "role": "Ingénieur de vol",
+      "depuis": "2026-10-01",
+      "jours": 58
+     },
+     {
+      "nom": "Jessica Watkins",
+      "pays": "US",
+      "agence": "NASA",
+      "role": "Ingénieur de vol",
+      "depuis": "2026-10-01",
+      "jours": 58
+     }
+    ],
+    "equipage": 7
+   },
+   {
+    "nom": "Tiangong",
+    "astronautes": [
+     {
+      "nom": "Zhu Yangzhu",
+      "pays": "CN",
+      "agence": "CMSA (Chine)",
+      "role": "Commandant",
+      "depuis": "2026-05-24",
+      "jours": 188
+     },
+     {
+      "nom": "Tang Hongbo",
+      "pays": "CN",
+      "agence": "CMSA (Chine)",
+      "role": "Commandant",
+      "depuis": "2026-11-25",
+      "jours": 3
+     },
+     {
+      "nom": "Lai Ka-ying",
+      "pays": "CN",
+      "agence": "CMSA (Chine)",
+      "role": "Opérateur",
+      "depuis": "2026-05-24",
+      "jours": 188
+     },
+     {
+      "nom": "Zhang Zhiyuan",
+      "pays": "CN",
+      "agence": "CMSA (Chine)",
+      "role": "Opérateur",
+      "depuis": "2026-05-24",
+      "jours": 188
+     },
+     {
+      "nom": "Muhammad Zeeshan Ali",
+      "pays": "PK",
+      "agence": "SUPARCO",
+      "role": "Opérateur",
+      "depuis": "2026-11-25",
+      "jours": 3
+     },
+     {
+      "nom": "Wu Yi",
+      "pays": "CN",
+      "agence": "CMSA (Chine)",
+      "role": "Opérateur",
+      "depuis": "2026-11-25",
+      "jours": 3
+     }
+    ],
+    "equipage": 6
+   }
+  ],
+  "le": "2026-11-28T15:35:09Z"
+ },
+ "kp": {
+  "actuel": 2.67,
+  "le": "2026-11-28T15:00:00Z",
+  "max_24h": 3.67
+ },
+ "exo_recentes": [
+  {
+   "nom": "TOI-1269 c",
+   "etoile": "TOI-1269",
+   "methode": "transit",
+   "annee": 2026,
+   "masse_mj": 0.0176,
+   "rayon_rj": 0.1989,
+   "periode_j": 9.238,
+   "distance_al": 561,
+   "ajoutee": "2026-05",
+   "description": "Mini-Neptune (2,2 fois le rayon de la Terre), fait le tour de son étoile en 9,2 jours.",
+   "type": "mini_neptune"
+  },
+  {
+   "nom": "TOI-1758 b",
+   "etoile": "TOI-1758",
+   "methode": "transit",
+   "annee": 2024,
+   "masse_mj": 0.0217,
+   "rayon_rj": 0.323,
+   "periode_j": 20.705,
+   "distance_al": 315,
+   "ajoutee": "2024-06",
+   "description": "Mini-Neptune (3,6 fois le rayon de la Terre), fait le tour de son étoile en 21 jours.",
+   "type": "mini_neptune"
+  },
+  {
+   "nom": "Kepler-607 c",
+   "etoile": "Kepler-607",
+   "methode": "transit",
+   "annee": 2021,
+   "masse_mj": 0.0253,
+   "rayon_rj": 0.2462,
+   "periode_j": 39.677,
+   "distance_al": 1693,
+   "ajoutee": "2022-02",
+   "description": "Mini-Neptune (2,8 fois le rayon de la Terre), fait le tour de son étoile en 40 jours.",
+   "type": "mini_neptune"
+  },
+  {
+   "nom": "TOI-1842 b",
+   "etoile": "TOI-1842",
+   "methode": "transit",
+   "annee": 2021,
+   "masse_mj": 0.2813,
+   "rayon_rj": 1.1017,
+   "periode_j": 9.574,
+   "distance_al": 729,
+   "ajoutee": "2022-02",
+   "description": "Jupiter chaud, géante gazeuse (1,1 fois le rayon de Jupiter), fait le tour de son étoile en 9,6 jours.",
+   "type": "jupiter_chaud"
+  },
+  {
+   "nom": "TOI-2285 b",
+   "etoile": "TOI-2285",
+   "methode": "transit",
+   "annee": 2021,
+   "masse_mj": 0.0614,
+   "rayon_rj": 0.1579,
+   "periode_j": 13.635,
+   "distance_al": 138,
+   "ajoutee": "2022-02",
+   "description": "Super-Terre (1,8 fois le rayon de la Terre), fait le tour de son étoile en 14 jours.",
+   "type": "super_terre"
+  },
+  {
+   "nom": "Kepler-560 b",
+   "etoile": "Kepler-560",
+   "methode": "transit",
+   "annee": 2016,
+   "masse_mj": 0.0113,
+   "rayon_rj": 0.1534,
+   "periode_j": 18.478,
+   "distance_al": 357,
+   "ajoutee": "2017-06",
+   "description": "Super-Terre (1,7 fois le rayon de la Terre), fait le tour de son étoile en 18 jours.",
+   "type": "super_terre"
+  },
+  {
+   "nom": "EPIC 211822797 b",
+   "etoile": "EPIC 211822797",
+   "methode": "transit",
+   "annee": 2016,
+   "masse_mj": 0.0137,
+   "rayon_rj": 0.1713,
+   "periode_j": 21.17,
+   "distance_al": 607,
+   "ajoutee": "2017-02",
+   "description": "Super-Terre (1,9 fois le rayon de la Terre), fait le tour de son étoile en 21 jours.",
+   "type": "super_terre"
+  },
+  {
+   "nom": "Kepler-1040 b",
+   "etoile": "Kepler-1040",
+   "methode": "transit",
+   "annee": 2016,
+   "masse_mj": 0.0157,
+   "rayon_rj": 0.1856,
+   "periode_j": 201.121,
+   "distance_al": 1572,
+   "ajoutee": "2016-05",
+   "description": "Mini-Neptune (2,1 fois le rayon de la Terre), fait le tour de son étoile en 201 jours.",
+   "type": "mini_neptune"
+  },
+  {
+   "nom": "Kepler-583 b",
+   "etoile": "Kepler-583",
+   "methode": "transit",
+   "annee": 2016,
+   "masse_mj": 0.0183,
+   "rayon_rj": 0.2034,
+   "periode_j": 6.51,
+   "distance_al": 2829,
+   "ajoutee": "2016-05",
+   "description": "Mini-Neptune (2,3 fois le rayon de la Terre), fait le tour de son étoile en 6,5 jours.",
+   "type": "mini_neptune"
+  },
+  {
+   "nom": "Kepler-860 b",
+   "etoile": "Kepler-860",
+   "methode": "transit",
+   "annee": 2016,
+   "masse_mj": 0.0332,
+   "rayon_rj": 0.2891,
+   "periode_j": 5.101,
+   "distance_al": 3445,
+   "ajoutee": "2016-05",
+   "description": "Mini-Neptune (3,2 fois le rayon de la Terre), fait le tour de son étoile en 5,1 jours.",
+   "type": "mini_neptune"
+  }
+ ],
+ "exo_recentes_source": "NASA Exoplanet Archive",
+ "exo_recentes_le": "2026-11-28T15:35:09Z"
 }
