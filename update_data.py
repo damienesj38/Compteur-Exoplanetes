@@ -41,7 +41,8 @@ URL_LANCEMENTS = "https://ll.thespacedevs.com/2.2.0/launch/upcoming/?limit=12"
 URL_HORIZONS = "https://ssd.jpl.nasa.gov/api/horizons.api"
 URL_STATIONS = "https://ll.thespacedevs.com/2.3.0/space_stations/?status__ids=1&mode=detailed"
 URL_EXPEDITIONS = "https://ll.thespacedevs.com/2.3.0/expeditions/?is_active=true&mode=detailed&limit=10"
-URL_TAP_EXO = "https://voparis-tap-planeto.obspm.fr/tap/sync"
+# Adresse officielle du service TAP d'exoplanet.eu : en http (le serveur ne répond pas en https)
+URL_TAP_EXO = "http://voparis-tap-planeto.obspm.fr/tap/sync"
 REQ_TAP_EXO = "SELECT TOP 60 * FROM exoplanet.epn_core ORDER BY creation_date DESC"
 URL_TAP_NASA = "https://exoplanetarchive.ipac.caltech.edu/TAP/sync"
 REQ_TAP_NASA = ("select top 20 pl_name,hostname,discoverymethod,disc_year,pl_bmassj,pl_radj,pl_orbper,sy_dist,"
@@ -500,8 +501,8 @@ def lire_exo_recentes(alertes: list[str]) -> tuple[list[dict], str] | None:
     essais = [
         (URL_TAP_EXO, {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "json", "QUERY": REQ_TAP_EXO},
          analyser_exo_eu, "exoplanet.eu"),
-        (URL_TAP_EXO, {"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv_header", "QUERY": REQ_TAP_EXO},
-         analyser_exo_eu, "exoplanet.eu"),
+        (URL_TAP_EXO, {"REQUEST": "doQuery", "LANG": "ADQL", "RESPONSEFORMAT": "text/csv;header=present",
+                       "QUERY": REQ_TAP_EXO}, analyser_exo_eu, "exoplanet.eu"),
         (URL_TAP_NASA, {"query": REQ_TAP_NASA, "format": "json"}, analyser_exo_nasa, "NASA Exoplanet Archive"),
     ]
     for url, params, analyse, nom in essais:
@@ -829,7 +830,7 @@ def main() -> int:
     # 4. Dernières exoplanètes ajoutées au catalogue (toutes les 6 heures suffisent)
     dernier = etat.get("exo_recentes_le")
     if not dernier or maintenant - dt.datetime.fromisoformat(dernier.replace("Z", "+00:00")) > dt.timedelta(hours=6) \
-            or not etat.get("exo_recentes"):
+            or not etat.get("exo_recentes") or etat.get("exo_recentes_source") != "exoplanet.eu":
         r = lire_exo_recentes(alertes)
         if r:
             etat["exo_recentes"], etat["exo_recentes_source"] = r
