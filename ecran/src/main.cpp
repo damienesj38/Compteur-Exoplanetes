@@ -6,6 +6,8 @@
 // On passe d'une page à l'autre en balayant l'écran. La roue dentée de l'accueil ouvre
 // les réglages (luminosité, mode nuit, alerte, affichage, Wi-Fi et ville). Un appui de
 // 5 secondes permet aussi de changer de Wi-Fi ou de ville.
+// Sur l'accueil, chaque case ouvre une fiche détaillée : aurores, humains dans l'espace,
+// dernières exoplanètes, Lune, chiffre du jour, lancements.
 
 #include <Arduino.h>
 #include <Preferences.h>
@@ -20,6 +22,7 @@
 #include "board_pins.h"
 #include "config.h"
 #include "ecran.h"
+#include "fiches.h"
 #include "maj.h"
 #include "pages.h"
 #include "panel_mcu.h"
@@ -36,6 +39,8 @@ Reglages reglages;
 EtatEcran etat;
 PrefsUtilisateur pu;
 int affichageAuDemarrage = 0;
+int imageAnim = 0;
+uint32_t tAnim = 0;
 uint32_t tReveil = 0;           // écran rallumé un instant la nuit (luminosité 0)
 bool reveilActif = false;
 
@@ -81,6 +86,12 @@ void dessiner() {
     const time_t maintenant = time(nullptr);
     if (menuReinit) ecranReinitialisation(canevas);
     else if (etat.reglages) dessinerReglages();
+    else if (etat.vue == 1) ficheLune(canevas, meteo, maintenant);
+    else if (etat.vue == 2) ficheLancements(canevas, donnees, meteo, maintenant);
+    else if (etat.vue == 3) ficheAurores(canevas, donnees, meteo, maintenant, imageAnim);
+    else if (etat.vue == 4) ficheAstronautes(canevas, donnees);
+    else if (etat.vue == 5) ficheExoplanetes(canevas, donnees);
+    else if (etat.vue == 6) ficheChiffre(canevas, donnees);
     else if (etat.page == 0) pageAccueil(canevas, donnees, meteo, reglages, maintenant, etat);
     else if (etat.page == 1) pageCompteur(canevas, donnees, meteo, maintenant, etat);
     else pageMeteo(canevas, meteo, reglages, maintenant);
@@ -95,6 +106,7 @@ void message(const std::string& titre, const std::vector<std::string>& lignes, u
 
 void demarrerAlerte() {
     etat.alerte = true;
+    etat.vue = 0;
     etat.page = 1;
     etat.clignote = true;
     tAlerte = tClignote = millis();
@@ -123,6 +135,8 @@ void chargerPrefs() {
     pu.nuitDebut = prefs.getInt("nuit_deb", HEURE_DEBUT_NUIT);
     pu.nuitFin = prefs.getInt("nuit_fin", HEURE_FIN_NUIT);
     pu.alerte = prefs.getBool("alerte", true);
+    pu.logo = prefs.getBool("logo", true);
+    etat.logo = pu.logo;
     pu.affichage = prefs.getInt("affichage4", 0) % nombreReglagesAffichage();
     affichageAuDemarrage = pu.affichage;
 }
@@ -150,6 +164,13 @@ void toucherReglages(int x, int y) {
     if (z == Z_AUCUNE) return;
     if (z == Z_RETOUR) { fermerReglages(); return; }
     if (z == Z_WIFI) { etat.reglages = false; menuReinit = true; aRedessiner = true; return; }
+    if (z == Z_LOGO) {
+        pu.logo = !pu.logo;
+        etat.logo = pu.logo;
+        prefs.putBool("logo", pu.logo);
+        aRedessiner = true;
+        return;
+    }
     if (z == Z_ALERTE) {
         pu.alerte = !pu.alerte;
         prefs.putBool("alerte", pu.alerte);
@@ -418,9 +439,30 @@ void gestes() {
         finirAlerte();
         return;
     }
+    if (etat.vue == 2 && appuiCourt && yDernier >= 424) {  // bandeau « humains dans l'espace »
+        etat.vue = 4;
+        aRedessiner = true;
+        return;
+    }
+    if (etat.vue != 0) {  // fiche ouverte : « Retour » ou un balayage la referme
+        if ((appuiCourt && toucheRetour(xDernier, yDernier)) || (abs(dx) > 90 && abs(dx) > abs(dy))) {
+            etat.vue = 0;
+            aRedessiner = true;
+        }
+        return;
+    }
     if (appuiCourt && etat.page == 0 && toucheEngrenage(xDernier, yDernier)) {
         ouvrirReglages();
         return;
+    }
+    if (appuiCourt && etat.page == 0) {
+        const int f = zoneFicheAccueil(xDernier, yDernier);
+        if (f) {
+            etat.vue = f;
+            imageAnim = 0;
+            aRedessiner = true;
+            return;
+        }
     }
     if (abs(dx) > 90 && abs(dx) > abs(dy)) {
         etat.page = dx < 0 ? (etat.page + 1) % 3 : (etat.page + 2) % 3;
@@ -479,9 +521,10 @@ void loop() {
         if (t - tAlerte > DUREE_ALERTE) finirAlerte();
     } else if (alerteEnAttente && !heureCalme(maintenant)) {
         demarrerAlerte();
-    } else if ((etat.page != 0 || etat.reglages) && !menuReinit && t - tInteraction > RETOUR_ACCUEIL) {
+    } else if ((etat.page != 0 || etat.reglages || etat.vue) && !menuReinit && t - tInteraction > RETOUR_ACCUEIL) {
         if (etat.reglages) fermerReglages();
         etat.page = 0;
+        etat.vue = 0;
         aRedessiner = true;
     }
     if (reveilActif && t - tReveil > 60000) {
@@ -496,6 +539,14 @@ void loop() {
         aRedessiner = true;
         reglerLuminosite();
     }
-    if (aRedessiner && !doigtPose) dessiner();
+    if (aRedessiner && !doigtPose) {
+        dessiner();
+    } else if (etat.vue == 3 && !etat.reglages && !menuReinit && !doigtPose && t - tAnim > 250) {
+        // Aurore animée : seul le paysage est redessiné et recopié.
+        tAnim = t;
+        imageAnim = (imageAnim + 1) % 1000;
+        animerAurores(canevas, donnees, imageAnim);
+        afficherLignes(AURORE_Y0, AURORE_Y1);
+    }
     delay(5);
 }

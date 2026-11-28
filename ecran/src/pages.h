@@ -21,10 +21,10 @@ void ecranReglages(Canevas& c, const PrefsUtilisateur& p, const std::string& nom
                    const std::string& infos1, const std::string& infos2);
 
 // Page Réglages : 6 lignes, boutons − et + (ou bascule), puis 2 boutons en bas.
-constexpr int REG_Y0 = 62, REG_PAS = 50, REG_H = 42, REG_LIGNES = 6;
+constexpr int REG_Y0 = 62, REG_PAS = 44, REG_H = 38, REG_LIGNES = 7;
 constexpr int REG_MOINS_X = 560, REG_PLUS_X = 650, REG_BTN_L = 70, REG_BASCULE_L = 160;
 constexpr int REG_BAS_Y = 372, REG_BAS_H = 48, REG_WIFI_X = 40, REG_WIFI_L = 330, REG_RETOUR_X = 580, REG_RETOUR_L = 180;
-enum ZoneReglage { Z_AUCUNE = 0, Z_MOINS = 10, Z_PLUS = 20, Z_ALERTE = 30, Z_WIFI = 40, Z_RETOUR = 41 };
+enum ZoneReglage { Z_AUCUNE = 0, Z_MOINS = 10, Z_PLUS = 20, Z_ALERTE = 30, Z_LOGO = 31, Z_WIFI = 40, Z_RETOUR = 41 };
 int zoneReglages(int x, int y);  // Z_MOINS + ligne, Z_PLUS + ligne, Z_ALERTE…
 // Icône des réglages sur la page d'accueil (centre) et sa zone tactile.
 constexpr int ENGRENAGE_X = 545, ENGRENAGE_Y = 457;

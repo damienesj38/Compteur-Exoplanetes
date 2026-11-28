@@ -140,3 +140,92 @@ class ChiffreDuJour(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StationsEtKp(unittest.TestCase):
+    def test_stations(self):
+        src = json.dumps({"results": [
+            {"name": "International Space Station", "onboard_crew": 7},
+            {"name": "Tiangong space station", "onboard_crew": 3},
+            {"name": "Station vide", "onboard_crew": 0}]})
+        e = u.analyser_stations(src)
+        self.assertEqual(e["total"], 10)
+        self.assertEqual([s["nom"] for s in e["stations"]], ["ISS", "Tiangong"])
+
+    def test_kp(self):
+        lignes = [{"time_tag": "2026-11-28T06:00:00", "kp": 2.33, "observed": "observed"},
+                  {"time_tag": "2026-11-28T09:00:00", "kp": 3.0, "observed": "estimated"},
+                  {"time_tag": "2026-11-28T12:00:00", "kp": 5.67, "observed": "predicted"},
+                  {"time_tag": "2026-11-29T15:00:00", "kp": 8.0, "observed": "predicted"}]
+        k = u.analyser_kp(json.dumps(lignes), dt.datetime(2026, 11, 28, 10, 0, tzinfo=dt.timezone.utc))
+        self.assertEqual(k["actuel"], 3.0)
+        self.assertEqual(k["max_24h"], 5.67)  # la valeur de 8 est au-delà de 24 h
+
+    def test_kp_ancien_format(self):
+        lignes = [["time_tag", "kp", "observed", "noaa_scale"], ["2026-11-28 06:00:00", "4.00", "observed", None]]
+        k = u.analyser_kp(json.dumps(lignes), dt.datetime(2026, 11, 28, 10, 0, tzinfo=dt.timezone.utc))
+        self.assertEqual(k["actuel"], 4.0)
+
+
+class EquipagesEtExoplanetes(unittest.TestCase):
+    def test_equipages(self):
+        def membre(nom, pays, agence, role, vol):
+            return {"role": {"role": role}, "astronaut": {"name": nom, "agency": {"abbrev": agence},
+                    "nationality": [{"alpha_2_code": pays}], "last_flight": vol}}
+        src = json.dumps({"results": [
+            {"spacestation": {"name": "International Space Station"}, "start": "2026-07-26T07:02:00Z", "crew": [
+                membre("Anil Menon", "US", "NASA", "Flight Engineer", "2026-07-14T14:47:43Z"),
+                membre("Pyotr Dubrov", "RU", "RFSA", "Commander", "2026-07-14T14:47:43Z"),
+                membre("Joshua Kutryk", "CA", "CSA", "Flight Engineer", "2026-10-01T15:10:06Z")]},
+            {"spacestation": {"name": "Tiangong space station"}, "crew": [
+                membre("Tang Hongbo", "CN", "CNSA", "Commander", "2026-11-25T00:18:52Z")]},
+            {"spacestation": {"name": "Tiangong space station"}, "crew": [
+                membre("Tang Hongbo", "CN", "CNSA", "Commander", "2026-11-25T00:18:52Z"),
+                membre("Muhammad Zeeshan Ali", "PK", "SUPARCO", "Operator", "2026-11-25T00:18:52Z")]},
+        ]})
+        r = u.analyser_equipages(src, dt.datetime(2026, 11, 28, 12, tzinfo=dt.timezone.utc))
+        self.assertEqual(r["total"], 5)
+        iss = r["stations"][0]
+        self.assertEqual(iss["nom"], "ISS")
+        self.assertEqual(iss["astronautes"][0]["nom"], "Pyotr Dubrov")
+        self.assertEqual(iss["astronautes"][0]["role"], "Commandant")
+        self.assertEqual(iss["astronautes"][0]["agence"], "Roscosmos")
+        self.assertEqual(iss["astronautes"][0]["jours"], 136)
+        self.assertEqual(iss["astronautes"][-1]["nom"], "Joshua Kutryk")
+        tg = r["stations"][1]
+        self.assertEqual(tg["equipage"], 2)  # doublon fusionné
+        self.assertEqual(tg["astronautes"][1]["pays"], "PK")
+
+    def test_exo_json_dachs(self):
+        src = json.dumps({"columns": [{"name": n} for n in
+                          ("target_name", "star_name", "detection_type", "discovered", "mass", "radius",
+                           "period", "star_distance", "creation_date", "planet_status")],
+                          "data": [["TOI-1 b", "TOI-1", "Primary Transit", 2026, None, 0.15, 3.2, 40.0,
+                                    "2026-11-20T10:00:00", "Confirmed"],
+                                   ["X b", "X", "Imaging", 2026, 5.0, None, None, None, "2026-11-19", "Candidate"],
+                                   ["HD 1 c", "HD 1", "Radial Velocity", "2025", 0.02, None, 1500, 10, "2026-11-18",
+                                    "Confirmed"]]})
+        l = u.analyser_exo_eu(src)
+        self.assertEqual([p["nom"] for p in l], ["TOI-1 b", "HD 1 c"])
+        self.assertEqual(l[0]["methode"], "transit")
+        self.assertTrue(l[0]["description"].startswith("Super-Terre (1,7 fois le rayon de la Terre)"))
+        self.assertIn("3,2 jours", l[0]["description"])
+        self.assertEqual(l[0]["distance_al"], 130)
+        self.assertEqual(l[0]["type"], "super_terre")
+        self.assertTrue(l[1]["description"].startswith("Super-Terre (6,4 fois la masse de la Terre)"))
+        self.assertIn("4 ans", l[1]["description"])
+
+    def test_exo_csv_et_nasa(self):
+        csv = "target_name,star_name,detection_type,mass,radius,period,star_distance,creation_date\n" \
+              "K2-1 b,K2-1,Microlensing,2.1,,,,2026-11-01\n"
+        l = u.analyser_exo_eu(csv)
+        self.assertEqual(l[0]["methode"], "microlentille")
+        self.assertTrue(l[0]["description"].startswith("Géante gazeuse (2,1 fois la masse de Jupiter)"))
+        nasa = json.dumps([{"pl_name": "Kepler-1 b", "hostname": "Kepler-1", "discoverymethod": "Transit",
+                            "disc_year": 2026, "pl_radj": 0.08, "pl_orbper": 0.5, "disc_pubdate": "2026-10"}])
+        l = u.analyser_exo_nasa(nasa)
+        self.assertIn("12 heures", l[0]["description"])
+        self.assertEqual(l[0]["type"], "brulante")
+        self.assertEqual(u.type_exo(1.0, 1.1, 3.0), "jupiter_chaud")
+        self.assertTrue(u.decrire_exo(1.0, 1.1, 3.0).startswith("Jupiter chaud, géante gazeuse"))
+        self.assertTrue(l[0]["description"].startswith("Planète brûlante de la taille de la Terre"))

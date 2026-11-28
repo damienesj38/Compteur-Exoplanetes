@@ -1,6 +1,7 @@
 #include "reseau.h"
 
 #include <ArduinoJson.h>
+#include <memory>
 #include <HTTPClient.h>
 
 #include "config.h"
@@ -79,7 +80,10 @@ bool lireDonneesCompteur(DonneesCompteur& d) {
     JsonDocument doc;
     if (deserializeJson(doc, corps)) return false;
 
-    DonneesCompteur n;
+    // Sur le tas : avec les équipages et les exoplanètes, la structure dépasse
+    // quelques kilo-octets, trop pour la pile de la tâche principale.
+    std::unique_ptr<DonneesCompteur> p(new DonneesCompteur());
+    DonneesCompteur& n = *p;
     JsonObjectConst e = doc["exoplanetes"];
     n.total = e["total"].is<int>() ? e["total"].as<int>() : VALEUR_ABSENTE;
     if (e["libelle"].is<const char*>()) n.libelle = chaine(e["libelle"]);
@@ -90,16 +94,59 @@ bool lireDonneesCompteur(DonneesCompteur& d) {
     n.chiffreValeur = chaine(c["valeur"]);
     n.chiffreUnite = chaine(c["unite"]);
     n.chiffreLegende = chaine(c["legende"]);
+    n.chiffreTexte = chaine(c["texte"]);
+    n.chiffreExplication = chaine(c["explication"]);
+
+    JsonObjectConst er = doc["exo_recentes"];
+    n.exoSource = chaine(er["source"]);
+    for (JsonObjectConst p : er["liste"].as<JsonArrayConst>()) {
+        if (n.nbExoRecentes >= NB_EXO_RECENTES) break;
+        ExoRecente& x = n.exoRecentes[n.nbExoRecentes++];
+        x.nom = chaine(p["nom"]);
+        x.etoile = chaine(p["etoile"]);
+        x.methode = chaine(p["methode"]);
+        x.description = chaine(p["description"]);
+        x.ajoutee = chaine(p["ajoutee"]);
+        x.type = chaine(p["type"]);
+        x.annee = p["annee"] | 0;
+        x.distanceAl = p["distance_al"] | -1;
+    }
 
     for (JsonObjectConst l : doc["lancements"].as<JsonArrayConst>()) {
         if (n.nbLancements >= NB_LANCEMENTS) break;
         Lancement& x = n.lancements[n.nbLancements++];
         x.fusee = chaine(l["fusee"]);
+        x.fuseeComplete = chaine(l["fusee_complete"]);
         x.mission = chaine(l["mission"]);
+        x.operateur = chaine(l["operateur"]);
         x.lieu = chaine(l["lieu_court"]);
+        x.pasDeTir = chaine(l["pas_de_tir"]);
         x.statut = chaine(l["statut_fr"]);
+        x.typeMission = chaine(l["type_mission"]);
+        x.orbite = chaine(l["orbite"]);
+        x.descriptionEn = chaine(l["description_en"]);
         x.net = isoVersUnix(l["net"].as<const char*>());
     }
+    JsonObjectConst esp = doc["espace"];
+    if (esp["total"].is<int>()) n.espaceTotal = esp["total"].as<int>();
+    for (JsonObjectConst st : esp["stations"].as<JsonArrayConst>()) {
+        if (n.nbStations >= 3) break;
+        Station& s = n.stations[n.nbStations++];
+        s.nom = chaine(st["nom"]);
+        s.equipage = st["equipage"] | 0;
+        for (JsonObjectConst a : st["astronautes"].as<JsonArrayConst>()) {
+            if (s.nbAstronautes >= NB_ASTRONAUTES) break;
+            Astronaute& x = s.astronautes[s.nbAstronautes++];
+            x.nom = chaine(a["nom"]);
+            x.pays = chaine(a["pays"]);
+            x.agence = chaine(a["agence"]);
+            x.role = chaine(a["role"]);
+            x.jours = a["jours"] | -1;
+        }
+    }
+    JsonObjectConst kp = doc["kp"];
+    if (kp["actuel"].is<float>()) n.kp = kp["actuel"].as<float>();
+    if (kp["max_24h"].is<float>()) n.kpMax24 = kp["max_24h"].as<float>();
     n.firmwareVersion = chaine(doc["firmware"]["version"]);
     n.firmwareUrl = chaine(doc["firmware"]["url"]);
     n.ok = n.total != VALEUR_ABSENTE;

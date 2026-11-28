@@ -10,6 +10,8 @@
 
 #include "../../src/model.h"
 #include "../../src/pages.h"
+#include "../../src/fiches.h"
+#include "../../src/dessins.h"
 #include "../../src/polices.h"
 
 static void enregistrer(lgfx::LGFX_Sprite& s, const char* nom) {
@@ -41,12 +43,67 @@ int main() {
     d.chiffreUnite = "%";
     d.chiffreLegende = "Part de la masse du Système solaire dans le Soleil";
     auto L = [&](int i, const char* f, const char* m, const char* lieu, const char* st, time_t t) {
-        d.lancements[i] = {f, m, lieu, st, t};
+        Lancement x; x.fusee = f; x.mission = m; x.lieu = lieu; x.statut = st; x.net = t; d.lancements[i] = x;
     };
     L(0, "Soyuz 2.1b", "Progress MS-36 (97P)", "Baïkonour", "À confirmer", 1795515180);
     L(1, "Ariane 64", "Amazon Leo (LE-04)", "Kourou", "À confirmer", 1795518540);
     L(2, "Falcon 9", "USSF-266", "Vandenberg", "Feu vert", 1795535700);
     d.nbLancements = 3;
+    {
+        auto& a = d.lancements[0];
+        a.fuseeComplete = "Soyuz 2.1b"; a.operateur = "Progress State Research and Production Space Center";
+        a.pasDeTir = "Site 31/6"; a.typeMission = "Ravitaillement"; a.orbite = "Orbite basse";
+        a.descriptionEn = "Progress cargo ship delivering fuel, food, water and equipment to the International Space Station.";
+        auto& b = d.lancements[1];
+        b.fuseeComplete = "Ariane 64"; b.operateur = "Arianespace"; b.pasDeTir = "ELA-4";
+        b.typeMission = "Communications"; b.orbite = "Orbite basse";
+    }
+    d.kp = 3.3f; d.kpMax24 = 4.0f;
+    d.espaceTotal = 10; d.nbStations = 2;
+    // Équipages réels du 28/11/2026 selon Launch Library 2 (relève en cours sur Tiangong)
+    auto A = [](Station& s, const char* n, const char* p, const char* ag, const char* r, int j) {
+        Astronaute& a = s.astronautes[s.nbAstronautes++];
+        a.nom = n; a.pays = p; a.agence = ag; a.role = r; a.jours = j;
+    };
+    d.stations[0].nom = "ISS"; d.stations[0].equipage = 7;
+    A(d.stations[0], "Pyotr Dubrov", "RU", "Roscosmos", "Commandant", 136);
+    A(d.stations[0], "Anil Menon", "US", "NASA", "Ingénieur de vol", 136);
+    A(d.stations[0], "Anna Kikina", "RU", "Roscosmos", "Ingénieur de vol", 136);
+    A(d.stations[0], "Joshua Kutryk", "CA", "ASC (Canada)", "Ingénieur de vol", 57);
+    A(d.stations[0], "Luke Delaney", "US", "NASA", "Ingénieur de vol", 57);
+    A(d.stations[0], "Sergey Teteryatnikov", "RU", "Roscosmos", "Ingénieur de vol", 57);
+    A(d.stations[0], "Jessica Watkins", "US", "NASA", "Ingénieur de vol", 57);
+    d.stations[1].nom = "Tiangong"; d.stations[1].equipage = 6;
+    A(d.stations[1], "Zhu Yangzhu", "CN", "CMSA (Chine)", "Commandant", 187);
+    A(d.stations[1], "Tang Hongbo", "CN", "CMSA (Chine)", "Commandant", 3);
+    A(d.stations[1], "Lai Ka-ying", "CN", "CMSA (Chine)", "Opérateur", 187);
+    A(d.stations[1], "Zhang Zhiyuan", "CN", "CMSA (Chine)", "Opérateur", 187);
+    A(d.stations[1], "Muhammad Zeeshan Ali", "PK", "SUPARCO", "Opérateur", 3);
+    A(d.stations[1], "Wu Yi", "CN", "CMSA (Chine)", "Opérateur", 3);
+    d.espaceTotal = 13;
+    // Exoplanètes : exemples fictifs, seulement pour la mise en page
+    const char* ex[][5] = {
+        {"TOI-6894 b", "transit", "Jupiter chaud, géante gazeuse (0,86 fois le rayon de Jupiter), fait le tour de son étoile en 3,4 jours.", "2026-11-27", "241"},
+        {"Kepler-139 f", "variations de transit", "Planète de type Neptune (36,1 fois la masse de la Terre), fait le tour de son étoile en 355 jours.", "2026-11-26", "1305"},
+        {"HD 20794 d", "vitesses radiales", "Super-Terre (6,6 fois la masse de la Terre), fait le tour de son étoile en 648 jours.", "2026-11-25", "20"},
+        {"OGLE-2024-BLG-0142L b", "microlentille", "Géante gazeuse (1,2 fois la masse de Jupiter).", "2026-11-25", "21530"},
+        {"TOI-2015 c", "transit", "Super-Terre (1,8 fois le rayon de la Terre), fait le tour de son étoile en 6 jours.", "2026-11-24", "155"},
+        {"GJ 251 c", "vitesses radiales", "Super-Terre brûlante (4 fois la masse de la Terre), fait le tour de son étoile en 19 heures.", "2026-11-22", "18"},
+        {"WISPIT 2 b", "imagerie directe", "Géante gazeuse (4,9 fois la masse de Jupiter).", "2026-11-21", "432"},
+        {"TOI-512 b", "transit", "Mini-Neptune (2,6 fois le rayon de la Terre), fait le tour de son étoile en 7,2 jours.", "2026-11-20", "220"},
+        {"K2-18 c", "vitesses radiales", "Planète de type Neptune (8 fois la masse de la Terre), fait le tour de son étoile en 9 jours.", "2026-11-19", "124"},
+        {"LHS 1140 c", "transit", "Planète de la taille de la Terre (1,3 fois le rayon de la Terre), fait le tour de son étoile en 3,8 jours.", "2026-11-18", "49"},
+    };
+    for (auto& e : ex) {
+        ExoRecente& x = d.exoRecentes[d.nbExoRecentes++];
+        x.nom = e[0]; x.methode = e[1]; x.description = e[2]; x.ajoutee = e[3]; x.distanceAl = atoi(e[4]);
+        static const char* types[] = {"jupiter_chaud", "neptune", "super_terre", "geante", "super_terre",
+                                      "brulante", "geante", "mini_neptune", "neptune", "terre"};
+        x.type = types[d.nbExoRecentes - 1];
+    }
+    d.exoSource = "exoplanet.eu";
+    d.chiffreTexte = "Le Soleil concentre 99,86 % de la masse du Système solaire.";
+    d.chiffreExplication = "Jupiter représente à elle seule plus des deux tiers de la masse qui reste. Les autres planètes, les lunes, les astéroïdes et les comètes se partagent quelques millièmes de pourcent. C'est cette énorme masse qui tient tout le Système solaire en orbite, jusqu'aux lointaines comètes.";
 
     Reglages r;
     r.ville = "Lyon";
@@ -86,6 +143,26 @@ int main() {
 
     EtatEcran e;
     e.wifiOk = true;
+    ficheLune(c, m, maintenant);
+    enregistrer(c, "fiche_lune");
+    ficheLancements(c, d, m, maintenant);
+    enregistrer(c, "fiche_lancements");
+    ficheAstronautes(c, d);
+    enregistrer(c, "fiche_astronautes");
+    ficheExoplanetes(c, d);
+    enregistrer(c, "fiche_exoplanetes");
+    {   // Galerie des familles de planètes (aperçu seulement)
+        c.fillScreen(C(coul::FOND));
+        const char* t[] = {"terre", "super_terre", "brulante", "mini_neptune", "neptune", "geante", "jupiter_chaud"};
+        const char* n[] = {"Taille Terre", "Super-Terre", "Brûlante", "Mini-Neptune", "Type Neptune", "Géante gazeuse", "Jupiter chaud"};
+        for (int i = 0; i < 7; ++i) {
+            planeteType(c, 60 + i * 113, 200, 44, t[i], coul::FOND);
+            texte(c, n[i], 60 + i * 113, 270, S16, coul::BLANC, CENTRE);
+        }
+        enregistrer(c, "galerie_planetes");
+    }
+    ficheChiffre(c, d);
+    enregistrer(c, "fiche_chiffre");
 
     pageAccueil(c, d, m, r, maintenant, e);
     enregistrer(c, "page1_accueil");
@@ -121,6 +198,23 @@ int main() {
     e.alerte = false;
     pageAccueil(c, vide, sansMeteo, r, maintenant, e);
     enregistrer(c, "page1_sans_donnees");
+    // Fiche aurores : trois niveaux d'activité, et 12 images d'animation à Kp 7
+    {
+        const float kps[3] = {2.3f, 5.0f, 7.3f};
+        const float maxs[3] = {3.0f, 5.7f, 8.0f};
+        for (int k = 0; k < 3; ++k) {
+            d.kp = kps[k]; d.kpMax24 = maxs[k];
+            ficheAurores(c, d, m, maintenant, 0);
+            char nom[32]; snprintf(nom, sizeof nom, "aurores_kp%d", k);
+            enregistrer(c, nom);
+        }
+        d.kp = 6.7f; d.kpMax24 = 7.3f;
+        for (int i = 0; i < 12; ++i) {
+            ficheAurores(c, d, m, maintenant, i);
+            char nom[32]; snprintf(nom, sizeof nom, "anim_%02d", i);
+            enregistrer(c, nom);
+        }
+    }
     puts("ok");
     return 0;
 }

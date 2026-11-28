@@ -1,5 +1,8 @@
 #include "pages.h"
 
+#include "fiches.h"
+#include "logo_escale.h"
+
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -93,18 +96,18 @@ void puce(Canevas& c, int x, int y, int w, int h, const std::string& lib, const 
 }
 
 void illustrationSysteme(Canevas& c, int x, int y) {
-    // Boîte 300 × 112 : étoile, orbite pointillée, planète rocheuse, planète à anneau.
-    c.setClipRect(x, y, 300, 112);
-    ciel(c, x, y, 300, 112, 9, 7);
-    const int ex = x + 44, ey = y + 58;
+    // Boîte 300 × 84 : étoile, orbite pointillée, planète rocheuse, planète à anneau.
+    c.setClipRect(x, y, 300, 84);
+    ciel(c, x, y, 300, 84, 8, 7);
+    const int ex = x + 52, ey = y + 42;
     for (int i = 0; i < 140; ++i) {
         float a = i * 2 * M_PI / 140;
         if (i % 2) continue;
-        c.fillCircle(ex + std::cos(a) * 250, ey + std::sin(a) * 38, 1, C(0x24405F));
+        c.fillCircle(ex + std::cos(a) * 200, ey + std::sin(a) * 28, 1, C(0x24405F));
     }
-    etoile(c, ex, ey, 24, coul::FOND);
-    planete(c, x + 138, y + 91, 10, 0x9FF7D8, 0x2F9FD6, 0x173F78);
-    planeteAnneau(c, x + 236, y + 50, 22, 0xF3B8FF, 0xA45CF0, 0x4B2387, 0xF2DDFF, coul::FOND);
+    etoile(c, ex, ey, 18, coul::FOND);
+    planete(c, x + 140, y + 67, 8, 0x9FF7D8, 0x2F9FD6, 0x173F78);
+    planeteAnneau(c, x + 226, y + 37, 16, 0xF3B8FF, 0xA45CF0, 0x4B2387, 0xF2DDFF, coul::FOND);
     c.clearClipRect();
 }
 
@@ -145,9 +148,20 @@ void pageAccueil(Canevas& c, const DonneesCompteur& d, const Meteo& m, const Reg
              rn.seeing > 0 ? b : "indisponible");
         std::string sousT = rn.transparence > 0 ? fmt("à %d h", rn.seeingHeure) : "indisponible";
         puce(c, x2, y1, w, hh, "TRANSP.", qualiteTransparence(rn.transparence), couleurQualite(rn.transparence), sousT);
-        puce(c, x1, y2, w, hh, "TEMP.", temperature(rn.tempMin), coul::BLANC, "minimale");
-        const char* vent = rn.ventMax < 10 ? "Faible" : rn.ventMax < 25 ? "Modéré" : rn.ventMax < 40 ? "Fort" : "Très fort";
-        puce(c, x2, y2, w, hh, "VENT", vent, rn.ventMax < 25 ? coul::BLANC : coul::ORANGE, fmt("max %d km/h", rn.ventMax));
+    }
+    {   // Indice Kp et humains dans l'espace (indépendants de la météo)
+        const int x1 = 18, x2 = 119, y2 = 212, w = 93, hh = 64;
+        if (d.kp < 0) {
+            puce(c, x1, y2, w, hh, "INDICE KP", "--", coul::GRIS, "indisponible");
+        } else {
+            const float k = std::max(d.kp, d.kpMax24);
+            const char* mot = k < 4 ? "calme" : k < 5 ? "agité" : k < 7 ? "orage" : "aurores ?";
+            char v[8];
+            snprintf(v, sizeof v, "%d", static_cast<int>(std::lround(d.kp)));
+            puce(c, x1, y2, w, hh, "INDICE KP", v, couleurKp(d.kp), std::string(mot) + " · 24 h");
+        }
+        puce(c, x2, y2, w, hh, "HUMAINS", d.espaceTotal == VALEUR_ABSENTE ? "--" : std::to_string(d.espaceTotal),
+             coul::CYAN, "dans l'espace");
     }
 
     // --- Compteur
@@ -155,12 +169,13 @@ void pageAccueil(Canevas& c, const DonneesCompteur& d, const Meteo& m, const Reg
     int esp = largeurEtiquette(c, lib, B15, 2) > 270 ? 1 : 2;
     etiquette(c, lib, 248, 18, B15, coul::CYAN, esp);
     iconeWifi(c, 530, 16, e.wifiOk ? coul::VERT : coul::ORANGE);
-    illustrationSysteme(c, 250, 48);
+    illustrationSysteme(c, 250, 44);
     std::string total = d.total == VALEUR_ABSENTE ? "----" : std::to_string(d.total);
     int W = 56, H = 100, E = 12;
     if (total.size() > 4) { W = 46; H = 90; E = 11; }
     int lw = segments(c, total, 0, 0, W, H, E, 0, true, true, false);
-    segments(c, total, 400 - lw / 2, 192 + (100 - H) / 2, W, H, E, coul::BLANC_BLEU);
+    segments(c, total, 400 - lw / 2, 140 + (100 - H) / 2, W, H, E, coul::BLANC_BLEU);
+    if (e.logo) logoEscale(c, 400 - LOGO_L / 2, 262, 0x8A94A8, coul::FOND);
 
     // --- Lune
     etiquette(c, "PHASE DE LA LUNE", 588, 18, B15, coul::JAUNE);
@@ -459,7 +474,8 @@ int zoneReglages(int x, int y) {
     for (int i = 0; i < REG_LIGNES; ++i) {
         const int y0 = REG_Y0 + i * REG_PAS;
         if (y < y0 - 4 || y > y0 + REG_H + 4) continue;
-        if (i == 4) return (x >= REG_MOINS_X - 6 && x <= REG_MOINS_X + REG_BASCULE_L + 6) ? Z_ALERTE : Z_AUCUNE;
+        if (i == 4 || i == 6)
+            return (x >= REG_MOINS_X - 6 && x <= REG_MOINS_X + REG_BASCULE_L + 6) ? (i == 4 ? Z_ALERTE : Z_LOGO) : Z_AUCUNE;
         if (x >= REG_MOINS_X - 8 && x <= REG_MOINS_X + REG_BTN_L + 4) return Z_MOINS + i;
         if (x >= REG_PLUS_X - 4 && x <= REG_PLUS_X + REG_BTN_L + 8) return Z_PLUS + i;
         return Z_AUCUNE;
@@ -485,22 +501,25 @@ void ecranReglages(Canevas& c, const PrefsUtilisateur& p, const std::string& nom
         {"Fin du mode nuit", sansNuit ? std::string("Aucune") : std::to_string(p.nuitFin) + " h"},
         {"Alerte « nouvelle exoplanète »", ""},
         {"Affichage (si l'image saute)", nomAffichage},
+        {"Logo Escale sous les étoiles", ""},
     };
     for (int i = 0; i < REG_LIGNES; ++i) {
         const int y = REG_Y0 + i * REG_PAS;
         c.fillSmoothRoundRect(24, y, 752, REG_H, 8, C(coul::CASE));
-        texte(c, lignes[i][0], 40, y + 11, S17, coul::BLANC);
-        if (i == 4) {
-            boutonReglage(c, REG_MOINS_X, y + 3, REG_BASCULE_L, REG_H - 6, p.alerte ? "Activée" : "Désactivée",
-                          p.alerte ? 0x1E6B45 : 0x5A2A2A, S17);
+        texte(c, lignes[i][0], 40, y + 9, S17, coul::BLANC);
+        if (i == 4 || i == 6) {
+            const bool on = i == 4 ? p.alerte : p.logo;
+            const char* oui = i == 4 ? "Activée" : "Affiché";
+            const char* non = i == 4 ? "Désactivée" : "Masqué";
+            boutonReglage(c, REG_MOINS_X, y + 3, REG_BASCULE_L, REG_H - 6, on ? oui : non, on ? 0x1E6B45 : 0x5A2A2A, S17);
             continue;
         }
-        texte(c, lignes[i][1], REG_MOINS_X - 20, y + 9, B24, coul::CYAN, DROITE);
+        texte(c, lignes[i][1], REG_MOINS_X - 20, y + 7, B24, coul::CYAN, DROITE);
         boutonReglage(c, REG_MOINS_X, y + 3, REG_BTN_L, REG_H - 6, "−", 0x1F3A5C);
         boutonReglage(c, REG_PLUS_X, y + 3, REG_BTN_L, REG_H - 6, "+", 0x1F3A5C);
     }
     if (redemarrage)
-        texte(c, "L'écran redémarrera en quittant les réglages.", 40, REG_Y0 + 5 * REG_PAS + REG_H + 2, S14, coul::ORANGE);
+        texte(c, "L'écran redémarrera en quittant les réglages.", 776, 26, S14, coul::ORANGE, DROITE);
     boutonReglage(c, REG_WIFI_X, REG_BAS_Y, REG_WIFI_L, REG_BAS_H, "Changer de Wi-Fi ou de ville", 0x5A3417, S17);
     boutonReglage(c, REG_RETOUR_X, REG_BAS_Y, REG_RETOUR_L, REG_BAS_H, "Retour", 0x1E6B45, S17);
     texteLimite(c, infos1, 40, 434, 720, S14, coul::GRIS);

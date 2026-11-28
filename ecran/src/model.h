@@ -13,10 +13,41 @@ constexpr int VALEUR_ABSENTE = -99999;
 
 struct Lancement {
     std::string fusee;
+    std::string fuseeComplete;
     std::string mission;
+    std::string operateur;
     std::string lieu;      // lieu court (ex. « Kourou »)
+    std::string pasDeTir;
     std::string statut;    // en français
+    std::string typeMission;  // en français
+    std::string orbite;       // en français
+    std::string descriptionEn;  // description de l'agence, en anglais
     time_t net = 0;        // heure UTC
+};
+
+struct Astronaute {
+    std::string nom;
+    std::string pays;      // code ISO à 2 lettres (« FR »)
+    std::string agence;
+    std::string role;      // en français
+    int jours = -1;        // jours passés dans l'espace depuis le lancement
+};
+
+constexpr int NB_ASTRONAUTES = 12;
+constexpr int NB_EXO_RECENTES = 10;
+
+struct ExoRecente {
+    std::string nom, etoile, methode, description, ajoutee;
+    std::string type;      // famille pour l'illustration (voir planeteType)
+    int annee = 0;
+    int distanceAl = -1;   // années-lumière
+};
+
+struct Station {
+    std::string nom;
+    int equipage = 0;
+    Astronaute astronautes[NB_ASTRONAUTES];
+    int nbAstronautes = 0;
 };
 
 // Contenu de data.json (dépôt GitHub du compteur).
@@ -29,8 +60,18 @@ struct DonneesCompteur {
     std::string chiffreValeur;         // format afficheur, ex. « 25,9 »
     std::string chiffreUnite;          // ex. « milliards de km »
     std::string chiffreLegende;        // ex. « Voyager 1 · distance »
+    std::string chiffreTexte;          // phrase complète
+    std::string chiffreExplication;    // quelques phrases de contexte
+    ExoRecente exoRecentes[NB_EXO_RECENTES];
+    int nbExoRecentes = 0;
+    std::string exoSource;
     Lancement lancements[NB_LANCEMENTS];
     int nbLancements = 0;
+    int espaceTotal = VALEUR_ABSENTE;   // humains dans l'espace (stations habitées)
+    Station stations[3];
+    int nbStations = 0;
+    float kp = -1;                      // indice Kp actuel (NOAA), -1 si inconnu
+    float kpMax24 = -1;                 // maximum prévu sur 24 h
     std::string firmwareVersion;
     std::string firmwareUrl;
     time_t recuLe = 0;
@@ -78,11 +119,14 @@ struct PrefsUtilisateur {
     int nuitFin = 7;           // heure locale ; égale au début = pas de mode nuit
     bool alerte = true;        // alerte « nouvelle exoplanète »
     int affichage = 0;         // réglage du signal vidéo (voir ecran.cpp)
+    bool logo = true;          // logo Escale sous les étoiles sur l'accueil
 };
 
 struct EtatEcran {
     int page = 0;              // 0 accueil, 1 compteur, 2 météo
     bool reglages = false;     // page Réglages ouverte
+    int vue = 0;               // fiche ouverte depuis l'accueil (0 aucune, voir fiches.h)
+    bool logo = true;          // logo Escale sous les étoiles sur l'accueil
     bool alerte = false;       // page 2 en mode « nouvelle exoplanète »
     bool clignote = false;     // phase du clignotement de l'alerte
     bool wifiOk = false;

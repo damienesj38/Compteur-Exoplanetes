@@ -126,7 +126,25 @@ bool initEcran(int n) {
     return true;
 }
 
+static int imagesIdentiques = 0;
+
+static void copierEtBasculer(int y0, int y1);
+
 void afficher() {
+    imagesIdentiques = 1;
+    copierEtBasculer(0, H);
+}
+
+void afficherLignes(int y0, int y1) {
+    if (imagesIdentiques < 2) {
+        ++imagesIdentiques;
+        copierEtBasculer(0, H);
+    } else {
+        copierEtBasculer(std::max(0, y0), std::min(H, y1));
+    }
+}
+
+static void copierEtBasculer(int y0, int y1) {
     if (!panneau) return;
     const int arriere = 1 - imageAffichee;
     // Le canevas LovyanGFX range ses pixels RGB565 octets inversés : on les remet
@@ -136,8 +154,8 @@ void afficher() {
     // Copie par tranches de 40 lignes, avec une courte pause entre chacune, pour ne
     // pas monopoliser la PSRAM pendant que l'écran lit l'image affichée.
     constexpr int TRANCHE = L * 40 / 2;
-    for (int debut = 0; debut < L * H / 2; debut += TRANCHE) {
-        const int fin = std::min(debut + TRANCHE, L * H / 2);
+    for (int debut = y0 * L / 2; debut < y1 * L / 2; debut += TRANCHE) {
+        const int fin = std::min(debut + TRANCHE, y1 * L / 2);
         for (int i = debut; i < fin; ++i) {
             const uint32_t x = src[i];
             dst[i] = ((x & 0x00FF00FFu) << 8) | ((x >> 8) & 0x00FF00FFu);

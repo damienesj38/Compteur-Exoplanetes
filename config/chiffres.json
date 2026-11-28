@@ -1,5 +1,5 @@
 {
-  "_aide": "Réserve du chiffre du jour. Types : distance et temps_lumiere (calculés chaque jour avec JPL Horizons), jours_depuis, jours_avant, moyenne_exo, et fixe (valeur, unite, legende et texte écrits à la main). Pour l'écran : 'valeur' ne contient que des chiffres, espaces, virgules, points, deux-points, + ou -, et reste courte ; 'unite' tient sur 2 petites lignes ; 'legende' sur 2 lignes (environ 50 caractères). 'cible' = identifiant Horizons, 'verif' = mot qui doit figurer dans le nom renvoyé par Horizons. Un chiffre ne revient pas avant 'ecart_minimum_jours' (voir reglages.json). Pour en ajouter un, copier une ligne et changer l'id.",
+  "_aide": "Réserve du chiffre du jour. Types : distance et temps_lumiere (calculés chaque jour avec JPL Horizons), jours_depuis, jours_avant, moyenne_exo, et fixe (valeur, unite, legende et texte écrits à la main). Pour l'écran : 'valeur' ne contient que des chiffres, espaces, virgules, points, deux-points, + ou -, et reste courte ; 'unite' tient sur 2 petites lignes ; 'legende' sur 2 lignes (environ 50 caractères). 'cible' = identifiant Horizons, 'verif' = mot qui doit figurer dans le nom renvoyé par Horizons. Un chiffre ne revient pas avant 'ecart_minimum_jours' (voir reglages.json). Pour en ajouter un, copier une ligne et changer l'id. 'explication' : deux ou trois phrases de contexte, affichées quand on touche le chiffre du jour sur l'écran.",
   "chiffres": [
     {
       "id": "voyager1_distance",
@@ -7,7 +7,8 @@
       "cible": "-31",
       "verif": "voyager 1",
       "legende": "Voyager 1 · distance",
-      "texte": "Voyager 1, l'objet humain le plus lointain, est à {valeur} {unite} de la Terre."
+      "texte": "Voyager 1, l'objet humain le plus lointain, est à {valeur} {unite} de la Terre.",
+      "explication": "Lancée en 1977, Voyager 1 a survolé Jupiter en 1979 puis Saturne en 1980, avant de filer hors du plan des planètes. Elle s'éloigne encore de plus de 60 000 km/h. Son générateur nucléaire faiblit d'année en année et la NASA éteint peu à peu ses instruments pour la faire durer."
     },
     {
       "id": "voyager2_distance",
@@ -15,7 +16,8 @@
       "cible": "-32",
       "verif": "voyager 2",
       "legende": "Voyager 2 · distance",
-      "texte": "Voyager 2 est à {valeur} {unite} de la Terre."
+      "texte": "Voyager 2 est à {valeur} {unite} de la Terre.",
+      "explication": "Voyager 2 reste la seule sonde à avoir visité Uranus (1986) et Neptune (1989). Elle a rejoint l'espace interstellaire en novembre 2018, six ans après sa jumelle. Comme Voyager 1, elle emporte un disque doré avec des sons et des images de la Terre."
     },
     {
       "id": "newhorizons_distance",
@@ -23,7 +25,8 @@
       "cible": "-98",
       "verif": "new horizons",
       "legende": "New Horizons · distance",
-      "texte": "La sonde New Horizons, passée près de Pluton en 2015, est à {valeur} {unite} de nous."
+      "texte": "La sonde New Horizons, passée près de Pluton en 2015, est à {valeur} {unite} de nous.",
+      "explication": "Lancée en janvier 2006, New Horizons a révélé le grand cœur glacé de Pluton lors de son survol du 14 juillet 2015. Le 1er janvier 2019, elle a frôlé Arrokoth, l'objet le plus lointain jamais visité. Elle explore aujourd'hui la ceinture de Kuiper."
     },
     {
       "id": "jwst_distance",
@@ -31,7 +34,8 @@
       "cible": "-170",
       "verif": "webb",
       "legende": "James Webb · distance",
-      "texte": "Le télescope James Webb est à {valeur} {unite} de la Terre."
+      "texte": "Le télescope James Webb est à {valeur} {unite} de la Terre.",
+      "explication": "Le télescope James Webb ne tourne pas autour de la Terre : il orbite autour du point de Lagrange L2, à environ 1,5 million de km, à l'opposé du Soleil. Son pare-soleil grand comme un court de tennis garde ses instruments à environ -230 °C, indispensable pour observer en infrarouge."
     },
     {
       "id": "parker_distance",
@@ -39,7 +43,8 @@
       "cible": "-96",
       "verif": "parker",
       "legende": "Parker Solar Probe",
-      "texte": "La sonde Parker, qui frôle le Soleil, est à {valeur} {unite} de la Terre."
+      "texte": "La sonde Parker, qui frôle le Soleil, est à {valeur} {unite} de la Terre.",
+      "explication": "Lancée en 2018, la sonde Parker plonge régulièrement dans la couronne solaire. Le 24 décembre 2024, elle est passée à environ 6,1 millions de km de la surface du Soleil, à près de 690 000 km/h : l'objet le plus rapide jamais construit. Son bouclier thermique encaisse plus de 1 000 °C."
     },
     {
       "id": "clipper_distance",
@@ -47,7 +52,8 @@
       "cible": "-159",
       "verif": "clipper",
       "legende": "Europa Clipper · distance",
-      "texte": "Europa Clipper, en route vers Jupiter, est à {valeur} {unite} de la Terre."
+      "texte": "Europa Clipper, en route vers Jupiter, est à {valeur} {unite} de la Terre.",
+      "explication": "Lancée en octobre 2024, Europa Clipper doit atteindre Jupiter en 2030. Elle survolera des dizaines de fois Europe, une lune qui cache un océan d'eau liquide sous sa croûte de glace, pour savoir si cet océan pourrait être habitable. C'est la plus grande sonde planétaire jamais construite par la NASA."
     },
     {
       "id": "juice_distance",
@@ -55,7 +61,8 @@
       "cible": "-28",
       "verif": "juice",
       "legende": "Juice · distance",
-      "texte": "La sonde européenne Juice, en route vers Jupiter, est à {valeur} {unite} de la Terre."
+      "texte": "La sonde européenne Juice, en route vers Jupiter, est à {valeur} {unite} de la Terre.",
+      "explication": "Juice (JUpiter ICy moons Explorer) a décollé de Kourou sur une Ariane 5 en avril 2023. Elle doit arriver près de Jupiter en 2031, puis se placer en orbite autour de Ganymède : ce sera la première sonde en orbite autour d'une lune autre que la nôtre. Ganymède, Europe et Callisto pourraient abriter des océans souterrains."
     },
     {
       "id": "solarorbiter_distance",
@@ -63,7 +70,8 @@
       "cible": "-144",
       "verif": "solar orbiter",
       "legende": "Solar Orbiter · distance",
-      "texte": "Solar Orbiter est à {valeur} {unite} de la Terre."
+      "texte": "Solar Orbiter est à {valeur} {unite} de la Terre.",
+      "explication": "Solar Orbiter, mission de l'ESA avec la NASA lancée en 2020, s'approche du Soleil plus près que Mercure. En se servant de survols de Vénus pour incliner peu à peu son orbite, elle a pris en 2025 les premières images des pôles du Soleil, invisibles depuis la Terre."
     },
     {
       "id": "bepicolombo_distance",
@@ -71,7 +79,8 @@
       "cible": "-121",
       "verif": "bepi",
       "legende": "BepiColombo · distance",
-      "texte": "BepiColombo, la mission européenne et japonaise vers Mercure, est à {valeur} {unite} de la Terre."
+      "texte": "BepiColombo, la mission européenne et japonaise vers Mercure, est à {valeur} {unite} de la Terre.",
+      "explication": "Lancée en 2018, BepiColombo emporte deux sondes : MPO pour l'ESA et Mio pour l'agence japonaise JAXA. Il lui a fallu neuf survols planétaires (Terre, Vénus, Mercure) pour freiner suffisamment, car rejoindre Mercure, si près du Soleil, coûte plus d'énergie que d'aller vers Pluton."
     },
     {
       "id": "lucy_distance",
@@ -79,7 +88,8 @@
       "cible": "-49",
       "verif": "lucy",
       "legende": "Lucy · distance",
-      "texte": "La sonde Lucy, en route vers les astéroïdes troyens, est à {valeur} {unite} de la Terre."
+      "texte": "La sonde Lucy, en route vers les astéroïdes troyens, est à {valeur} {unite} de la Terre.",
+      "explication": "Lucy, lancée en 2021, doit visiter un nombre record d'astéroïdes, dont plusieurs troyens de Jupiter, qui partagent l'orbite de la planète. En chemin, elle a découvert que le petit astéroïde Dinkinesh avait une lune double. Son nom rend hommage au célèbre fossile Lucy, comme ces astéroïdes sont des « fossiles » du Système solaire."
     },
     {
       "id": "psyche_distance",
@@ -87,7 +97,8 @@
       "cible": "-255",
       "verif": "psyche",
       "legende": "Sonde Psyche · distance",
-      "texte": "La sonde Psyche, en route vers l'astéroïde métallique du même nom, est à {valeur} {unite} de la Terre."
+      "texte": "La sonde Psyche, en route vers l'astéroïde métallique du même nom, est à {valeur} {unite} de la Terre.",
+      "explication": "La sonde Psyche, lancée en octobre 2023, doit atteindre en 2029 l'astéroïde (16) Psyché, riche en métal. Il pourrait s'agir du cœur à nu d'une ancienne planète en formation, un objet impossible à observer directement sur Terre. Elle avance grâce à des moteurs ioniques à effet Hall."
     },
     {
       "id": "mercure_distance",
@@ -95,7 +106,8 @@
       "cible": "199",
       "verif": "mercury",
       "legende": "Mercure · distance",
-      "texte": "Mercure est à {valeur} {unite} de la Terre aujourd'hui."
+      "texte": "Mercure est à {valeur} {unite} de la Terre aujourd'hui.",
+      "explication": "La distance Terre-Mercure varie d'environ 77 à 222 millions de km selon la position des deux planètes. Surprise : en moyenne dans le temps, Mercure est la planète la plus proche de la Terre, et même de toutes les autres planètes, car elle ne s'éloigne jamais beaucoup du Soleil."
     },
     {
       "id": "venus_distance",
@@ -103,7 +115,8 @@
       "cible": "299",
       "verif": "venus",
       "legende": "Vénus · distance",
-      "texte": "Vénus est à {valeur} {unite} de la Terre aujourd'hui."
+      "texte": "Vénus est à {valeur} {unite} de la Terre aujourd'hui.",
+      "explication": "Vénus est la planète qui s'approche le plus de la Terre : environ 38 millions de km au plus près. Mais elle peut aussi passer de l'autre côté du Soleil, à plus de 250 millions de km. Brillante à l'aube ou au crépuscule, c'est « l'étoile du berger », en réalité une planète couverte de nuages acides."
     },
     {
       "id": "mars_distance",
@@ -111,7 +124,8 @@
       "cible": "499",
       "verif": "mars",
       "legende": "Mars · distance",
-      "texte": "Mars est à {valeur} {unite} de la Terre aujourd'hui."
+      "texte": "Mars est à {valeur} {unite} de la Terre aujourd'hui.",
+      "explication": "Mars se rapproche tous les 26 mois environ, lors des oppositions : c'est le moment des lancements vers la planète rouge. Sa distance varie d'environ 55 millions de km (record de 2003) à 400 millions de km, quand elle est de l'autre côté du Soleil."
     },
     {
       "id": "jupiter_distance",
@@ -119,7 +133,8 @@
       "cible": "599",
       "verif": "jupiter",
       "legende": "Jupiter · distance",
-      "texte": "Jupiter est à {valeur} {unite} de la Terre aujourd'hui."
+      "texte": "Jupiter est à {valeur} {unite} de la Terre aujourd'hui.",
+      "explication": "Jupiter, la plus grande planète, oscille entre environ 590 et 970 millions de km de la Terre. Même de si loin, c'est souvent l'astre le plus brillant de la nuit après la Lune et Vénus. Une petite lunette suffit pour voir ses quatre grandes lunes découvertes par Galilée en 1610."
     },
     {
       "id": "saturne_distance",
@@ -127,7 +142,8 @@
       "cible": "699",
       "verif": "saturn",
       "legende": "Saturne · distance",
-      "texte": "Saturne est à {valeur} {unite} de la Terre aujourd'hui."
+      "texte": "Saturne est à {valeur} {unite} de la Terre aujourd'hui.",
+      "explication": "Saturne se trouve entre environ 1,2 et 1,7 milliard de km de la Terre. Ses anneaux, larges de plus de 250 000 km mais souvent épais de quelques dizaines de mètres seulement, sont faits de blocs de glace. On les voit dans un petit télescope, sauf quand ils se présentent par la tranche, comme en 2025."
     },
     {
       "id": "uranus_distance",
@@ -135,7 +151,8 @@
       "cible": "799",
       "verif": "uranus",
       "legende": "Uranus · distance",
-      "texte": "Uranus est à {valeur} {unite} de la Terre aujourd'hui."
+      "texte": "Uranus est à {valeur} {unite} de la Terre aujourd'hui.",
+      "explication": "Uranus, à environ 2,6 à 3,2 milliards de km, est à la limite de la visibilité à l'œil nu. Découverte par William Herschel en 1781, c'est la première planète trouvée au télescope. Elle tourne couchée sur le côté, avec un axe incliné d'environ 98°."
     },
     {
       "id": "neptune_distance",
@@ -143,7 +160,8 @@
       "cible": "899",
       "verif": "neptune",
       "legende": "Neptune · distance",
-      "texte": "Neptune est à {valeur} {unite} de la Terre aujourd'hui."
+      "texte": "Neptune est à {valeur} {unite} de la Terre aujourd'hui.",
+      "explication": "Neptune, à plus de 4,3 milliards de km, est invisible à l'œil nu. Elle a été découverte en 1846 grâce aux calculs d'Urbain Le Verrier, qui avait déduit sa position des perturbations de l'orbite d'Uranus. Une seule sonde l'a visitée : Voyager 2, en 1989."
     },
     {
       "id": "pluton_distance",
@@ -151,7 +169,8 @@
       "cible": "999",
       "verif": "pluto",
       "legende": "Pluton · distance",
-      "texte": "Pluton est à {valeur} {unite} de la Terre aujourd'hui."
+      "texte": "Pluton est à {valeur} {unite} de la Terre aujourd'hui.",
+      "explication": "Pluton met 248 ans à faire le tour du Soleil sur une orbite très allongée : elle passe parfois plus près du Soleil que Neptune. Découverte en 1930 par Clyde Tombaugh, elle a été classée planète naine en 2006. Sa lumière est trop faible pour l'œil nu."
     },
     {
       "id": "lune_distance",
@@ -159,7 +178,8 @@
       "cible": "301",
       "verif": "moon",
       "legende": "Lune · distance",
-      "texte": "La Lune est à {valeur} {unite} de la Terre aujourd'hui."
+      "texte": "La Lune est à {valeur} {unite} de la Terre aujourd'hui.",
+      "explication": "La distance de la Lune varie d'environ 356 000 km au périgée à 407 000 km à l'apogée, car son orbite est légèrement elliptique. Une pleine lune proche du périgée paraît environ 14 % plus grande qu'à l'apogée : c'est ce qu'on appelle une « super lune »."
     },
     {
       "id": "soleil_distance",
@@ -167,7 +187,8 @@
       "cible": "10",
       "verif": "sun",
       "legende": "Soleil · distance",
-      "texte": "Le Soleil est à {valeur} {unite} de la Terre aujourd'hui."
+      "texte": "Le Soleil est à {valeur} {unite} de la Terre aujourd'hui.",
+      "explication": "La Terre est au plus près du Soleil début janvier (environ 147 millions de km) et au plus loin début juillet (environ 152 millions de km). Ce n'est donc pas la distance qui fait les saisons, mais l'inclinaison de l'axe terrestre."
     },
     {
       "id": "voyager1_lumiere",
@@ -175,7 +196,8 @@
       "cible": "-31",
       "verif": "voyager 1",
       "legende": "Signal de Voyager 1",
-      "texte": "Un signal radio met {texte_duree} pour aller de la Terre à Voyager 1."
+      "texte": "Un signal radio met {texte_duree} pour aller de la Terre à Voyager 1.",
+      "explication": "Les ondes radio voyagent à la vitesse de la lumière, près de 300 000 km/s. Pour Voyager 1, un aller-retour de commande prend donc près de deux jours. Son émetteur n'a qu'une vingtaine de watts : les grandes antennes de 70 m du réseau de la NASA captent un signal d'une faiblesse extrême."
     },
     {
       "id": "voyager2_lumiere",
@@ -183,7 +205,8 @@
       "cible": "-32",
       "verif": "voyager 2",
       "legende": "Signal de Voyager 2",
-      "texte": "Un signal radio met {texte_duree} pour aller de la Terre à Voyager 2."
+      "texte": "Un signal radio met {texte_duree} pour aller de la Terre à Voyager 2.",
+      "explication": "Voyager 2 file vers le sud du ciel : seule la grande antenne de Canberra, en Australie, peut encore lui envoyer des ordres. Chaque commande met de longues heures à arriver, et la réponse autant à revenir, ce qui impose de tout préparer très à l'avance."
     },
     {
       "id": "newhorizons_lumiere",
@@ -191,7 +214,8 @@
       "cible": "-98",
       "verif": "new horizons",
       "legende": "Signal de New Horizons",
-      "texte": "Un message envoyé à New Horizons met {texte_duree} pour l'atteindre."
+      "texte": "Un message envoyé à New Horizons met {texte_duree} pour l'atteindre.",
+      "explication": "Avec un tel délai, impossible de piloter New Horizons en direct : la sonde exécute seule des séquences programmées à l'avance. Lors du survol de Pluton, en 2015, il a fallu environ 15 mois pour rapatrier toutes les données, à cause du très faible débit à cette distance."
     },
     {
       "id": "jupiter_lumiere",
@@ -199,7 +223,8 @@
       "cible": "599",
       "verif": "jupiter",
       "legende": "Lumière de Jupiter",
-      "texte": "La lumière de Jupiter met {texte_duree} pour nous parvenir aujourd'hui."
+      "texte": "La lumière de Jupiter met {texte_duree} pour nous parvenir aujourd'hui.",
+      "explication": "C'est en observant les éclipses de Io, une lune de Jupiter, que l'astronome danois Ole Rømer a montré en 1676 que la lumière ne se propage pas instantanément. Selon la distance de Jupiter, ces éclipses survenaient en avance ou en retard de plusieurs minutes."
     },
     {
       "id": "neptune_lumiere",
@@ -207,7 +232,8 @@
       "cible": "899",
       "verif": "neptune",
       "legende": "Lumière de Neptune",
-      "texte": "La lumière de Neptune met {texte_duree} pour nous parvenir."
+      "texte": "La lumière de Neptune met {texte_duree} pour nous parvenir.",
+      "explication": "Quand on regarde Neptune au télescope, on la voit telle qu'elle était il y a environ quatre heures. Un signal envoyé à une sonde là-bas ferait l'aller-retour en plus de huit heures : Voyager 2 a survolé Neptune en 1989 en suivant un programme chargé longtemps à l'avance."
     },
     {
       "id": "soleil_lumiere",
@@ -215,140 +241,160 @@
       "cible": "10",
       "verif": "sun",
       "legende": "Lumière du Soleil",
-      "texte": "La lumière du Soleil met {texte_duree} pour nous parvenir aujourd'hui."
+      "texte": "La lumière du Soleil met {texte_duree} pour nous parvenir aujourd'hui.",
+      "explication": "Nous voyons toujours le Soleil avec environ 8 minutes et 20 secondes de retard. S'il disparaissait brusquement, nous ne nous en rendrions compte qu'au bout de ce délai, et la Terre continuerait à suivre son orbite pendant ce temps, car la gravité se propage elle aussi à la vitesse de la lumière."
     },
     {
       "id": "jours_spoutnik",
       "type": "jours_depuis",
       "date": "1957-10-04",
       "legende": "jours depuis Spoutnik 1",
-      "texte": "{valeur} jours depuis le lancement de Spoutnik 1, le premier satellite artificiel, soit {annees} ans."
+      "texte": "{valeur} jours depuis le lancement de Spoutnik 1, le premier satellite artificiel, soit {annees} ans.",
+      "explication": "Le 4 octobre 1957, l'URSS a placé en orbite Spoutnik 1, une sphère de 58 cm et 83,6 kg munie de quatre antennes. Ses « bip-bip » radio étaient captés par les radioamateurs du monde entier. Le choc fut tel aux États-Unis qu'il déclencha la course à l'espace et la création de la NASA en 1958."
     },
     {
       "id": "jours_gagarine",
       "type": "jours_depuis",
       "date": "1961-04-12",
       "legende": "jours depuis Gagarine",
-      "texte": "{valeur} jours depuis le vol de Youri Gagarine, premier humain dans l'espace."
+      "texte": "{valeur} jours depuis le vol de Youri Gagarine, premier humain dans l'espace.",
+      "explication": "Le 12 avril 1961, le Soviétique Youri Gagarine a fait le tour de la Terre en 108 minutes à bord de Vostok 1. Âgé de 27 ans, il est devenu le premier humain dans l'espace. Il a quitté sa capsule en parachute pour atterrir, ce qui fut longtemps tenu secret."
     },
     {
       "id": "jours_apollo11",
       "type": "jours_depuis",
       "date": "1969-07-20",
       "legende": "jours depuis Apollo 11",
-      "texte": "{valeur} jours depuis l'alunissage d'Apollo 11, soit {annees} ans."
+      "texte": "{valeur} jours depuis l'alunissage d'Apollo 11, soit {annees} ans.",
+      "explication": "Le 21 juillet 1969 (heure française), Neil Armstrong et Buzz Aldrin ont marché sur la Lune pendant environ deux heures et demie, pendant que Michael Collins restait en orbite. Douze astronautes au total ont foulé le sol lunaire entre 1969 et 1972, tous américains."
     },
     {
       "id": "jours_voyager2",
       "type": "jours_depuis",
       "date": "1977-08-20",
       "legende": "jours de vol de Voyager 2",
-      "texte": "Voyager 2 voyage depuis {valeur} jours. Elle a décollé le 20 août 1977."
+      "texte": "Voyager 2 voyage depuis {valeur} jours. Elle a décollé le 20 août 1977.",
+      "explication": "Voyager 2 a décollé seize jours avant Voyager 1, mais sur une trajectoire plus lente qui lui a permis de visiter les quatre planètes géantes grâce à un alignement qui ne se produit qu'environ tous les 175 ans. Elle fonctionne toujours, près de cinquante ans plus tard."
     },
     {
       "id": "jours_voyager1",
       "type": "jours_depuis",
       "date": "1977-09-05",
       "legende": "jours de vol de Voyager 1",
-      "texte": "Voyager 1 voyage depuis {valeur} jours. Elle a décollé le 5 septembre 1977."
+      "texte": "Voyager 1 voyage depuis {valeur} jours. Elle a décollé le 5 septembre 1977.",
+      "explication": "Voyager 1 a décollé après sa jumelle, mais sur une route plus rapide, et l'a doublée en chemin. Le 14 février 1990, elle a pris la célèbre photo de la Terre « point bleu pâle », vue depuis environ 6 milliards de km. Elle reste l'objet humain le plus lointain."
     },
     {
       "id": "jours_hubble",
       "type": "jours_depuis",
       "date": "1990-04-24",
       "legende": "jours depuis Hubble",
-      "texte": "{valeur} jours depuis le lancement du télescope Hubble, soit {annees} ans."
+      "texte": "{valeur} jours depuis le lancement du télescope Hubble, soit {annees} ans.",
+      "explication": "Hubble a été mis en orbite le 24 avril 1990 par la navette Discovery. Son miroir de 2,4 m avait un défaut, corrigé par des astronautes en 1993. Cinq missions de réparation plus tard, il a notamment permis de mesurer l'expansion de l'Univers et de photographier des galaxies très lointaines."
     },
     {
       "id": "jours_pulsar",
       "type": "jours_depuis",
       "date": "1992-01-09",
       "legende": "jours depuis 1res exoplanètes",
-      "texte": "{valeur} jours depuis la publication des premières exoplanètes, en orbite autour d'un pulsar."
+      "texte": "{valeur} jours depuis la publication des premières exoplanètes, en orbite autour d'un pulsar.",
+      "explication": "En 1992, les astronomes Aleksander Wolszczan et Dale Frail ont annoncé les premières exoplanètes confirmées, autour du pulsar PSR B1257+12, le cadavre d'une étoile massive. Elles ont été trouvées grâce aux infimes irrégularités des impulsions radio du pulsar."
     },
     {
       "id": "jours_51peg",
       "type": "jours_depuis",
       "date": "1995-10-06",
       "legende": "jours depuis 51 Pegasi b",
-      "texte": "{valeur} jours depuis l'annonce de 51 Pegasi b, première exoplanète autour d'une étoile semblable au Soleil."
+      "texte": "{valeur} jours depuis l'annonce de 51 Pegasi b, première exoplanète autour d'une étoile semblable au Soleil.",
+      "explication": "Le 6 octobre 1995, les Suisses Michel Mayor et Didier Queloz ont annoncé 51 Pegasi b, découverte avec un spectrographe de l'Observatoire de Haute-Provence. C'est un « Jupiter chaud » qui fait le tour de son étoile en 4,2 jours. Cette découverte leur a valu le prix Nobel de physique en 2019."
     },
     {
       "id": "jours_iss",
       "type": "jours_depuis",
       "date": "2000-11-02",
       "legende": "jours d'ISS habitée",
-      "texte": "La Station spatiale internationale est habitée sans interruption depuis {valeur} jours."
+      "texte": "La Station spatiale internationale est habitée sans interruption depuis {valeur} jours.",
+      "explication": "Depuis l'arrivée de l'Expédition 1 le 2 novembre 2000, il y a toujours eu des humains à bord de la Station spatiale internationale. Elle fait le tour de la Terre en environ 90 minutes, à quelque 400 km d'altitude, et son équipage voit donc seize levers de Soleil par jour."
     },
     {
       "id": "jours_curiosity",
       "type": "jours_depuis",
       "date": "2012-08-06",
       "legende": "jours de Curiosity sur Mars",
-      "texte": "Le rover Curiosity est sur Mars depuis {valeur} jours."
+      "texte": "Le rover Curiosity est sur Mars depuis {valeur} jours.",
+      "explication": "Curiosity s'est posée le 6 août 2012 dans le cratère Gale, suspendue sous une « grue volante » à fusées. Alimentée par un générateur nucléaire, elle gravit depuis le mont Sharp, dont les couches de roche racontent comment Mars a perdu son eau. Elle a montré que la planète avait autrefois des lacs habitables."
     },
     {
       "id": "jours_interstellaire",
       "type": "jours_depuis",
       "date": "2012-08-25",
       "legende": "jours hors de l'héliosphère",
-      "texte": "Voyager 1 est dans l'espace interstellaire depuis {valeur} jours."
+      "texte": "Voyager 1 est dans l'espace interstellaire depuis {valeur} jours.",
+      "explication": "Le 25 août 2012, Voyager 1 a franchi l'héliopause, la frontière où le vent solaire cède la place au milieu interstellaire. Elle est devenue le premier objet humain dans l'espace interstellaire. Elle reste pourtant dans le Système solaire, loin avant le nuage d'Oort, dont la limite est estimée à plus de 100 000 fois la distance Terre-Soleil."
     },
     {
       "id": "jours_philae",
       "type": "jours_depuis",
       "date": "2014-11-12",
       "legende": "jours depuis Philae",
-      "texte": "{valeur} jours depuis l'atterrissage de Philae sur la comète Tchouri."
+      "texte": "{valeur} jours depuis l'atterrissage de Philae sur la comète Tchouri.",
+      "explication": "Le 12 novembre 2014, le petit atterrisseur Philae, largué par la sonde européenne Rosetta, s'est posé sur la comète 67P/Tchourioumov-Guérassimenko. Il a rebondi deux fois avant de s'immobiliser dans l'ombre d'une falaise, mais a pu transmettre ses premières mesures avant d'épuiser sa batterie."
     },
     {
       "id": "jours_pluton",
       "type": "jours_depuis",
       "date": "2015-07-14",
       "legende": "jours depuis le survol de Pluton",
-      "texte": "{valeur} jours depuis le survol de Pluton par New Horizons."
+      "texte": "{valeur} jours depuis le survol de Pluton par New Horizons.",
+      "explication": "Le 14 juillet 2015, New Horizons est passée à environ 12 500 km de la surface de Pluton, à près de 50 000 km/h. Elle a découvert des montagnes de glace d'eau, des plaines d'azote gelé et le fameux cœur, baptisé Tombaugh Regio, en hommage à celui qui découvrit Pluton."
     },
     {
       "id": "jours_pesquet",
       "type": "jours_depuis",
       "date": "2016-11-17",
       "legende": "jours depuis Pesquet 1er vol",
-      "texte": "{valeur} jours depuis le premier décollage de Thomas Pesquet vers l'ISS."
+      "texte": "{valeur} jours depuis le premier décollage de Thomas Pesquet vers l'ISS.",
+      "explication": "Le 17 novembre 2016, Thomas Pesquet a décollé de Baïkonour à bord d'un Soyouz pour la mission Proxima, sept ans après son recrutement comme astronaute de l'ESA. Il est retourné sur l'ISS en 2021 pour la mission Alpha, à bord d'un Crew Dragon, et en a été le commandant."
     },
     {
       "id": "jours_perseverance",
       "type": "jours_depuis",
       "date": "2021-02-18",
       "legende": "jours de Perseverance",
-      "texte": "Le rover Perseverance est sur Mars depuis {valeur} jours."
+      "texte": "Le rover Perseverance est sur Mars depuis {valeur} jours.",
+      "explication": "Perseverance s'est posée le 18 février 2021 dans le cratère Jezero, un ancien lac martien. Elle prélève des échantillons de roche dans des tubes en vue d'un éventuel retour sur Terre. Elle a emporté Ingenuity, le premier hélicoptère à voler sur une autre planète, qui a réalisé 72 vols."
     },
     {
       "id": "jours_jwst",
       "type": "jours_depuis",
       "date": "2021-12-25",
       "legende": "jours depuis James Webb",
-      "texte": "{valeur} jours depuis le lancement du télescope James Webb."
+      "texte": "{valeur} jours depuis le lancement du télescope James Webb.",
+      "explication": "Le télescope James Webb a décollé de Kourou le 25 décembre 2021 sur une Ariane 5. Le lancement fut si précis que le télescope a économisé du carburant, ce qui devrait lui permettre de fonctionner bien au-delà des dix ans prévus. Son miroir de 6,5 m observe les premières galaxies et l'atmosphère d'exoplanètes."
     },
     {
       "id": "avant_eclipse_2027",
       "type": "jours_avant",
       "date": "2027-08-02",
       "legende": "jours avant l'éclipse 2027",
-      "texte": "Plus que {valeur} jours avant l'éclipse totale de Soleil du 2 août 2027."
+      "texte": "Plus que {valeur} jours avant l'éclipse totale de Soleil du 2 août 2027.",
+      "explication": "Le 2 août 2027, l'ombre de la Lune traversera le sud de l'Espagne, le Maroc, l'Algérie, la Tunisie, la Libye, l'Égypte et la péninsule arabique. Près de Louxor, la totalité durera environ 6 minutes 20 secondes, l'une des plus longues du siècle. En France, l'éclipse ne sera que partielle."
     },
     {
       "id": "avant_halley",
       "type": "jours_avant",
       "date": "2061-07-28",
       "legende": "jours avant la comète de Halley",
-      "texte": "Plus que {valeur} jours avant le retour de la comète de Halley près du Soleil."
+      "texte": "Plus que {valeur} jours avant le retour de la comète de Halley près du Soleil.",
+      "explication": "La comète de Halley revient près du Soleil environ tous les 76 ans. Son prochain passage au plus près du Soleil est attendu le 28 juillet 2061. Lors du précédent, en 1986, la sonde européenne Giotto a photographié son noyau en forme de cacahuète, d'une quinzaine de kilomètres."
     },
     {
       "id": "moyenne_exo_mois",
       "type": "moyenne_exo",
       "depuis": "1995-10-06",
       "legende": "objets catalogués par mois",
-      "texte": "Depuis 51 Pegasi b, le catalogue s'enrichit en moyenne de {valeur} objets extrasolaires par mois."
+      "texte": "Depuis 51 Pegasi b, le catalogue s'enrichit en moyenne de {valeur} objets extrasolaires par mois.",
+      "explication": "Le rythme des découvertes s'est envolé avec les télescopes spatiaux chasseurs de transits : Kepler (2009-2018), puis TESS depuis 2018, qui guettent la petite baisse de lumière quand une planète passe devant son étoile. La plupart des découvertes sont aujourd'hui annoncées par lots."
     },
     {
       "id": "soleil_diametre",
@@ -356,7 +402,8 @@
       "valeur": "1,39",
       "unite": "million de km",
       "legende": "Diamètre du Soleil, 109 fois celui de la Terre",
-      "texte": "Le Soleil mesure 1 392 700 km de diamètre, environ 109 fois la Terre."
+      "texte": "Le Soleil mesure 1 392 700 km de diamètre, environ 109 fois la Terre.",
+      "explication": "Le Soleil est une étoile naine jaune tout à fait banale : certaines étoiles sont des centaines de fois plus grandes. Pourtant, alignées côte à côte, il faudrait 109 Terres pour couvrir son diamètre. Vu de la Terre, il a quasiment la même taille apparente que la Lune, d'où les éclipses totales."
     },
     {
       "id": "soleil_masse_part",
@@ -364,7 +411,8 @@
       "valeur": "99,86",
       "unite": "%",
       "legende": "Part de la masse du Système solaire dans le Soleil",
-      "texte": "Le Soleil concentre à lui seul 99,86 % de la masse du Système solaire."
+      "texte": "Le Soleil concentre à lui seul 99,86 % de la masse du Système solaire.",
+      "explication": "Jupiter représente à elle seule plus des deux tiers de la masse qui reste. Les autres planètes, les lunes, les astéroïdes et les comètes se partagent quelques millièmes de pourcent. C'est cette énorme masse qui tient tout le Système solaire en orbite, jusqu'aux lointaines comètes."
     },
     {
       "id": "soleil_coeur",
@@ -372,7 +420,8 @@
       "valeur": "15",
       "unite": "millions de °C",
       "legende": "Température au cœur du Soleil",
-      "texte": "Au cœur du Soleil, où l'hydrogène fusionne, il fait 15 millions de degrés."
+      "texte": "Au cœur du Soleil, où l'hydrogène fusionne, il fait 15 millions de degrés.",
+      "explication": "Au centre du Soleil, la pression et la température sont si élevées que les noyaux d'hydrogène fusionnent pour former de l'hélium, en libérant de l'énergie. Cette énergie met très longtemps à remonter jusqu'à la surface, avant de rejoindre la Terre en un peu plus de 8 minutes."
     },
     {
       "id": "soleil_surface",
@@ -380,7 +429,8 @@
       "valeur": "5 500",
       "unite": "°C",
       "legende": "Température de la surface visible du Soleil",
-      "texte": "La photosphère, surface visible du Soleil, est à environ 5 500 °C."
+      "texte": "La photosphère, surface visible du Soleil, est à environ 5 500 °C.",
+      "explication": "La photosphère est la couche d'où s'échappe la lumière que nous voyons. Les taches solaires y paraissent sombres parce qu'elles sont plus froides, environ 1 500 °C de moins, à cause d'un champ magnétique intense qui freine la remontée de la chaleur."
     },
     {
       "id": "soleil_couronne",
@@ -388,7 +438,8 @@
       "valeur": "1-2",
       "unite": "millions de °C",
       "legende": "Couronne solaire, bien plus chaude que la surface",
-      "texte": "La couronne solaire atteint 1 à 2 millions de degrés, bien plus que la surface."
+      "texte": "La couronne solaire atteint 1 à 2 millions de degrés, bien plus que la surface.",
+      "explication": "Pourquoi la couronne est-elle des centaines de fois plus chaude que la surface ? C'est l'une des grandes énigmes de la physique solaire, que les sondes Parker et Solar Orbiter tentent de résoudre. On ne voit cette couronne à l'œil nu que pendant une éclipse totale."
     },
     {
       "id": "soleil_fusion",
@@ -396,7 +447,8 @@
       "valeur": "600",
       "unite": "millions de tonnes",
       "legende": "Hydrogène changé en hélium chaque seconde",
-      "texte": "Chaque seconde, le Soleil transforme environ 600 millions de tonnes d'hydrogène en hélium."
+      "texte": "Chaque seconde, le Soleil transforme environ 600 millions de tonnes d'hydrogène en hélium.",
+      "explication": "Le Soleil fusionne environ 600 millions de tonnes d'hydrogène par seconde, mais il en contient tellement qu'il peut tenir ce rythme environ 10 milliards d'années au total. Les réactions se produisent surtout par la chaîne proton-proton, qui assemble quatre noyaux d'hydrogène en un noyau d'hélium."
     },
     {
       "id": "soleil_perte",
@@ -404,7 +456,8 @@
       "valeur": "4",
       "unite": "millions de tonnes",
       "legende": "Masse perdue par le Soleil chaque seconde",
-      "texte": "Chaque seconde, le Soleil perd environ 4 millions de tonnes, converties en énergie (E = mc²)."
+      "texte": "Chaque seconde, le Soleil perd environ 4 millions de tonnes, converties en énergie (E = mc²).",
+      "explication": "Dans la fusion, l'hélium produit pèse un peu moins que l'hydrogène de départ. La différence, environ 0,7 %, devient de l'énergie selon la formule d'Einstein E = mc². Malgré ces 4 millions de tonnes par seconde, le Soleil n'a perdu qu'une infime fraction de sa masse depuis sa naissance."
     },
     {
       "id": "soleil_photon",
@@ -412,7 +465,8 @@
       "valeur": "100 000",
       "unite": "ans environ",
       "legende": "Temps pour qu'un photon sorte du cœur solaire",
-      "texte": "Un photon né au cœur du Soleil met de l'ordre de 100 000 ans pour atteindre la surface."
+      "texte": "Un photon né au cœur du Soleil met de l'ordre de 100 000 ans pour atteindre la surface.",
+      "explication": "Dans les couches profondes du Soleil, la matière est si dense qu'un photon est absorbé et réémis sans cesse, dans des directions au hasard. Cette marche au hasard est très lente. Les estimations varient de quelques milliers à quelques centaines de milliers d'années selon les modèles."
     },
     {
       "id": "soleil_cycle",
@@ -420,7 +474,8 @@
       "valeur": "11",
       "unite": "ans",
       "legende": "Durée moyenne d'un cycle d'activité solaire",
-      "texte": "Le Soleil suit un cycle d'activité d'environ 11 ans, avec un pic de taches solaires."
+      "texte": "Le Soleil suit un cycle d'activité d'environ 11 ans, avec un pic de taches solaires.",
+      "explication": "Tous les 11 ans environ, le champ magnétique du Soleil s'inverse : il faut donc environ 22 ans pour revenir au même état magnétique. Au maximum d'activité, les taches, les éruptions et les aurores sont plus fréquentes. Le cycle actuel, le 25e depuis le début des relevés, a connu son maximum vers 2024-2025."
     },
     {
       "id": "soleil_rotation",
@@ -428,7 +483,8 @@
       "valeur": "25,4",
       "unite": "jours",
       "legende": "Rotation du Soleil à l'équateur (35 j aux pôles)",
-      "texte": "Le Soleil tourne sur lui-même en 25,4 jours à l'équateur, mais en 35 jours près des pôles."
+      "texte": "Le Soleil tourne sur lui-même en 25,4 jours à l'équateur, mais en 35 jours près des pôles.",
+      "explication": "Le Soleil n'est pas solide : c'est une boule de gaz, ou plus exactement de plasma, qui ne tourne pas d'un bloc. Cette rotation différentielle tord les lignes du champ magnétique, ce qui alimente les taches solaires et le cycle d'activité. Galilée avait déjà suivi la rotation du Soleil grâce aux taches."
     },
     {
       "id": "soleil_age",
@@ -436,7 +492,8 @@
       "valeur": "4,6",
       "unite": "milliards d'années",
       "legende": "Âge du Soleil, environ à mi-vie",
-      "texte": "Le Soleil a 4,6 milliards d'années, à peu près la moitié de sa vie."
+      "texte": "Le Soleil a 4,6 milliards d'années, à peu près la moitié de sa vie.",
+      "explication": "L'âge du Soleil est déduit de celui des plus vieilles météorites, datées d'environ 4,57 milliards d'années, et des modèles d'évolution des étoiles. Le Soleil est aujourd'hui environ 30 % plus lumineux qu'à sa naissance, et sa luminosité continue d'augmenter lentement."
     },
     {
       "id": "soleil_geante",
@@ -444,7 +501,8 @@
       "valeur": "5",
       "unite": "milliards d'années",
       "legende": "Avant que le Soleil devienne une géante rouge",
-      "texte": "Dans environ 5 milliards d'années, le Soleil deviendra une géante rouge."
+      "texte": "Dans environ 5 milliards d'années, le Soleil deviendra une géante rouge.",
+      "explication": "Quand l'hydrogène de son cœur sera épuisé, le Soleil gonflera jusqu'à avaler probablement Mercure et Vénus. Le sort de la Terre reste débattu. Il finira en naine blanche de la taille de la Terre, entourée d'une nébuleuse planétaire. Mais la Terre sera devenue inhabitable bien avant, dans environ un milliard d'années, à cause de la hausse de luminosité."
     },
     {
       "id": "vent_solaire",
@@ -452,7 +510,8 @@
       "valeur": "400",
       "unite": "à 800 km/s",
       "legende": "Vitesse du vent solaire",
-      "texte": "Le vent solaire souffle dans l'espace à 400 à 800 km par seconde."
+      "texte": "Le vent solaire souffle dans l'espace à 400 à 800 km par seconde.",
+      "explication": "Le Soleil souffle en permanence un flot de particules chargées. C'est lui qui pousse la queue des comètes à l'opposé du Soleil, et qui, canalisé par le champ magnétique terrestre, provoque les aurores polaires. Lors des éruptions, des bouffées encore plus rapides peuvent perturber satellites et réseaux électriques."
     },
     {
       "id": "constante_solaire",
@@ -460,7 +519,8 @@
       "valeur": "1 361",
       "unite": "W/m²",
       "legende": "Puissance solaire reçue au-dessus de l'atmosphère",
-      "texte": "Au sommet de l'atmosphère, chaque mètre carré reçoit 1 361 watts du Soleil."
+      "texte": "Au sommet de l'atmosphère, chaque mètre carré reçoit 1 361 watts du Soleil.",
+      "explication": "C'est la « constante solaire », mesurée par des satellites au-dessus de l'atmosphère. Elle varie d'environ 0,1 % au fil du cycle solaire. Au sol, une partie est réfléchie ou absorbée par l'atmosphère : par beau temps, en plein midi, il arrive environ 1 000 watts par mètre carré."
     },
     {
       "id": "soleil_volume",
@@ -468,7 +528,8 @@
       "valeur": "1,3",
       "unite": "million de Terres",
       "legende": "Nombre de Terres qui tiendraient dans le Soleil",
-      "texte": "Environ 1,3 million de Terres tiendraient dans le volume du Soleil."
+      "texte": "Environ 1,3 million de Terres tiendraient dans le volume du Soleil.",
+      "explication": "Le Soleil est environ 109 fois plus grand que la Terre en diamètre, et le volume grandit comme le cube du diamètre : 109 × 109 × 109 donne environ 1,3 million. Pourtant sa densité moyenne n'est que d'environ 1,4 fois celle de l'eau, contre 5,5 pour la Terre."
     },
     {
       "id": "soleil_masse",
@@ -476,7 +537,8 @@
       "valeur": "333 000",
       "unite": "Terres",
       "legende": "Masse du Soleil en masses terrestres",
-      "texte": "Le Soleil est 333 000 fois plus massif que la Terre."
+      "texte": "Le Soleil est 333 000 fois plus massif que la Terre.",
+      "explication": "Si l'on mettait le Soleil sur une balance face à des Terres, il en faudrait 333 000. Cette masse donne au Soleil une gravité de surface environ 28 fois plus forte que sur Terre. C'est elle qui contrôle la vitesse de toutes les planètes sur leur orbite."
     },
     {
       "id": "soleil_vitesse_galaxie",
@@ -484,7 +546,8 @@
       "valeur": "220",
       "unite": "km/s",
       "legende": "Vitesse du Soleil autour du centre galactique",
-      "texte": "Le Soleil file à environ 220 km/s autour du centre de la Voie lactée."
+      "texte": "Le Soleil file à environ 220 km/s autour du centre de la Voie lactée.",
+      "explication": "Le Soleil se trouve à environ 26 000 années-lumière du centre de la Voie lactée, dans un bras spiral secondaire. Même à cette vitesse, plus de 790 000 km/h, il ne parcourt qu'une infime partie de son immense orbite galactique en une vie humaine."
     },
     {
       "id": "annee_galactique",
@@ -492,7 +555,8 @@
       "valeur": "225-250",
       "unite": "millions d'années",
       "legende": "Une année galactique : un tour de la Voie lactée",
-      "texte": "Le Soleil met 225 à 250 millions d'années pour faire le tour de la Galaxie."
+      "texte": "Le Soleil met 225 à 250 millions d'années pour faire le tour de la Galaxie.",
+      "explication": "Depuis sa naissance, il y a 4,6 milliards d'années, le Soleil a fait environ vingt fois le tour de la Galaxie. Les estimations varient car la vitesse du Soleil et sa distance au centre sont connues avec une certaine marge."
     },
     {
       "id": "heliopause",
@@ -500,7 +564,8 @@
       "valeur": "120",
       "unite": "UA",
       "legende": "Distance de l'héliopause, frontière du vent solaire",
-      "texte": "L'héliopause, où le vent solaire cède face au milieu interstellaire, est à environ 120 fois la distance Terre-Soleil."
+      "texte": "L'héliopause, où le vent solaire cède face au milieu interstellaire, est à environ 120 fois la distance Terre-Soleil.",
+      "explication": "L'héliosphère est la grande bulle creusée par le vent solaire dans le milieu interstellaire. Voyager 1 a franchi sa limite en 2012 à environ 121 fois la distance Terre-Soleil, et Voyager 2 en 2018 à environ 119 fois. Sa forme exacte, en goutte ou plus arrondie, reste discutée."
     },
     {
       "id": "lune_distance_moy",
@@ -508,7 +573,8 @@
       "valeur": "384 400",
       "unite": "km",
       "legende": "Distance moyenne Terre-Lune",
-      "texte": "La Lune est en moyenne à 384 400 km de la Terre."
+      "texte": "La Lune est en moyenne à 384 400 km de la Terre.",
+      "explication": "384 400 km, c'est environ 30 fois le diamètre de la Terre, ou près de dix fois le tour de la Terre par l'équateur. Les astronautes d'Apollo mettaient environ trois jours pour faire le trajet."
     },
     {
       "id": "lune_recul",
@@ -516,7 +582,8 @@
       "valeur": "3,8",
       "unite": "cm par an",
       "legende": "La Lune s'éloigne de la Terre chaque année",
-      "texte": "Mesurée au laser, la Lune s'éloigne de la Terre de 3,8 cm par an."
+      "texte": "Mesurée au laser, la Lune s'éloigne de la Terre de 3,8 cm par an.",
+      "explication": "Les astronautes d'Apollo 11, 14 et 15 ont déposé sur la Lune des réflecteurs, comme les deux robots soviétiques Lunokhod. Des observatoires, dont celui de la Côte d'Azur, y envoient des tirs laser et mesurent le temps de retour. Le recul de la Lune vient des marées, qui freinent aussi très lentement la rotation de la Terre."
     },
     {
       "id": "lune_sideral",
@@ -524,7 +591,8 @@
       "valeur": "27,3",
       "unite": "jours",
       "legende": "Un tour de la Lune autour de la Terre",
-      "texte": "La Lune fait le tour de la Terre et tourne sur elle-même en 27,3 jours, d'où sa face cachée."
+      "texte": "La Lune fait le tour de la Terre et tourne sur elle-même en 27,3 jours, d'où sa face cachée.",
+      "explication": "La Lune tourne sur elle-même exactement au rythme où elle tourne autour de la Terre : on parle de rotation synchrone, causée par les marées. C'est pourquoi elle nous montre toujours la même face. Grâce à de légers balancements, les librations, on peut tout de même voir environ 59 % de sa surface."
     },
     {
       "id": "lunaison",
@@ -532,7 +600,8 @@
       "valeur": "29,5",
       "unite": "jours",
       "legende": "Durée d'une lunaison, d'une pleine lune à l'autre",
-      "texte": "Il s'écoule 29,5 jours entre deux pleines lunes."
+      "texte": "Il s'écoule 29,5 jours entre deux pleines lunes.",
+      "explication": "Pourquoi 29,5 jours et pas 27,3 ? Pendant que la Lune fait un tour, la Terre avance autour du Soleil. La Lune doit donc parcourir un peu plus de chemin pour retrouver la même position par rapport au Soleil, donc la même phase."
     },
     {
       "id": "lune_diametre",
@@ -540,7 +609,8 @@
       "valeur": "3 474",
       "unite": "km",
       "legende": "Diamètre de la Lune",
-      "texte": "La Lune mesure 3 474 km de diamètre, un peu plus du quart de la Terre."
+      "texte": "La Lune mesure 3 474 km de diamètre, un peu plus du quart de la Terre.",
+      "explication": "Par rapport à sa planète, la Lune est un satellite exceptionnellement gros. On pense qu'elle s'est formée il y a environ 4,5 milliards d'années après la collision entre la jeune Terre et un corps de la taille de Mars, baptisé Théia."
     },
     {
       "id": "lune_lumiere",
@@ -548,7 +618,8 @@
       "valeur": "1,28",
       "unite": "seconde",
       "legende": "Trajet de la lumière de la Lune jusqu'à nous",
-      "texte": "La lumière renvoyée par la Lune met 1,28 seconde pour nous parvenir."
+      "texte": "La lumière renvoyée par la Lune met 1,28 seconde pour nous parvenir.",
+      "explication": "Ce délai d'environ 1,3 seconde s'entendait lors des missions Apollo : il s'écoulait environ 2,5 secondes entre une question posée depuis Houston et le début de la réponse des astronautes. C'est aussi ce temps que mesurent les tirs laser vers la Lune."
     },
     {
       "id": "lune_gravite",
@@ -556,7 +627,8 @@
       "valeur": "16,5",
       "unite": "%",
       "legende": "Gravité lunaire comparée à la Terre (1/6)",
-      "texte": "Sur la Lune, la pesanteur ne vaut qu'environ un sixième de celle de la Terre."
+      "texte": "Sur la Lune, la pesanteur ne vaut qu'environ un sixième de celle de la Terre.",
+      "explication": "Sur la Lune, un objet pèse environ six fois moins que sur Terre. Les astronautes d'Apollo, malgré leurs lourdes combinaisons, se déplaçaient en sautillant. C'est aussi pourquoi la Lune n'a pas pu retenir d'atmosphère."
     },
     {
       "id": "lune_temperature",
@@ -564,7 +636,8 @@
       "valeur": "120",
       "unite": "°C",
       "legende": "Jour lunaire à l'équateur (-130 °C la nuit)",
-      "texte": "À l'équateur lunaire, il fait environ 120 °C le jour et -130 °C la nuit."
+      "texte": "À l'équateur lunaire, il fait environ 120 °C le jour et -130 °C la nuit.",
+      "explication": "Sans atmosphère pour garder la chaleur, la surface lunaire passe d'un extrême à l'autre. Une journée lunaire dure environ deux semaines terrestres, suivie d'une nuit aussi longue. Au fond de certains cratères des pôles, jamais éclairés, il fait moins de -230 °C et de la glace d'eau y est piégée."
     },
     {
       "id": "terre_orbite",
@@ -572,7 +645,8 @@
       "valeur": "107 000",
       "unite": "km/h",
       "legende": "Vitesse de la Terre autour du Soleil",
-      "texte": "La Terre file à 107 000 km/h sur son orbite autour du Soleil."
+      "texte": "La Terre file à 107 000 km/h sur son orbite autour du Soleil.",
+      "explication": "107 000 km/h, c'est environ 30 km par seconde. En un an, la Terre parcourt ainsi près de 940 millions de km autour du Soleil. Nous ne ressentons rien, car ce mouvement est presque parfaitement régulier."
     },
     {
       "id": "terre_rotation",
@@ -580,7 +654,8 @@
       "valeur": "1 670",
       "unite": "km/h",
       "legende": "Vitesse d'un point de l'équateur terrestre",
-      "texte": "Avec la rotation de la Terre, un point de l'équateur se déplace à 1 670 km/h."
+      "texte": "Avec la rotation de la Terre, un point de l'équateur se déplace à 1 670 km/h.",
+      "explication": "À la latitude de la France, la vitesse due à la rotation est d'environ 1 200 km/h, et elle tombe à zéro aux pôles. C'est pour profiter de cet élan que les fusées décollent vers l'est, et que Kourou, très proche de l'équateur, est un site de lancement si avantageux."
     },
     {
       "id": "terre_axe",
@@ -588,7 +663,8 @@
       "valeur": "23,44",
       "unite": "degrés",
       "legende": "Inclinaison de l'axe terrestre, origine des saisons",
-      "texte": "L'axe de la Terre est incliné de 23,44°, ce qui crée les saisons."
+      "texte": "L'axe de la Terre est incliné de 23,44°, ce qui crée les saisons.",
+      "explication": "Grâce à cette inclinaison, chaque hémisphère reçoit le Soleil plus haut et plus longtemps pendant une moitié de l'année : c'est l'été. L'angle varie lentement entre environ 22,1° et 24,5° sur un cycle de 41 000 ans, et la Lune le stabilise."
     },
     {
       "id": "precession",
@@ -596,7 +672,8 @@
       "valeur": "26 000",
       "unite": "ans",
       "legende": "Cycle de précession des équinoxes",
-      "texte": "L'axe de la Terre décrit un cercle, comme une toupie, en 26 000 ans."
+      "texte": "L'axe de la Terre décrit un cercle, comme une toupie, en 26 000 ans.",
+      "explication": "Ce lent mouvement de toupie, découvert par l'astronome grec Hipparque au IIe siècle avant notre ère, fait changer l'étoile polaire au fil des millénaires. Aujourd'hui c'est l'étoile Polaire ; dans environ 12 000 ans, ce sera Véga, bien plus brillante."
     },
     {
       "id": "terre_diametre",
@@ -604,7 +681,8 @@
       "valeur": "12 742",
       "unite": "km",
       "legende": "Diamètre moyen de la Terre",
-      "texte": "La Terre mesure en moyenne 12 742 km de diamètre, un peu plus à l'équateur qu'aux pôles."
+      "texte": "La Terre mesure en moyenne 12 742 km de diamètre, un peu plus à l'équateur qu'aux pôles.",
+      "explication": "La rotation aplatit légèrement la Terre : son diamètre est d'environ 12 756 km à l'équateur contre 12 714 km d'un pôle à l'autre. Conséquence amusante : le point le plus éloigné du centre de la Terre n'est pas l'Everest, mais le sommet du Chimborazo, en Équateur."
     },
     {
       "id": "karman",
@@ -612,7 +690,8 @@
       "valeur": "100",
       "unite": "km",
       "legende": "Ligne de Kármán, frontière conventionnelle de l'espace",
-      "texte": "Par convention, l'espace commence à 100 km d'altitude, à la ligne de Kármán."
+      "texte": "Par convention, l'espace commence à 100 km d'altitude, à la ligne de Kármán.",
+      "explication": "La ligne de Kármán, du nom du physicien Theodore von Kármán, est la limite retenue par la Fédération aéronautique internationale. Les États-Unis, eux, décernent leurs insignes d'astronaute dès 80 km. La Station spatiale internationale orbite bien plus haut, vers 400 km."
     },
     {
       "id": "liberation",
@@ -620,7 +699,8 @@
       "valeur": "11,2",
       "unite": "km/s",
       "legende": "Vitesse pour échapper à l'attraction terrestre",
-      "texte": "Il faut atteindre 11,2 km/s, soit 40 320 km/h, pour échapper à l'attraction de la Terre."
+      "texte": "Il faut atteindre 11,2 km/s, soit 40 320 km/h, pour échapper à l'attraction de la Terre.",
+      "explication": "C'est la vitesse de libération : lancé à cette vitesse, sans moteur et sans frottement de l'air, un objet ne retomberait jamais. Pour simplement rester en orbite basse, il suffit d'environ 7,8 km/s, soit 28 000 km/h, la vitesse de l'ISS."
     },
     {
       "id": "orbite_basse",
@@ -628,7 +708,8 @@
       "valeur": "7,8",
       "unite": "km/s",
       "legende": "Vitesse pour rester en orbite basse, comme l'ISS",
-      "texte": "En orbite basse, comme l'ISS, il faut filer à 7,8 km/s, environ 28 000 km/h."
+      "texte": "En orbite basse, comme l'ISS, il faut filer à 7,8 km/s, environ 28 000 km/h.",
+      "explication": "Être en orbite, c'est tomber sans arrêt autour de la Terre en allant assez vite pour toujours « rater » le sol. À cette vitesse, l'ISS fait le tour de la planète en environ 90 minutes. Les astronautes flottent non pas faute de gravité, mais parce qu'ils tombent en même temps que la station."
     },
     {
       "id": "geostationnaire",
@@ -636,7 +717,8 @@
       "valeur": "35 786",
       "unite": "km",
       "legende": "Altitude de l'orbite géostationnaire",
-      "texte": "À 35 786 km d'altitude, un satellite tourne au même rythme que la Terre."
+      "texte": "À 35 786 km d'altitude, un satellite tourne au même rythme que la Terre.",
+      "explication": "À cette altitude, un satellite au-dessus de l'équateur fait un tour en un jour sidéral, exactement comme la Terre : il paraît immobile dans le ciel. C'est pourquoi les paraboles de télévision restent fixes. Les satellites météo Meteosat y surveillent l'Europe et l'Afrique en permanence."
     },
     {
       "id": "lune_age",
@@ -644,7 +726,8 @@
       "valeur": "4,51",
       "unite": "milliards d'années",
       "legende": "Âge estimé de la Lune",
-      "texte": "La Lune serait née il y a environ 4,5 milliards d'années d'un impact géant avec la jeune Terre."
+      "texte": "La Lune serait née il y a environ 4,5 milliards d'années d'un impact géant avec la jeune Terre.",
+      "explication": "Selon le scénario le plus admis, un corps de la taille de Mars, baptisé Théia, aurait percuté la jeune Terre. Les débris éjectés se seraient rassemblés en orbite pour former la Lune. Les roches rapportées par Apollo, très proches chimiquement de celles de la Terre, appuient cette idée."
     },
     {
       "id": "lune_albedo",
@@ -652,7 +735,8 @@
       "valeur": "11",
       "unite": "%",
       "legende": "Part de la lumière du Soleil renvoyée par la Lune",
-      "texte": "La Lune ne renvoie qu'environ 11 % de la lumière qu'elle reçoit, à peu près comme de l'asphalte."
+      "texte": "La Lune ne renvoie qu'environ 11 % de la lumière qu'elle reçoit, à peu près comme de l'asphalte.",
+      "explication": "La Lune nous paraît très brillante uniquement parce qu'elle se détache sur un ciel noir. En réalité, son sol est sombre, proche du goudron. Quand on voit la partie non éclairée d'un fin croissant, c'est la « lumière cendrée » : la lumière du Soleil renvoyée par la Terre."
     },
     {
       "id": "lune_marcheurs",
@@ -660,7 +744,8 @@
       "valeur": "12",
       "unite": "humains",
       "legende": "Personnes ayant marché sur la Lune",
-      "texte": "Douze astronautes ont marché sur la Lune, entre 1969 et 1972."
+      "texte": "Douze astronautes ont marché sur la Lune, entre 1969 et 1972.",
+      "explication": "Les douze marcheurs lunaires étaient tous américains et ont foulé le sol lors de six missions Apollo, de Neil Armstrong en 1969 à Eugene Cernan en 1972. Le programme Artemis de la NASA prévoit d'y ramener des humains, dont pour la première fois une femme."
     },
     {
       "id": "apollo_echantillons",
@@ -668,7 +753,8 @@
       "valeur": "382",
       "unite": "kg",
       "legende": "Roches lunaires rapportées par Apollo",
-      "texte": "Les missions Apollo ont rapporté 382 kg d'échantillons lunaires."
+      "texte": "Les missions Apollo ont rapporté 382 kg d'échantillons lunaires.",
+      "explication": "Ces 382 kg de roches et de poussière ont été rapportés par six missions Apollo, de 1969 à 1972. Les sondes automatiques soviétiques Luna n'en ont rapporté que quelques centaines de grammes. Certains échantillons ont été gardés scellés pendant des décennies, pour être analysés avec des techniques modernes."
     },
     {
       "id": "change6",
@@ -676,7 +762,8 @@
       "valeur": "1 935",
       "unite": "grammes",
       "legende": "Échantillons de la face cachée (Chang'e 6)",
-      "texte": "La mission chinoise Chang'e 6 a rapporté 1 935 g d'échantillons de la face cachée de la Lune."
+      "texte": "La mission chinoise Chang'e 6 a rapporté 1 935 g d'échantillons de la face cachée de la Lune.",
+      "explication": "Chang'e 6 s'est posée en juin 2024 dans le bassin Apollo, au sein du gigantesque bassin Pôle Sud-Aitken. Comme la face cachée n'est jamais tournée vers la Terre, la mission a dû passer par un satellite relais, Queqiao-2. Ces échantillons sont les premiers jamais rapportés de cette face."
     },
     {
       "id": "eclipse_max",
@@ -684,7 +771,8 @@
       "valeur": "7:32",
       "unite": "min:s",
       "legende": "Durée maximale d'une éclipse totale de Soleil",
-      "texte": "Une éclipse totale de Soleil ne peut pas dépasser environ 7 minutes et 32 secondes."
+      "texte": "Une éclipse totale de Soleil ne peut pas dépasser environ 7 minutes et 32 secondes.",
+      "explication": "Une éclipse totale est longue quand la Lune est au plus près de la Terre et la Terre au plus loin du Soleil, et quand on l'observe près de l'équateur. Même dans les meilleures conditions, elle ne dépasse pas environ 7 minutes et demie. La plus longue des prochains siècles, en 2186, atteindra environ 7 minutes 29 secondes."
     },
     {
       "id": "saros",
@@ -692,7 +780,8 @@
       "valeur": "18",
       "unite": "ans et 11 jours",
       "legende": "Le saros, cycle de retour des éclipses",
-      "texte": "Tous les 18 ans et 11 jours, Soleil, Terre et Lune retrouvent presque la même configuration."
+      "texte": "Tous les 18 ans et 11 jours, Soleil, Terre et Lune retrouvent presque la même configuration.",
+      "explication": "Ce cycle, appelé saros, était déjà connu des astronomes babyloniens pour prévoir les éclipses. Une éclipse se répète environ 18 ans et 11 jours plus tard, mais décalée d'environ un tiers de tour de Terre vers l'ouest, à cause des 8 heures de plus que compte le cycle."
     },
     {
       "id": "nb_planetes",
@@ -700,7 +789,8 @@
       "valeur": "8",
       "unite": "planètes",
       "legende": "Planètes du Système solaire depuis 2006",
-      "texte": "Le Système solaire compte officiellement 8 planètes depuis le reclassement de Pluton en 2006."
+      "texte": "Le Système solaire compte officiellement 8 planètes depuis le reclassement de Pluton en 2006.",
+      "explication": "En 2006, à Prague, l'Union astronomique internationale a défini une planète : elle tourne autour du Soleil, est assez massive pour être ronde, et a « fait le ménage » autour de son orbite. Pluton, qui partage sa région avec de nombreux objets de la ceinture de Kuiper, ne remplit pas cette dernière condition."
     },
     {
       "id": "nb_naines",
@@ -708,7 +798,8 @@
       "valeur": "5",
       "unite": "planètes naines",
       "legende": "Cérès, Pluton, Hauméa, Makémaké et Éris",
-      "texte": "L'UAI reconnaît 5 planètes naines : Cérès, Pluton, Hauméa, Makémaké et Éris."
+      "texte": "L'UAI reconnaît 5 planètes naines : Cérès, Pluton, Hauméa, Makémaké et Éris.",
+      "explication": "Cérès se trouve dans la ceinture d'astéroïdes ; les quatre autres orbitent au-delà de Neptune. D'autres objets, comme Gonggong, Quaoar ou Sedna, pourraient un jour rejoindre la liste, mais l'UAI n'en reconnaît officiellement que cinq."
     },
     {
       "id": "mercure_annee",
@@ -716,7 +807,8 @@
       "valeur": "88",
       "unite": "jours",
       "legende": "Durée d'une année sur Mercure",
-      "texte": "Mercure fait le tour du Soleil en 88 jours, à 47 km/s."
+      "texte": "Mercure fait le tour du Soleil en 88 jours, à 47 km/s.",
+      "explication": "Mercure est la planète la plus rapide, car c'est la plus proche du Soleil, dont l'attraction y est la plus forte. Les Romains lui ont d'ailleurs donné le nom du messager des dieux. Son année dure moins de trois mois terrestres."
     },
     {
       "id": "mercure_jour",
@@ -724,7 +816,8 @@
       "valeur": "176",
       "unite": "jours",
       "legende": "D'un lever de Soleil au suivant sur Mercure",
-      "texte": "Sur Mercure, il s'écoule 176 jours d'un lever de Soleil au suivant."
+      "texte": "Sur Mercure, il s'écoule 176 jours d'un lever de Soleil au suivant.",
+      "explication": "Mercure tourne sur elle-même trois fois pendant qu'elle fait deux fois le tour du Soleil. Résultat : une journée complète, d'un lever de Soleil au suivant, dure deux années mercuriennes. Le jour, le sol dépasse 400 °C ; la nuit, il descend vers -180 °C."
     },
     {
       "id": "mercure_diametre",
@@ -732,7 +825,8 @@
       "valeur": "4 879",
       "unite": "km",
       "legende": "Diamètre de Mercure, à peine plus que la Lune",
-      "texte": "Mercure mesure 4 879 km, moins que Ganymède ou Titan."
+      "texte": "Mercure mesure 4 879 km, moins que Ganymède ou Titan.",
+      "explication": "Mercure est la plus petite planète, plus petite que deux lunes : Ganymède (Jupiter) et Titan (Saturne). Elle est pourtant bien plus massive qu'elles, car elle est faite en grande partie d'un énorme noyau de fer qui occupe environ 85 % de son rayon."
     },
     {
       "id": "venus_temperature",
@@ -740,7 +834,8 @@
       "valeur": "465",
       "unite": "°C",
       "legende": "Au sol de Vénus, plus chaude que Mercure",
-      "texte": "À cause de l'effet de serre, il fait 465 °C au sol de Vénus, plus que sur Mercure."
+      "texte": "À cause de l'effet de serre, il fait 465 °C au sol de Vénus, plus que sur Mercure.",
+      "explication": "L'atmosphère de Vénus est composée à environ 96 % de gaz carbonique, qui piège la chaleur. Résultat : il y fait plus chaud que sur Mercure, pourtant deux fois plus proche du Soleil, de jour comme de nuit. Le plomb y fondrait."
     },
     {
       "id": "venus_pression",
@@ -748,7 +843,8 @@
       "valeur": "92",
       "unite": "bars",
       "legende": "Pression au sol de Vénus",
-      "texte": "La pression au sol de Vénus atteint 92 fois celle de la Terre, comme à 900 m sous la mer."
+      "texte": "La pression au sol de Vénus atteint 92 fois celle de la Terre, comme à 900 m sous la mer.",
+      "explication": "Les premières sondes soviétiques Venera ont été écrasées par cette pression avant d'atteindre le sol. En 1970, Venera 7 a été la première à transmettre depuis la surface d'une autre planète, et en 1982 Venera 13 a envoyé les premières images en couleur du sol vénusien."
     },
     {
       "id": "venus_rotation",
@@ -756,7 +852,8 @@
       "valeur": "243",
       "unite": "jours",
       "legende": "Rotation de Vénus, plus longue que son année",
-      "texte": "Vénus tourne sur elle-même en 243 jours, à l'envers : le Soleil s'y lève à l'ouest."
+      "texte": "Vénus tourne sur elle-même en 243 jours, à l'envers : le Soleil s'y lève à l'ouest.",
+      "explication": "Vénus tourne dans le sens inverse de presque toutes les planètes, et si lentement que son jour sidéral (243 jours) est plus long que son année (225 jours). D'un lever de Soleil au suivant, il s'écoule environ 117 jours terrestres. L'origine de cette rotation inversée reste discutée."
     },
     {
       "id": "venus_annee",
@@ -764,7 +861,8 @@
       "valeur": "224,7",
       "unite": "jours",
       "legende": "Durée d'une année sur Vénus",
-      "texte": "Vénus fait le tour du Soleil en 224,7 jours."
+      "texte": "Vénus fait le tour du Soleil en 224,7 jours.",
+      "explication": "Vénus est plus proche du Soleil que nous, elle ne s'en écarte donc jamais beaucoup dans le ciel : on la voit le soir ou le matin, jamais en pleine nuit. Elle passe parfois devant le disque solaire ; les derniers passages ont eu lieu en 2004 et 2012, le prochain en 2117."
     },
     {
       "id": "mars_annee",
@@ -772,7 +870,8 @@
       "valeur": "687",
       "unite": "jours",
       "legende": "Durée d'une année martienne",
-      "texte": "Une année sur Mars dure 687 jours, presque deux années terrestres."
+      "texte": "Une année sur Mars dure 687 jours, presque deux années terrestres.",
+      "explication": "Une année martienne compte 687 jours terrestres, soit environ 669 sols. Avec un axe incliné de 25°, Mars a des saisons comme la Terre, mais deux fois plus longues. Au printemps et en été austral, des tempêtes de poussière peuvent recouvrir toute la planète."
     },
     {
       "id": "mars_sol",
@@ -780,7 +879,8 @@
       "valeur": "24:39",
       "unite": "h:min",
       "legende": "Durée d'un jour martien, le « sol »",
-      "texte": "Un jour martien, appelé sol, dure 24 heures et 39 minutes."
+      "texte": "Un jour martien, appelé sol, dure 24 heures et 39 minutes.",
+      "explication": "Le jour martien ne dure qu'environ 40 minutes de plus que le nôtre. Au début des missions de rovers, les équipes de la NASA vivaient à l'heure martienne : leurs journées de travail se décalaient chaque jour de 40 minutes par rapport à l'heure terrestre."
     },
     {
       "id": "olympus",
@@ -788,7 +888,8 @@
       "valeur": "21,9",
       "unite": "km",
       "legende": "Olympus Mons, plus haut volcan connu",
-      "texte": "Le volcan martien Olympus Mons culmine à 21,9 km, environ 2,5 fois l'Everest."
+      "texte": "Le volcan martien Olympus Mons culmine à 21,9 km, environ 2,5 fois l'Everest.",
+      "explication": "Olympus Mons est un volcan bouclier large d'environ 600 km, à peu près la distance de Paris à Marseille. Il a pu grandir autant parce que la gravité de Mars est faible et que son sol ne bouge pas avec la tectonique des plaques : la lave s'est accumulée au même endroit pendant des millions d'années."
     },
     {
       "id": "valles",
@@ -796,7 +897,8 @@
       "valeur": "4 000",
       "unite": "km",
       "legende": "Longueur du canyon martien Valles Marineris",
-      "texte": "Valles Marineris, sur Mars, s'étire sur 4 000 km."
+      "texte": "Valles Marineris, sur Mars, s'étire sur 4 000 km.",
+      "explication": "Valles Marineris porte le nom de la sonde Mariner 9, qui l'a découverte en 1971. Ce système de canyons atteint jusqu'à environ 7 km de profondeur. Sur Terre, il traverserait les États-Unis d'une côte à l'autre. Il serait né de fractures de la croûte, élargies par l'érosion."
     },
     {
       "id": "mars_pression",
@@ -804,7 +906,8 @@
       "valeur": "0,6",
       "unite": "%",
       "legende": "Pression au sol de Mars comparée à la Terre",
-      "texte": "Au sol de Mars, la pression ne vaut que 0,6 % de celle de la Terre."
+      "texte": "Au sol de Mars, la pression ne vaut que 0,6 % de celle de la Terre.",
+      "explication": "L'air martien, composé à 95 % de gaz carbonique, est si ténu que l'eau liquide y bout ou s'évapore très vite à la surface. C'est aussi pourquoi les atterrissages sur Mars sont si délicats : l'atmosphère est assez épaisse pour chauffer les sondes, mais trop fine pour bien les freiner."
     },
     {
       "id": "mars_lunes",
@@ -812,7 +915,8 @@
       "valeur": "2",
       "unite": "lunes",
       "legende": "Satellites de Mars : Phobos et Deimos",
-      "texte": "Mars a deux petites lunes, Phobos et Deimos."
+      "texte": "Mars a deux petites lunes, Phobos et Deimos.",
+      "explication": "Phobos (la peur) et Déimos (la terreur), du nom des fils du dieu de la guerre, ont été découvertes en 1877 par l'Américain Asaph Hall. Elles ressemblent à des pommes de terre de 27 et 15 km environ. Ce pourraient être des astéroïdes capturés ou des débris d'un ancien impact sur Mars."
     },
     {
       "id": "phobos",
@@ -820,7 +924,8 @@
       "valeur": "1,8",
       "unite": "m par siècle",
       "legende": "Phobos se rapproche de Mars",
-      "texte": "Phobos se rapproche de Mars d'environ 1,8 m par siècle ; il finira brisé d'ici 30 à 50 millions d'années."
+      "texte": "Phobos se rapproche de Mars d'environ 1,8 m par siècle ; il finira brisé d'ici 30 à 50 millions d'années.",
+      "explication": "Phobos tourne autour de Mars plus vite que la planète ne tourne sur elle-même : vue du sol martien, elle se lève à l'ouest. Les marées la freinent et la font descendre lentement. Elle finira soit par s'écraser, soit par être disloquée en un anneau autour de Mars."
     },
     {
       "id": "jupiter_jour",
@@ -828,7 +933,8 @@
       "valeur": "9:55",
       "unite": "h:min",
       "legende": "Un jour sur Jupiter, la rotation la plus rapide",
-      "texte": "Jupiter tourne sur elle-même en 9 heures et 55 minutes."
+      "texte": "Jupiter tourne sur elle-même en 9 heures et 55 minutes.",
+      "explication": "Jupiter est la planète qui tourne le plus vite sur elle-même. Cette rotation très rapide l'aplatit nettement : son diamètre est environ 6,5 % plus grand à l'équateur que d'un pôle à l'autre, un aplatissement visible dans une petite lunette."
     },
     {
       "id": "jupiter_diametre",
@@ -836,7 +942,8 @@
       "valeur": "139 820",
       "unite": "km",
       "legende": "Diamètre de Jupiter, 11 fois la Terre",
-      "texte": "Jupiter mesure 139 820 km à l'équateur."
+      "texte": "Jupiter mesure 139 820 km à l'équateur.",
+      "explication": "Il faudrait aligner 11 Terres pour couvrir le diamètre de Jupiter, et environ 1 300 Terres tiendraient dans son volume. C'est une planète géante gazeuse, faite surtout d'hydrogène et d'hélium, sans surface solide sur laquelle se poser."
     },
     {
       "id": "jupiter_masse",
@@ -844,7 +951,8 @@
       "valeur": "318",
       "unite": "Terres",
       "legende": "Masse de Jupiter en masses terrestres",
-      "texte": "Jupiter est 318 fois plus massive que la Terre, et 2,5 fois plus que toutes les autres planètes réunies."
+      "texte": "Jupiter est 318 fois plus massive que la Terre, et 2,5 fois plus que toutes les autres planètes réunies.",
+      "explication": "Jupiter est si massive que le centre de gravité qu'elle forme avec le Soleil se trouve légèrement en dehors de la surface du Soleil. Les astronomes repèrent justement des exoplanètes en mesurant ce genre de petit dandinement des étoiles."
     },
     {
       "id": "tache_rouge",
@@ -852,7 +960,8 @@
       "valeur": "16 350",
       "unite": "km",
       "legende": "Largeur de la Grande Tache Rouge (2017)",
-      "texte": "En 2017, la Grande Tache Rouge de Jupiter mesurait 16 350 km de large. Elle rétrécit depuis un siècle."
+      "texte": "En 2017, la Grande Tache Rouge de Jupiter mesurait 16 350 km de large. Elle rétrécit depuis un siècle.",
+      "explication": "La Grande Tache Rouge est un anticyclone géant, observé en continu au moins depuis le XIXe siècle. Au XIXe siècle, elle était environ trois fois plus large que la Terre ; aujourd'hui, la Terre y tiendrait à peine plus d'une fois. On ne sait pas encore si elle finira par disparaître."
     },
     {
       "id": "tache_vents",
@@ -860,7 +969,8 @@
       "valeur": "430",
       "unite": "km/h",
       "legende": "Vents au bord de la Grande Tache Rouge",
-      "texte": "Les vents atteignent 430 km/h au bord de la Grande Tache Rouge."
+      "texte": "Les vents atteignent 430 km/h au bord de la Grande Tache Rouge.",
+      "explication": "La Grande Tache Rouge tourne sur elle-même en quelques jours, en sens inverse des aiguilles d'une montre, comme un anticyclone de l'hémisphère sud. Sa couleur rouge viendrait de composés produits par les rayons ultraviolets du Soleil, mais sa chimie exacte reste discutée."
     },
     {
       "id": "jupiter_lunes",
@@ -868,7 +978,8 @@
       "valeur": "115",
       "unite": "lunes",
       "legende": "Satellites connus de Jupiter (CNES, 2026)",
-      "texte": "Selon le CNES, Jupiter comptait 115 lunes connues en 2026."
+      "texte": "Selon le CNES, Jupiter comptait 115 lunes connues en 2026.",
+      "explication": "Les quatre grandes lunes, Io, Europe, Ganymède et Callisto, ont été découvertes par Galilée en 1610. La grande majorité des autres sont de petits corps de quelques kilomètres, souvent capturés, trouvés grâce aux grands télescopes. Le nombre change à chaque nouvelle campagne d'observation."
     },
     {
       "id": "ganymede",
@@ -876,7 +987,8 @@
       "valeur": "5 268",
       "unite": "km",
       "legende": "Ganymède, plus grande lune du Système solaire",
-      "texte": "Ganymède mesure 5 268 km, plus que la planète Mercure."
+      "texte": "Ganymède mesure 5 268 km, plus que la planète Mercure.",
+      "explication": "Ganymède est la plus grande lune du Système solaire et la seule à produire son propre champ magnétique. Elle cacherait un océan d'eau salée sous une épaisse couche de glace. La sonde européenne Juice doit se placer en orbite autour d'elle dans les années 2030."
     },
     {
       "id": "io_volcans",
@@ -884,7 +996,8 @@
       "valeur": "400",
       "unite": "volcans",
       "legende": "Volcans actifs sur Io, lune de Jupiter",
-      "texte": "Io, lune de Jupiter, compte environ 400 volcans actifs."
+      "texte": "Io, lune de Jupiter, compte environ 400 volcans actifs.",
+      "explication": "Io est le corps le plus volcanique du Système solaire. Ses volcans sont alimentés par les marées : prise entre Jupiter et ses voisines Europe et Ganymède, Io est sans cesse déformée et chauffée de l'intérieur. Son volcanisme a été découvert en 1979 grâce aux images de Voyager 1."
     },
     {
       "id": "anneaux_diametre",
@@ -892,7 +1005,8 @@
       "valeur": "280 000",
       "unite": "km",
       "legende": "Diamètre des anneaux principaux de Saturne",
-      "texte": "Les anneaux principaux de Saturne s'étendent sur environ 280 000 km."
+      "texte": "Les anneaux principaux de Saturne s'étendent sur environ 280 000 km.",
+      "explication": "Galilée a aperçu les anneaux en 1610 sans comprendre ce qu'il voyait : il croyait à deux lunes collées à la planète. C'est Christiaan Huygens qui a compris en 1655 qu'il s'agissait d'un anneau. Selon certaines études, les anneaux pourraient être bien plus jeunes que Saturne elle-même, mais la question reste débattue."
     },
     {
       "id": "anneaux_epaisseur",
@@ -900,7 +1014,8 @@
       "valeur": "10",
       "unite": "mètres",
       "legende": "Épaisseur typique des anneaux de Saturne",
-      "texte": "Les anneaux de Saturne ne font souvent qu'une dizaine de mètres d'épaisseur."
+      "texte": "Les anneaux de Saturne ne font souvent qu'une dizaine de mètres d'épaisseur.",
+      "explication": "Les anneaux sont faits de milliards de morceaux de glace, de la taille d'un grain de poussière à celle d'une maison. Rapporté à leur largeur, ils sont bien plus fins qu'une feuille de papier. Tous les 13 à 15 ans, quand la Terre passe dans leur plan, ils disparaissent presque dans les télescopes."
     },
     {
       "id": "saturne_densite",
@@ -908,7 +1023,8 @@
       "valeur": "0,687",
       "unite": "g/cm³",
       "legende": "Densité de Saturne, moins que l'eau",
-      "texte": "Saturne est moins dense que l'eau : 0,687 g/cm³."
+      "texte": "Saturne est moins dense que l'eau : 0,687 g/cm³.",
+      "explication": "Saturne est surtout faite d'hydrogène et d'hélium, les éléments les plus légers. C'est la seule planète moins dense que l'eau : dans une baignoire assez grande, elle flotterait, du moins en théorie. Sa rotation rapide l'aplatit encore plus que Jupiter."
     },
     {
       "id": "saturne_annee",
@@ -916,7 +1032,8 @@
       "valeur": "29,5",
       "unite": "ans",
       "legende": "Durée d'une année sur Saturne",
-      "texte": "Saturne fait le tour du Soleil en 29,5 ans."
+      "texte": "Saturne fait le tour du Soleil en 29,5 ans.",
+      "explication": "Une saison dure environ sept ans sur Saturne. La sonde Cassini, arrivée en 2004, a pu en observer près de la moitié avant de plonger volontairement dans l'atmosphère de la planète le 15 septembre 2017, pour ne pas risquer de contaminer ses lunes."
     },
     {
       "id": "saturne_vents",
@@ -924,7 +1041,8 @@
       "valeur": "1 800",
       "unite": "km/h",
       "legende": "Vents les plus rapides de Saturne",
-      "texte": "Les vents de Saturne atteignent 1 800 km/h."
+      "texte": "Les vents de Saturne atteignent 1 800 km/h.",
+      "explication": "Les vents les plus forts soufflent à l'équateur. Au pôle Nord, Saturne présente un étonnant courant en forme d'hexagone, plus large que la Terre, découvert par Voyager et photographié en détail par Cassini."
     },
     {
       "id": "saturne_lunes",
@@ -932,7 +1050,8 @@
       "valeur": "293",
       "unite": "lunes",
       "legende": "Satellites connus de Saturne (CNES, 2026)",
-      "texte": "Selon le CNES, Saturne comptait 293 lunes connues en 2026, le record du Système solaire."
+      "texte": "Selon le CNES, Saturne comptait 293 lunes connues en 2026, le record du Système solaire.",
+      "explication": "La plupart de ces lunes sont de petits corps irréguliers de quelques kilomètres. En mars 2025, l'annonce de 128 nouvelles lunes d'un coup a fait bondir le total. Les plus connues sont Titan, avec son atmosphère épaisse, et Encelade, qui crache des geysers d'eau depuis un océan souterrain."
     },
     {
       "id": "titan",
@@ -940,7 +1059,8 @@
       "valeur": "1,5",
       "unite": "bar",
       "legende": "Pression au sol de Titan",
-      "texte": "Titan est la seule lune à atmosphère épaisse : 1,5 bar au sol, et des lacs d'hydrocarbures."
+      "texte": "Titan est la seule lune à atmosphère épaisse : 1,5 bar au sol, et des lacs d'hydrocarbures.",
+      "explication": "Sur Titan, il pleut du méthane qui remplit des lacs et des mers, comme l'eau sur Terre. Le 14 janvier 2005, l'atterrisseur européen Huygens s'y est posé : c'est l'atterrissage le plus lointain jamais réussi. La NASA prépare Dragonfly, un drone qui doit voler dans son atmosphère dans les années 2030."
     },
     {
       "id": "uranus_axe",
@@ -948,7 +1068,8 @@
       "valeur": "98",
       "unite": "degrés",
       "legende": "Inclinaison d'Uranus, qui roule sur son orbite",
-      "texte": "L'axe d'Uranus est incliné de 98° : la planète semble rouler sur son orbite."
+      "texte": "L'axe d'Uranus est incliné de 98° : la planète semble rouler sur son orbite.",
+      "explication": "Uranus tourne presque couchée sur le côté. Une hypothèse est qu'un ou plusieurs impacts géants l'aient renversée au début de son histoire. Ses anneaux et ses lunes tournent dans le plan de son équateur, eux aussi basculés."
     },
     {
       "id": "uranus_annee",
@@ -956,7 +1077,8 @@
       "valeur": "84",
       "unite": "ans",
       "legende": "Durée d'une année sur Uranus",
-      "texte": "Une année sur Uranus dure 84 ans ; chaque pôle vit 42 ans de jour puis 42 ans de nuit."
+      "texte": "Une année sur Uranus dure 84 ans ; chaque pôle vit 42 ans de jour puis 42 ans de nuit.",
+      "explication": "À cause de son axe couché, chaque pôle d'Uranus reçoit le Soleil pendant environ 42 ans, puis plonge dans la nuit pour 42 ans. Quand Voyager 2 l'a survolée en 1986, c'était le pôle Sud qui était tourné vers le Soleil."
     },
     {
       "id": "uranus_froid",
@@ -964,7 +1086,8 @@
       "valeur": "-224",
       "unite": "°C",
       "legende": "Record de froid planétaire, sur Uranus",
-      "texte": "L'atmosphère d'Uranus est descendue à -224 °C, record du Système solaire pour une planète."
+      "texte": "L'atmosphère d'Uranus est descendue à -224 °C, record du Système solaire pour une planète.",
+      "explication": "Uranus n'est pas la planète la plus éloignée, mais c'est la plus froide : contrairement aux autres géantes, elle ne dégage presque pas de chaleur interne. Personne ne sait vraiment pourquoi. Cette température record a été mesurée lors du survol de Voyager 2."
     },
     {
       "id": "uranus_lunes",
@@ -972,7 +1095,8 @@
       "valeur": "29",
       "unite": "lunes",
       "legende": "Satellites connus d'Uranus",
-      "texte": "Uranus compte 29 lunes connues."
+      "texte": "Uranus compte 29 lunes connues.",
+      "explication": "Les lunes d'Uranus portent des noms de personnages de Shakespeare et d'Alexander Pope, comme Titania, Obéron ou Miranda. Miranda possède l'une des plus hautes falaises connues, Verona Rupes, haute d'environ 20 km."
     },
     {
       "id": "neptune_annee",
@@ -980,7 +1104,8 @@
       "valeur": "165",
       "unite": "ans",
       "legende": "Durée d'une année sur Neptune",
-      "texte": "Neptune met 165 ans à faire le tour du Soleil : une seule orbite depuis sa découverte en 1846."
+      "texte": "Neptune met 165 ans à faire le tour du Soleil : une seule orbite depuis sa découverte en 1846.",
+      "explication": "Neptune a bouclé sa première orbite complète depuis sa découverte en juillet 2011. Elle a été trouvée en 1846 par le calcul : Urbain Le Verrier avait prédit sa position, et l'Allemand Johann Galle l'a repérée au télescope le soir même de la réception de sa lettre."
     },
     {
       "id": "neptune_vents",
@@ -988,7 +1113,8 @@
       "valeur": "2 100",
       "unite": "km/h",
       "legende": "Vents de Neptune, les plus violents connus",
-      "texte": "Sur Neptune, les vents atteignent 2 100 km/h, les plus violents du Système solaire."
+      "texte": "Sur Neptune, les vents atteignent 2 100 km/h, les plus violents du Système solaire.",
+      "explication": "C'est un paradoxe : la planète la plus éloignée du Soleil, qui reçoit très peu d'énergie, a les vents les plus violents. Voyager 2 y a vu en 1989 une Grande Tache Sombre, qui avait disparu quand Hubble l'a observée en 1994."
     },
     {
       "id": "neptune_lunes",
@@ -996,7 +1122,8 @@
       "valeur": "16",
       "unite": "lunes",
       "legende": "Satellites connus de Neptune, dont Triton",
-      "texte": "Neptune compte 16 lunes connues, dont Triton, qui tourne à contresens."
+      "texte": "Neptune compte 16 lunes connues, dont Triton, qui tourne à contresens.",
+      "explication": "Triton tourne autour de Neptune dans le sens inverse de sa rotation : c'est probablement un objet de la ceinture de Kuiper capturé. Voyager 2 y a observé des geysers d'azote. Ralenti par les marées, Triton se rapproche de Neptune et finira peut-être disloqué en anneau."
     },
     {
       "id": "total_lunes",
@@ -1004,7 +1131,8 @@
       "valeur": "450",
       "unite": "lunes et plus",
       "legende": "Lunes connues autour des huit planètes",
-      "texte": "Plus de 450 lunes sont connues autour des planètes du Système solaire (CNES, 2026)."
+      "texte": "Plus de 450 lunes sont connues autour des planètes du Système solaire (CNES, 2026).",
+      "explication": "Mercure et Vénus n'ont aucune lune, la Terre une seule et Mars deux. Les géantes en ont des dizaines, voire des centaines, surtout de petits corps capturés. Les planètes naines et même certains astéroïdes ont aussi des lunes, qui ne sont pas comptées ici."
     },
     {
       "id": "pluton_orbite",
@@ -1012,7 +1140,8 @@
       "valeur": "248",
       "unite": "ans",
       "legende": "Durée d'une orbite de Pluton",
-      "texte": "Pluton fait le tour du Soleil en 248 ans."
+      "texte": "Pluton fait le tour du Soleil en 248 ans.",
+      "explication": "Depuis sa découverte en 1930, Pluton n'a pas encore parcouru la moitié de son orbite : elle ne bouclera son premier tour complet qu'en 2178. Son orbite est inclinée d'environ 17° et assez allongée pour passer de 30 à 49 fois la distance Terre-Soleil."
     },
     {
       "id": "pluton_diametre",
@@ -1020,7 +1149,8 @@
       "valeur": "2 377",
       "unite": "km",
       "legende": "Diamètre de Pluton, plus petit que la Lune",
-      "texte": "Pluton mesure 2 377 km, moins que notre Lune."
+      "texte": "Pluton mesure 2 377 km, moins que notre Lune.",
+      "explication": "Pluton est plus petite que notre Lune, mais elle a cinq lunes. La plus grande, Charon, fait environ la moitié de sa taille : les deux corps se montrent toujours la même face, comme s'ils étaient reliés par une barre invisible."
     },
     {
       "id": "pluton_decouverte",
@@ -1028,7 +1158,8 @@
       "valeur": "1930",
       "unite": "année",
       "legende": "Découverte de Pluton par Clyde Tombaugh",
-      "texte": "Pluton a été découverte en 1930 par Clyde Tombaugh."
+      "texte": "Pluton a été découverte en 1930 par Clyde Tombaugh.",
+      "explication": "Clyde Tombaugh, 24 ans, l'a trouvée à l'observatoire Lowell (Arizona) en comparant des plaques photographiques prises à quelques jours d'écart. Le nom Pluton a été proposé par Venetia Burney, une Anglaise de 11 ans. Une partie des cendres de Tombaugh voyage à bord de New Horizons."
     },
     {
       "id": "voyager2_survols",
@@ -1036,7 +1167,8 @@
       "valeur": "1",
       "unite": "seule visite",
       "legende": "Uranus et Neptune, survolées une seule fois",
-      "texte": "Uranus (1986) et Neptune (1989) n'ont été visitées qu'une fois, par Voyager 2."
+      "texte": "Uranus (1986) et Neptune (1989) n'ont été visitées qu'une fois, par Voyager 2.",
+      "explication": "Voyager 2 a profité d'un alignement rare des planètes géantes pour les survoler toutes les quatre, une par une. Ses images d'Uranus et de Neptune sont encore aujourd'hui les seules vues rapprochées de ces deux planètes. Plusieurs agences étudient de nouvelles missions vers elles."
     },
     {
       "id": "asteroides_ceinture",
@@ -1044,7 +1176,8 @@
       "valeur": "1,3",
       "unite": "million et plus",
       "legende": "Astéroïdes catalogués dans la ceinture principale",
-      "texte": "Plus de 1,3 million d'astéroïdes sont catalogués entre Mars et Jupiter."
+      "texte": "Plus de 1,3 million d'astéroïdes sont catalogués entre Mars et Jupiter.",
+      "explication": "Le premier astéroïde, Cérès, a été découvert le 1er janvier 1801 par Giuseppe Piazzi à Palerme. Malgré leur nombre, les astéroïdes sont très éloignés les uns des autres : les sondes traversent la ceinture sans risque, loin des champs d'astéroïdes des films."
     },
     {
       "id": "ceinture_masse",
@@ -1052,7 +1185,8 @@
       "valeur": "3",
       "unite": "%",
       "legende": "Masse de la ceinture d'astéroïdes comparée à la Lune",
-      "texte": "Tous les astéroïdes de la ceinture principale ne pèsent qu'environ 3 % de la Lune."
+      "texte": "Tous les astéroïdes de la ceinture principale ne pèsent qu'environ 3 % de la Lune.",
+      "explication": "Toute la ceinture principale pèse bien moins que notre Lune. Les quatre plus gros astéroïdes, Cérès, Vesta, Pallas et Hygie, en concentrent plus de la moitié. Jupiter, par sa gravité, aurait empêché ces débris de s'assembler en une planète."
     },
     {
       "id": "ceres",
@@ -1060,7 +1194,8 @@
       "valeur": "940",
       "unite": "km",
       "legende": "Cérès, plus gros objet de la ceinture d'astéroïdes",
-      "texte": "Cérès, classée planète naine, mesure environ 940 km."
+      "texte": "Cérès, classée planète naine, mesure environ 940 km.",
+      "explication": "Cérès, le plus gros objet de la ceinture d'astéroïdes, est ronde comme une planète. La sonde Dawn l'a étudiée de 2015 à 2018 et a montré que ses mystérieuses taches brillantes, dans le cratère Occator, sont des dépôts de sels laissés par de l'eau saumâtre remontée de l'intérieur."
     },
     {
       "id": "vesta",
@@ -1068,7 +1203,8 @@
       "valeur": "525",
       "unite": "km",
       "legende": "Vesta, deuxième corps de la ceinture d'astéroïdes",
-      "texte": "Vesta mesure environ 525 km."
+      "texte": "Vesta mesure environ 525 km.",
+      "explication": "Vesta est le deuxième plus gros objet de la ceinture et le plus brillant : il est parfois visible à l'œil nu. Un énorme impact y a creusé le bassin Rheasilvia, avec un pic central d'environ 22 km. Certaines météorites tombées sur Terre proviennent de Vesta."
     },
     {
       "id": "ceinture_zone",
@@ -1076,7 +1212,8 @@
       "valeur": "2,2",
       "unite": "à 3,2 UA",
       "legende": "Zone de la ceinture principale d'astéroïdes",
-      "texte": "La ceinture principale s'étend entre 2,2 et 3,2 fois la distance Terre-Soleil."
+      "texte": "La ceinture principale s'étend entre 2,2 et 3,2 fois la distance Terre-Soleil.",
+      "explication": "La ceinture n'est pas répartie uniformément : elle présente des « lacunes de Kirkwood », des zones vides où l'attraction de Jupiter, par résonance, a chassé les astéroïdes. La période des astéroïdes y serait une fraction simple de celle de Jupiter."
     },
     {
       "id": "geocroiseurs",
@@ -1084,7 +1221,8 @@
       "valeur": "42 000",
       "unite": "et plus",
       "legende": "Astéroïdes géocroiseurs connus",
-      "texte": "Près de 42 000 astéroïdes géocroiseurs étaient connus mi-2026 (ESA)."
+      "texte": "Près de 42 000 astéroïdes géocroiseurs étaient connus mi-2026 (ESA).",
+      "explication": "Un géocroiseur est un astéroïde dont l'orbite passe à moins de 1,3 fois la distance Terre-Soleil du Soleil, donc pas loin de l'orbite terrestre. Leur nombre connu augmente chaque année avec les télescopes de surveillance, comme l'observatoire Vera Rubin au Chili, entré en service en 2025."
     },
     {
       "id": "geocroiseurs_1km",
@@ -1092,7 +1230,8 @@
       "valeur": "95",
       "unite": "%",
       "legende": "Géocroiseurs de plus de 1 km déjà découverts",
-      "texte": "On estime avoir découvert environ 95 % des géocroiseurs de plus de 1 km."
+      "texte": "On estime avoir découvert environ 95 % des géocroiseurs de plus de 1 km.",
+      "explication": "Les astéroïdes de plus de 1 km pourraient provoquer une catastrophe à l'échelle planétaire. On pense en connaître la grande majorité, et aucun ne menace la Terre dans les prochains siècles. Les plus petits, capables de détruire une région, sont en revanche encore très mal recensés."
     },
     {
       "id": "apophis",
@@ -1100,7 +1239,8 @@
       "valeur": "340",
       "unite": "m",
       "legende": "Diamètre de l'astéroïde Apophis",
-      "texte": "L'astéroïde Apophis mesure environ 340 m."
+      "texte": "L'astéroïde Apophis mesure environ 340 m.",
+      "explication": "Découvert en 2004, Apophis a brièvement inquiété les astronomes : les premiers calculs donnaient un risque d'impact en 2029 de l'ordre de 2,7 %. Des observations plus précises ont depuis écarté tout risque de collision pour au moins un siècle."
     },
     {
       "id": "apophis_2029",
@@ -1108,7 +1248,8 @@
       "valeur": "32 000",
       "unite": "km",
       "legende": "Apophis frôlera la Terre le 13 avril 2029",
-      "texte": "Le 13 avril 2029, Apophis passera à environ 32 000 km de la surface, plus près que les satellites géostationnaires."
+      "texte": "Le 13 avril 2029, Apophis passera à environ 32 000 km de la surface, plus près que les satellites géostationnaires.",
+      "explication": "Le 13 avril 2029, Apophis sera visible à l'œil nu depuis l'Europe et l'Afrique, comme une étoile qui se déplace. C'est un événement rare pour un astéroïde de cette taille. La sonde américaine OSIRIS-APEX doit l'accompagner après ce passage pour voir comment la Terre l'a secoué."
     },
     {
       "id": "dart",
@@ -1116,7 +1257,8 @@
       "valeur": "33",
       "unite": "minutes",
       "legende": "Orbite de Dimorphos raccourcie par DART (2022)",
-      "texte": "En 2022, l'impact de la sonde DART a raccourci de 33 minutes l'orbite de l'astéroïde Dimorphos."
+      "texte": "En 2022, l'impact de la sonde DART a raccourci de 33 minutes l'orbite de l'astéroïde Dimorphos.",
+      "explication": "Le 26 septembre 2022, la sonde DART de la NASA a percuté Dimorphos, la petite lune de l'astéroïde Didymos, à environ 22 000 km/h. Son orbite est passée d'environ 11 h 55 à 11 h 23. C'était le premier test réel de défense planétaire : on peut dévier un astéroïde."
     },
     {
       "id": "dimorphos",
@@ -1124,7 +1266,8 @@
       "valeur": "150",
       "unite": "m",
       "legende": "Dimorphos, cible de la sonde européenne Hera",
-      "texte": "Dimorphos, percuté par DART, mesure environ 150 m. La sonde Hera va l'étudier."
+      "texte": "Dimorphos, percuté par DART, mesure environ 150 m. La sonde Hera va l'étudier.",
+      "explication": "Dimorphos a la taille d'un stade et tourne autour d'un astéroïde plus grand, Didymos. La sonde européenne Hera, lancée en octobre 2024, est partie mesurer précisément le cratère laissé par DART et la masse de Dimorphos, pour savoir exactement quelle poussée l'impact a donnée."
     },
     {
       "id": "chicxulub_asteroide",
@@ -1132,7 +1275,8 @@
       "valeur": "10",
       "unite": "à 15 km",
       "legende": "Astéroïde de la fin des dinosaures",
-      "texte": "L'astéroïde qui a mis fin aux dinosaures il y a 66 millions d'années mesurait 10 à 15 km."
+      "texte": "L'astéroïde qui a mis fin aux dinosaures il y a 66 millions d'années mesurait 10 à 15 km.",
+      "explication": "L'impact a libéré une énergie équivalente à des milliards de bombes atomiques, provoqué des incendies, des tsunamis et un long hiver dû aux poussières. Environ trois quarts des espèces ont disparu. L'hypothèse a été proposée en 1980 par Luis et Walter Alvarez, grâce à une couche riche en iridium."
     },
     {
       "id": "chicxulub_cratere",
@@ -1140,7 +1284,8 @@
       "valeur": "180",
       "unite": "km",
       "legende": "Cratère de Chicxulub, au Mexique",
-      "texte": "Le cratère de Chicxulub, au Mexique, mesure environ 180 km."
+      "texte": "Le cratère de Chicxulub, au Mexique, mesure environ 180 km.",
+      "explication": "Le cratère de Chicxulub est enfoui sous la péninsule du Yucatán et sous la mer : il est invisible en surface. Il a été repéré grâce à des mesures de gravité et du magnétisme du sous-sol, puis confirmé par des forages."
     },
     {
       "id": "vredefort",
@@ -1148,7 +1293,8 @@
       "valeur": "300",
       "unite": "km",
       "legende": "Vredefort, plus grande structure d'impact sur Terre",
-      "texte": "Le dôme de Vredefort, en Afrique du Sud, mesure 300 km et date de 2 milliards d'années."
+      "texte": "Le dôme de Vredefort, en Afrique du Sud, mesure 300 km et date de 2 milliards d'années.",
+      "explication": "Vredefort est la plus grande structure d'impact confirmée sur Terre, inscrite au patrimoine mondial de l'Unesco. Le cratère d'origine a été effacé par l'érosion : il ne reste qu'un anneau de collines, le dôme, qui en montre les racines."
     },
     {
       "id": "hoba",
@@ -1156,7 +1302,8 @@
       "valeur": "60",
       "unite": "tonnes",
       "legende": "Hoba, plus grosse météorite connue (Namibie)",
-      "texte": "La météorite de Hoba, en Namibie, pèse environ 60 tonnes d'un seul bloc."
+      "texte": "La météorite de Hoba, en Namibie, pèse environ 60 tonnes d'un seul bloc.",
+      "explication": "La météorite de Hoba a été découverte vers 1920 par un fermier qui labourait son champ. C'est la plus grosse météorite connue d'un seul tenant, faite surtout de fer et de nickel. Elle n'a jamais été déplacée et ne s'accompagne d'aucun cratère : elle aurait été fortement freinée par l'atmosphère."
     },
     {
       "id": "meteorites_an",
@@ -1164,7 +1311,8 @@
       "valeur": "17 000",
       "unite": "par an",
       "legende": "Météorites de plus de 50 g tombant sur Terre",
-      "texte": "Environ 17 000 météorites de plus de 50 g tombent sur Terre chaque année."
+      "texte": "Environ 17 000 météorites de plus de 50 g tombent sur Terre chaque année.",
+      "explication": "La plupart tombent dans les océans ou dans des régions désertes, et seules quelques-unes sont retrouvées juste après leur chute. En France, le réseau de caméras FRIPON surveille le ciel pour calculer l'endroit où chercher les météorites après un bolide."
     },
     {
       "id": "meteoroides_vitesse",
@@ -1172,7 +1320,8 @@
       "valeur": "11",
       "unite": "à 72 km/s",
       "legende": "Vitesse d'entrée des météoroïdes",
-      "texte": "Les météoroïdes entrent dans l'atmosphère entre 11 et 72 km/s."
+      "texte": "Les météoroïdes entrent dans l'atmosphère entre 11 et 72 km/s.",
+      "explication": "11 km/s, c'est la vitesse minimale qu'acquiert tout objet tombant sur la Terre, attiré par sa gravité. 72 km/s, c'est le maximum : un objet arrivant de face cumule la vitesse de la Terre sur son orbite (30 km/s) et la vitesse maximale d'un objet lié au Soleil à cette distance (42 km/s)."
     },
     {
       "id": "etoiles_filantes",
@@ -1180,7 +1329,8 @@
       "valeur": "80",
       "unite": "à 120 km",
       "legende": "Altitude où brillent les étoiles filantes",
-      "texte": "La plupart des étoiles filantes se consument entre 80 et 120 km d'altitude."
+      "texte": "La plupart des étoiles filantes se consument entre 80 et 120 km d'altitude.",
+      "explication": "Une étoile filante est souvent produite par une poussière de la taille d'un grain de sable. Elle n'est pas « brûlée » par frottement : elle comprime l'air devant elle si violemment qu'il s'échauffe et devient lumineux. Les essaims, comme les Perséides en août, viennent des poussières laissées par des comètes."
     },
     {
       "id": "halley",
@@ -1188,7 +1338,8 @@
       "valeur": "76",
       "unite": "ans",
       "legende": "Période de la comète de Halley, de retour en 2061",
-      "texte": "La comète de Halley revient tous les 75 à 76 ans ; prochain passage en 2061."
+      "texte": "La comète de Halley revient tous les 75 à 76 ans ; prochain passage en 2061.",
+      "explication": "La comète de Halley est observée depuis au moins 240 avant notre ère par les astronomes chinois, et figure sur la tapisserie de Bayeux en 1066. Edmond Halley a compris qu'il s'agissait d'une même comète et prédit son retour de 1758. Les poussières qu'elle sème provoquent deux essaims d'étoiles filantes."
     },
     {
       "id": "cometes",
@@ -1196,7 +1347,8 @@
       "valeur": "4 000",
       "unite": "et plus",
       "legende": "Comètes connues dans le Système solaire",
-      "texte": "Plus de 4 000 comètes sont répertoriées."
+      "texte": "Plus de 4 000 comètes sont répertoriées.",
+      "explication": "Une comète est une boule de glace et de poussière de quelques kilomètres. En approchant du Soleil, la glace se sublime et forme une chevelure et des queues. La sonde européenne Rosetta a accompagné la comète Tchouri de 2014 à 2016, une première."
     },
     {
       "id": "queue_comete",
@@ -1204,7 +1356,8 @@
       "valeur": "100",
       "unite": "millions de km",
       "legende": "Longueur possible d'une queue de comète",
-      "texte": "La queue d'une grande comète peut s'étirer sur plus de 100 millions de km."
+      "texte": "La queue d'une grande comète peut s'étirer sur plus de 100 millions de km.",
+      "explication": "Une comète a souvent deux queues : une queue de poussière, courbe et jaunâtre, et une queue de gaz ionisé, bleutée et rectiligne, toujours dirigée à l'opposé du Soleil. En 1996, la sonde Ulysses a traversé la queue de la comète Hyakutake à plus de 500 millions de km de son noyau."
     },
     {
       "id": "kuiper",
@@ -1212,7 +1365,8 @@
       "valeur": "30",
       "unite": "à 50 UA",
       "legende": "Ceinture de Kuiper, au-delà de Neptune",
-      "texte": "La ceinture de Kuiper s'étend surtout entre 30 et 50 fois la distance Terre-Soleil."
+      "texte": "La ceinture de Kuiper s'étend surtout entre 30 et 50 fois la distance Terre-Soleil.",
+      "explication": "La ceinture de Kuiper, au-delà de Neptune, ressemble à une ceinture d'astéroïdes géante faite de corps glacés. Pluton en fait partie, comme Arrokoth, survolé par New Horizons. Elle serait la source de beaucoup de comètes à courte période."
     },
     {
       "id": "oort",
@@ -1220,7 +1374,8 @@
       "valeur": "100 000",
       "unite": "UA",
       "legende": "Le nuage d'Oort s'étendrait jusqu'à",
-      "texte": "Le nuage d'Oort, réservoir des comètes, s'étendrait de 2 000 à 100 000 fois la distance Terre-Soleil."
+      "texte": "Le nuage d'Oort, réservoir des comètes, s'étendrait de 2 000 à 100 000 fois la distance Terre-Soleil.",
+      "explication": "Le nuage d'Oort n'a jamais été observé directement : son existence a été proposée en 1950 par Jan Oort pour expliquer l'arrivée des comètes à longue période. Sa limite extérieure serait à plus d'un tiers du chemin vers l'étoile la plus proche."
     },
     {
       "id": "bennu",
@@ -1228,7 +1383,8 @@
       "valeur": "121,6",
       "unite": "grammes",
       "legende": "Échantillons de Bennu rapportés par OSIRIS-REx",
-      "texte": "La mission OSIRIS-REx a rapporté 121,6 g de l'astéroïde Bennu, un record."
+      "texte": "La mission OSIRIS-REx a rapporté 121,6 g de l'astéroïde Bennu, un record.",
+      "explication": "La capsule d'OSIRIS-REx a atterri dans le désert de l'Utah le 24 septembre 2023. Dans les échantillons de Bennu, les chercheurs ont trouvé des acides aminés et les cinq bases qui composent l'ADN et l'ARN : des briques de la vie, livrées par un astéroïde."
     },
     {
       "id": "ryugu",
@@ -1236,7 +1392,8 @@
       "valeur": "5,4",
       "unite": "grammes",
       "legende": "Échantillons de Ryugu rapportés par Hayabusa2",
-      "texte": "La sonde japonaise Hayabusa2 a rapporté 5,4 g de l'astéroïde Ryugu."
+      "texte": "La sonde japonaise Hayabusa2 a rapporté 5,4 g de l'astéroïde Ryugu.",
+      "explication": "Hayabusa2 a tiré un projectile pour creuser un petit cratère et récolter de la matière protégée sous la surface de Ryugu. Sa capsule a atterri en Australie en décembre 2020. Les analyses y ont notamment révélé de l'uracile, l'une des bases de l'ARN."
     },
     {
       "id": "oumuamua",
@@ -1244,7 +1401,8 @@
       "valeur": "2017",
       "unite": "année",
       "legende": "Oumuamua, 1er objet interstellaire détecté",
-      "texte": "En 2017, Oumuamua est devenu le premier objet interstellaire repéré dans le Système solaire."
+      "texte": "En 2017, Oumuamua est devenu le premier objet interstellaire repéré dans le Système solaire.",
+      "explication": "Repéré le 19 octobre 2017 par le télescope Pan-STARRS à Hawaï, Oumuamua (« éclaireur » en hawaïen) venait d'un autre système stellaire. Sa forme allongée et sa légère accélération inexpliquée ont fait couler beaucoup d'encre. Deux autres visiteurs ont suivi : la comète Borissov en 2019 et 3I/ATLAS en 2025."
     },
     {
       "id": "oumuamua_vitesse",
@@ -1252,7 +1410,8 @@
       "valeur": "26",
       "unite": "km/s",
       "legende": "Vitesse d'Oumuamua en arrivant",
-      "texte": "Oumuamua arrivait à 26 km/s avant d'être accéléré par le Soleil."
+      "texte": "Oumuamua arrivait à 26 km/s avant d'être accéléré par le Soleil.",
+      "explication": "Cette vitesse de départ, bien supérieure à celle qu'aurait un objet du Système solaire au même endroit, a prouvé son origine interstellaire. Sa trajectoire est hyperbolique : il ne reviendra jamais. Il quitte aujourd'hui le Système solaire en direction de la constellation de Pégase."
     },
     {
       "id": "psyche",
@@ -1260,7 +1419,8 @@
       "valeur": "220",
       "unite": "km",
       "legende": "Psyché, astéroïde métallique visé par la NASA",
-      "texte": "L'astéroïde métallique Psyché mesure environ 220 km. Une sonde de la NASA est en route."
+      "texte": "L'astéroïde métallique Psyché mesure environ 220 km. Une sonde de la NASA est en route.",
+      "explication": "Psyché, le 16e astéroïde découvert (en 1852), pourrait être le cœur métallique d'une ancienne protoplanète dont les couches extérieures auraient été arrachées par des collisions. La sonde Psyche, lancée en 2023, doit l'atteindre en 2029 pour le vérifier."
     },
     {
       "id": "tcheliabinsk",
@@ -1268,7 +1428,8 @@
       "valeur": "20",
       "unite": "mètres",
       "legende": "Météore de Tcheliabinsk (2013)",
-      "texte": "Le météoroïde de Tcheliabinsk mesurait environ 20 m ; son explosion a libéré 30 fois l'énergie d'Hiroshima."
+      "texte": "Le météoroïde de Tcheliabinsk mesurait environ 20 m ; son explosion a libéré 30 fois l'énergie d'Hiroshima.",
+      "explication": "Le 15 février 2013, ce petit astéroïde a explosé à une trentaine de kilomètres au-dessus de la ville russe de Tcheliabinsk. Personne ne l'avait vu venir, car il arrivait du côté du Soleil. L'onde de choc a brisé des milliers de vitres et fait environ 1 500 blessés, surtout par des éclats de verre."
     },
     {
       "id": "cai",
@@ -1276,7 +1437,8 @@
       "valeur": "4,567",
       "unite": "milliards d'années",
       "legende": "Âge des plus anciens solides du Système solaire",
-      "texte": "Les inclusions réfractaires des chondrites carbonées ont 4,567 milliards d'années."
+      "texte": "Les inclusions réfractaires des chondrites carbonées ont 4,567 milliards d'années.",
+      "explication": "Ces petits grains blancs, appelés CAI (inclusions riches en calcium et aluminium), sont les premiers solides formés autour du jeune Soleil. Leur âge sert d'horloge pour dater la naissance du Système solaire. On en trouve par exemple dans la météorite d'Allende, tombée au Mexique en 1969."
     },
     {
       "id": "toungouska",
@@ -1284,7 +1446,8 @@
       "valeur": "1908",
       "unite": "année",
       "legende": "Toungouska : 80 millions d'arbres couchés",
-      "texte": "En 1908, l'explosion de la Toungouska a couché 80 millions d'arbres sur 2 000 km² en Sibérie."
+      "texte": "En 1908, l'explosion de la Toungouska a couché 80 millions d'arbres sur 2 000 km² en Sibérie.",
+      "explication": "Le 30 juin 1908, un objet de quelques dizaines de mètres a explosé au-dessus de la taïga sibérienne, sans laisser de cratère. La première expédition scientifique, menée par Leonid Koulik, n'a atteint le site qu'en 1927. Le 30 juin est aujourd'hui la Journée internationale des astéroïdes."
     },
     {
       "id": "troyens",
@@ -1292,7 +1455,8 @@
       "valeur": "14 000",
       "unite": "et plus",
       "legende": "Astéroïdes troyens sur l'orbite de Jupiter",
-      "texte": "Plus de 14 000 astéroïdes troyens partagent l'orbite de Jupiter."
+      "texte": "Plus de 14 000 astéroïdes troyens partagent l'orbite de Jupiter.",
+      "explication": "Les astéroïdes troyens se regroupent en deux essaims, 60° devant et 60° derrière Jupiter sur son orbite, aux points de Lagrange L4 et L5, où ils restent stables. Ils portent des noms de héros de la guerre de Troie. La sonde Lucy doit en survoler plusieurs à partir de 2027."
     },
     {
       "id": "tchouri_albedo",
@@ -1300,7 +1464,8 @@
       "valeur": "6",
       "unite": "%",
       "legende": "Lumière renvoyée par la comète Tchouri",
-      "texte": "Le noyau de la comète Tchouri ne renvoie qu'environ 6 % de la lumière : il est noir comme du charbon."
+      "texte": "Le noyau de la comète Tchouri ne renvoie qu'environ 6 % de la lumière : il est noir comme du charbon.",
+      "explication": "Le noyau de Tchouri, long d'environ 4 km et en forme de canard en caoutchouc, est recouvert de composés organiques très sombres. Cela n'empêche pas les comètes de briller : c'est surtout leur chevelure de gaz et de poussière, éclairée par le Soleil, qui se voit de loin."
     },
     {
       "id": "proxima",
@@ -1308,7 +1473,8 @@
       "valeur": "4,24",
       "unite": "a.-l.",
       "legende": "Proxima du Centaure, étoile la plus proche",
-      "texte": "Proxima du Centaure, l'étoile la plus proche du Soleil, est à 4,24 années-lumière."
+      "texte": "Proxima du Centaure, l'étoile la plus proche du Soleil, est à 4,24 années-lumière.",
+      "explication": "Proxima du Centaure est une petite naine rouge, trop faible pour l'œil nu, qui fait partie du système triple d'Alpha du Centaure. Elle possède au moins une planète, Proxima b, découverte en 2016 dans la zone où l'eau pourrait être liquide. Voyager 1 mettrait plus de 70 000 ans pour l'atteindre."
     },
     {
       "id": "trappist",
@@ -1316,7 +1482,8 @@
       "valeur": "40",
       "unite": "années-lumière",
       "legende": "TRAPPIST-1 et ses 7 planètes rocheuses",
-      "texte": "Le système TRAPPIST-1 et ses 7 planètes de taille terrestre est à 40 années-lumière."
+      "texte": "Le système TRAPPIST-1 et ses 7 planètes de taille terrestre est à 40 années-lumière.",
+      "explication": "Les sept planètes de TRAPPIST-1 ont été révélées en 2017 par une équipe belge menée par Michaël Gillon, avec le petit télescope TRAPPIST, puis le satellite Spitzer. Elles tournent toutes plus près de leur étoile que Mercure du Soleil, et plusieurs sont dans la zone tempérée. Le télescope James Webb étudie leurs éventuelles atmosphères."
     },
     {
       "id": "annee_lumiere",
@@ -1324,7 +1491,8 @@
       "valeur": "9 461",
       "unite": "milliards de km",
       "legende": "Une année-lumière",
-      "texte": "Une année-lumière vaut environ 9 461 milliards de km."
+      "texte": "Une année-lumière vaut environ 9 461 milliards de km.",
+      "explication": "Malgré son nom, l'année-lumière est une distance, pas une durée : celle que parcourt la lumière en une année. Quand on regarde une étoile à 100 années-lumière, on la voit telle qu'elle était il y a un siècle. Regarder loin, c'est regarder dans le passé."
     },
     {
       "id": "parsec",
@@ -1332,7 +1500,8 @@
       "valeur": "3,26",
       "unite": "a.-l.",
       "legende": "Un parsec, l'unité des astronomes",
-      "texte": "Un parsec vaut 3,26 années-lumière."
+      "texte": "Un parsec vaut 3,26 années-lumière.",
+      "explication": "Le parsec est la distance à laquelle on verrait la distance Terre-Soleil sous un angle d'une seconde d'arc. C'est la méthode de la parallaxe : on mesure le léger décalage d'une étoile proche quand la Terre change de côté du Soleil. Friedrich Bessel a réussi la première mesure en 1838."
     },
     {
       "id": "vitesse_lumiere",
@@ -1340,7 +1509,8 @@
       "valeur": "299 792",
       "unite": "km/s",
       "legende": "Vitesse de la lumière dans le vide",
-      "texte": "La lumière file à 299 792,458 km/s dans le vide."
+      "texte": "La lumière file à 299 792,458 km/s dans le vide.",
+      "explication": "Depuis 1983, cette valeur est exacte par définition : c'est le mètre qui est défini à partir de la vitesse de la lumière. En une seconde, la lumière ferait environ sept fois et demie le tour de la Terre. Rien ne peut aller plus vite, selon la relativité d'Einstein."
     },
     {
       "id": "voie_lactee_diametre",
@@ -1348,7 +1518,8 @@
       "valeur": "100 000",
       "unite": "a.-l.",
       "legende": "Diamètre du disque de la Voie lactée",
-      "texte": "Le disque de la Voie lactée mesure environ 100 000 années-lumière."
+      "texte": "Le disque de la Voie lactée mesure environ 100 000 années-lumière.",
+      "explication": "Nous voyons la Voie lactée par la tranche, depuis l'intérieur de son disque : c'est la bande laiteuse qui traverse le ciel d'été loin des villes. En 1610, Galilée a montré avec sa lunette qu'elle est faite d'innombrables étoiles."
     },
     {
       "id": "voie_lactee_epaisseur",
@@ -1356,7 +1527,8 @@
       "valeur": "1 000",
       "unite": "a.-l.",
       "legende": "Épaisseur du disque de la Voie lactée",
-      "texte": "Le disque d'étoiles de la Voie lactée ne fait qu'environ 1 000 années-lumière d'épaisseur."
+      "texte": "Le disque d'étoiles de la Voie lactée ne fait qu'environ 1 000 années-lumière d'épaisseur.",
+      "explication": "Rapporté à son diamètre, le disque de la Voie lactée est aussi fin qu'un CD. Au centre, il s'épaissit en un bulbe en forme de barre. Le tout baigne dans un halo beaucoup plus vaste, peuplé de vieilles étoiles, d'amas globulaires et de matière noire."
     },
     {
       "id": "centre_galactique",
@@ -1364,7 +1536,8 @@
       "valeur": "26 000",
       "unite": "a.-l.",
       "legende": "Distance du Soleil au centre de la Galaxie",
-      "texte": "Le Soleil est à environ 26 000 années-lumière du centre de la Voie lactée."
+      "texte": "Le Soleil est à environ 26 000 années-lumière du centre de la Voie lactée.",
+      "explication": "Le centre de la Voie lactée se trouve dans la direction de la constellation du Sagittaire, bien visible l'été. On ne peut pas le voir en lumière visible, caché derrière d'épais nuages de poussière : il faut l'observer en infrarouge, en rayons X ou en ondes radio."
     },
     {
       "id": "etoiles_voie_lactee",
@@ -1372,7 +1545,8 @@
       "valeur": "200",
       "unite": "à 400 milliards",
       "legende": "Étoiles dans la Voie lactée",
-      "texte": "La Voie lactée compterait 200 à 400 milliards d'étoiles."
+      "texte": "La Voie lactée compterait 200 à 400 milliards d'étoiles.",
+      "explication": "Impossible de compter les étoiles une à une : on estime leur nombre à partir de la masse de la Galaxie et de la proportion d'étoiles de chaque taille. La fourchette est large car les étoiles les plus nombreuses, les naines rouges, sont aussi les plus difficiles à voir."
     },
     {
       "id": "sgr_a",
@@ -1380,7 +1554,8 @@
       "valeur": "4",
       "unite": "millions de Soleils",
       "legende": "Sagittarius A*, trou noir central",
-      "texte": "Le trou noir au centre de la Voie lactée pèse environ 4 millions de fois le Soleil."
+      "texte": "Le trou noir au centre de la Voie lactée pèse environ 4 millions de fois le Soleil.",
+      "explication": "Le trou noir Sagittarius A* a été « pesé » en suivant pendant des décennies les étoiles qui tournent autour de lui, travaux récompensés par le prix Nobel de physique 2020. La première image de son ombre a été publiée en 2022 par le réseau de radiotélescopes Event Horizon Telescope."
     },
     {
       "id": "andromede_distance",
@@ -1388,7 +1563,8 @@
       "valeur": "2,54",
       "unite": "millions d'a.-l.",
       "legende": "Andromède, le plus lointain visible à l'œil nu",
-      "texte": "La galaxie d'Andromède, à 2,54 millions d'années-lumière, est l'objet le plus lointain visible à l'œil nu."
+      "texte": "La galaxie d'Andromède, à 2,54 millions d'années-lumière, est l'objet le plus lointain visible à l'œil nu.",
+      "explication": "Par une nuit noire d'automne, Andromède apparaît comme une petite tache floue dans la constellation du même nom. Sa lumière est partie quand nos lointains ancêtres vivaient en Afrique. C'est Edwin Hubble qui a prouvé en 1924 qu'elle était une galaxie à part entière, bien au-delà de la Voie lactée."
     },
     {
       "id": "andromede_etoiles",
@@ -1396,7 +1572,8 @@
       "valeur": "1 000",
       "unite": "milliards d'étoiles",
       "legende": "Étoiles de la galaxie d'Andromède",
-      "texte": "La galaxie d'Andromède compterait environ 1 000 milliards d'étoiles."
+      "texte": "La galaxie d'Andromède compterait environ 1 000 milliards d'étoiles.",
+      "explication": "Andromède est la plus grande galaxie de notre voisinage, plus étendue que la Voie lactée. Sa masse totale, matière noire comprise, est pourtant comparable à la nôtre selon les études récentes. Elle est entourée de nombreuses galaxies satellites, dont M32 et M110, visibles dans un petit télescope."
     },
     {
       "id": "andromede_vitesse",
@@ -1404,7 +1581,8 @@
       "valeur": "110",
       "unite": "km/s",
       "legende": "Andromède se rapproche de nous",
-      "texte": "Andromède et la Voie lactée se rapprochent à environ 110 km/s."
+      "texte": "Andromède et la Voie lactée se rapprochent à environ 110 km/s.",
+      "explication": "La plupart des galaxies s'éloignent de nous avec l'expansion de l'Univers. Andromède fait exception : sa lumière est décalée vers le bleu, signe qu'elle se rapproche. À ce rythme, il lui faudrait encore plusieurs milliards d'années pour nous atteindre."
     },
     {
       "id": "andromede_fusion",
@@ -1412,7 +1590,8 @@
       "valeur": "50",
       "unite": "%",
       "legende": "Chance de fusion avec Andromède d'ici 10 Ga",
-      "texte": "Selon une étude de 2025 (Hubble et Gaia), il n'y a qu'environ 50 % de chances que la Voie lactée et Andromède fusionnent d'ici 10 milliards d'années."
+      "texte": "Selon une étude de 2025 (Hubble et Gaia), il n'y a qu'environ 50 % de chances que la Voie lactée et Andromède fusionnent d'ici 10 milliards d'années.",
+      "explication": "On a longtemps pensé la collision quasi certaine dans environ 4,5 milliards d'années. En 2025, une étude fondée sur les mesures de Hubble et de Gaia, tenant compte d'autres galaxies du voisinage, a ramené la probabilité à environ une chance sur deux. Même en cas de fusion, les étoiles ne se heurteraient presque jamais, tant elles sont espacées."
     },
     {
       "id": "groupe_local",
@@ -1420,7 +1599,8 @@
       "valeur": "80",
       "unite": "galaxies et plus",
       "legende": "Membres de notre Groupe local",
-      "texte": "Notre Groupe local compte plus de 80 galaxies."
+      "texte": "Notre Groupe local compte plus de 80 galaxies.",
+      "explication": "Le Groupe local est dominé par trois grandes spirales : Andromède, la Voie lactée et la galaxie du Triangle. Toutes les autres sont des galaxies naines, comme les Nuages de Magellan, visibles à l'œil nu depuis l'hémisphère sud. De nouvelles naines très peu lumineuses sont découvertes régulièrement."
     },
     {
       "id": "groupe_local_taille",
@@ -1428,7 +1608,8 @@
       "valeur": "10",
       "unite": "millions d'a.-l.",
       "legende": "Diamètre du Groupe local",
-      "texte": "Le Groupe local mesure environ 10 millions d'années-lumière."
+      "texte": "Le Groupe local mesure environ 10 millions d'années-lumière.",
+      "explication": "À l'échelle de l'Univers, le Groupe local est un petit quartier. Ses galaxies sont liées par la gravité et ne s'éloignent pas les unes des autres avec l'expansion, contrairement aux groupes et amas plus lointains."
     },
     {
       "id": "vierge",
@@ -1436,7 +1617,8 @@
       "valeur": "100",
       "unite": "millions d'a.-l.",
       "legende": "Étendue du superamas de la Vierge",
-      "texte": "Le superamas de la Vierge, qui contient notre Groupe local, s'étend sur environ 100 millions d'années-lumière."
+      "texte": "Le superamas de la Vierge, qui contient notre Groupe local, s'étend sur environ 100 millions d'années-lumière.",
+      "explication": "Au cœur du superamas se trouve l'amas de la Vierge, qui compte plus d'un millier de galaxies, à environ 54 millions d'années-lumière, avec la galaxie géante M87. Notre Groupe local en est situé en périphérie."
     },
     {
       "id": "laniakea",
@@ -1444,7 +1626,8 @@
       "valeur": "520",
       "unite": "millions d'a.-l.",
       "legende": "Laniakea, notre superamas de galaxies",
-      "texte": "Laniakea, le superamas qui englobe la Voie lactée, mesure environ 520 millions d'années-lumière."
+      "texte": "Laniakea, le superamas qui englobe la Voie lactée, mesure environ 520 millions d'années-lumière.",
+      "explication": "Laniakea, « horizon céleste immense » en hawaïen, a été définie en 2014 par une équipe internationale à laquelle participait l'astronome lyonnaise Hélène Courtois. Les chercheurs ont cartographié les mouvements de milliers de galaxies pour trouver les « lignes de partage des eaux » entre bassins gravitationnels."
     },
     {
       "id": "m87_masse",
@@ -1452,7 +1635,8 @@
       "valeur": "6,5",
       "unite": "milliards de Soleils",
       "legende": "M87*, premier trou noir photographié",
-      "texte": "M87*, premier trou noir photographié en 2019, pèse 6,5 milliards de fois le Soleil."
+      "texte": "M87*, premier trou noir photographié en 2019, pèse 6,5 milliards de fois le Soleil.",
+      "explication": "Le 10 avril 2019, le réseau Event Horizon Telescope a dévoilé la première image d'un trou noir : un anneau de lumière autour d'une ombre. Il a fallu combiner des radiotélescopes répartis sur toute la planète pour obtenir un télescope virtuel de la taille de la Terre."
     },
     {
       "id": "m87_distance",
@@ -1460,7 +1644,8 @@
       "valeur": "55",
       "unite": "millions d'a.-l.",
       "legende": "Distance de la galaxie géante M87",
-      "texte": "La galaxie elliptique géante M87 est à 55 millions d'années-lumière."
+      "texte": "La galaxie elliptique géante M87 est à 55 millions d'années-lumière.",
+      "explication": "M87 est une galaxie elliptique géante, au centre de l'amas de la Vierge. Elle figure au catalogue de Messier et se voit dans un petit télescope. Son trou noir géant projette un jet de matière long de plusieurs milliers d'années-lumière, observé dès 1918."
     },
     {
       "id": "etoile_neutrons",
@@ -1468,7 +1653,8 @@
       "valeur": "20",
       "unite": "km",
       "legende": "Taille typique d'une étoile à neutrons",
-      "texte": "Une étoile à neutrons concentre 1,4 à 2 masses solaires dans une boule de 10 à 20 km."
+      "texte": "Une étoile à neutrons concentre 1,4 à 2 masses solaires dans une boule de 10 à 20 km.",
+      "explication": "Une étoile à neutrons est le cœur effondré d'une étoile massive après une supernova. La matière y est si comprimée que protons et électrons fusionnent en neutrons. Les premières ont été découvertes en 1967 par Jocelyn Bell, sous forme de pulsars."
     },
     {
       "id": "neutrons_cuillere",
@@ -1476,7 +1662,8 @@
       "valeur": "1",
       "unite": "milliard de tonnes",
       "legende": "Une cuillère à café d'étoile à neutrons",
-      "texte": "Une cuillère à café de matière d'étoile à neutrons pèserait environ un milliard de tonnes."
+      "texte": "Une cuillère à café de matière d'étoile à neutrons pèserait environ un milliard de tonnes.",
+      "explication": "La matière d'une étoile à neutrons a la densité d'un noyau atomique. C'est comme si l'on compressait toute l'humanité dans un morceau de sucre. Sa gravité est si intense qu'une montagne à sa surface ne pourrait dépasser quelques millimètres."
     },
     {
       "id": "pulsar",
@@ -1484,7 +1671,8 @@
       "valeur": "716",
       "unite": "tours par seconde",
       "legende": "Rotation du pulsar le plus rapide connu",
-      "texte": "Le pulsar PSR J1748-2446ad tourne 716 fois par seconde."
+      "texte": "Le pulsar PSR J1748-2446ad tourne 716 fois par seconde.",
+      "explication": "Ce pulsar, découvert dans l'amas globulaire Terzan 5, est le plus rapide connu. Il fait plus de 700 tours par seconde alors qu'il mesure une vingtaine de kilomètres : sa surface tourne à une fraction notable de la vitesse de la lumière. Il a été « accéléré » en aspirant la matière d'une étoile compagne."
     },
     {
       "id": "betelgeuse",
@@ -1492,7 +1680,8 @@
       "valeur": "764",
       "unite": "rayons solaires",
       "legende": "Rayon de Bételgeuse (estimation 2020)",
-      "texte": "Selon une étude de 2020, Bételgeuse mesure environ 764 fois le rayon du Soleil : à sa place, elle engloutirait l'orbite de Mars."
+      "texte": "Selon une étude de 2020, Bételgeuse mesure environ 764 fois le rayon du Soleil : à sa place, elle engloutirait l'orbite de Mars.",
+      "explication": "Bételgeuse, l'épaule rouge d'Orion, est une supergéante en fin de vie. En 2019-2020, sa « grande baisse d'éclat » a été causée par un nuage de poussière qu'elle avait éjecté. Elle explosera en supernova, mais probablement pas avant des dizaines de milliers d'années. Un petit compagnon a été détecté en 2025."
     },
     {
       "id": "sirius",
@@ -1500,7 +1689,8 @@
       "valeur": "8,6",
       "unite": "années-lumière",
       "legende": "Sirius, l'étoile la plus brillante du ciel",
-      "texte": "Sirius, l'étoile la plus brillante de notre ciel nocturne, est à 8,6 années-lumière."
+      "texte": "Sirius, l'étoile la plus brillante de notre ciel nocturne, est à 8,6 années-lumière.",
+      "explication": "Sirius est une étoile double : son compagnon, Sirius B, est une naine blanche, l'une des premières identifiées. Dans l'Égypte antique, son retour à l'aube annonçait la crue du Nil. Son surnom latin, Canicula (la petite chienne), a donné notre mot « canicule »."
     },
     {
       "id": "temperatures_etoiles",
@@ -1508,7 +1698,8 @@
       "valeur": "3 000",
       "unite": "à 50 000 °C",
       "legende": "Températures de surface des étoiles",
-      "texte": "La surface des étoiles va d'environ 3 000 °C pour les naines rouges à 50 000 °C pour les géantes bleues."
+      "texte": "La surface des étoiles va d'environ 3 000 °C pour les naines rouges à 50 000 °C pour les géantes bleues.",
+      "explication": "La couleur d'une étoile trahit sa température : rouge pour les plus froides, jaune comme le Soleil, blanche puis bleue pour les plus chaudes. Dans Orion, Bételgeuse est orangée et Rigel bleutée : on le voit à l'œil nu, et encore mieux en défocalisant légèrement des jumelles."
     },
     {
       "id": "masse_minimale",
@@ -1516,7 +1707,8 @@
       "valeur": "0,08",
       "unite": "masse solaire",
       "legende": "Masse minimale d'une étoile",
-      "texte": "En dessous de 0,08 masse solaire, pas de fusion durable de l'hydrogène : c'est une naine brune."
+      "texte": "En dessous de 0,08 masse solaire, pas de fusion durable de l'hydrogène : c'est une naine brune.",
+      "explication": "Une naine brune est un astre trop léger pour devenir une vraie étoile, mais trop massif pour être une planète : entre environ 13 et 80 masses de Jupiter. Elle brille faiblement en se refroidissant. Les premières ont été confirmées en 1995, l'année de la première exoplanète autour d'une étoile comme le Soleil."
     },
     {
       "id": "chandrasekhar",
@@ -1524,7 +1716,8 @@
       "valeur": "1,44",
       "unite": "masse solaire",
       "legende": "Limite de Chandrasekhar des naines blanches",
-      "texte": "Au-delà de 1,44 masse solaire, une naine blanche s'effondre."
+      "texte": "Au-delà de 1,44 masse solaire, une naine blanche s'effondre.",
+      "explication": "Cette limite a été calculée par Subrahmanyan Chandrasekhar, à 19 ans, sur le bateau qui l'emmenait d'Inde en Angleterre en 1930 ; elle lui a valu le prix Nobel en 1983. Une naine blanche qui la dépasse explose en supernova de type Ia, si régulière qu'elle sert d'étalon pour mesurer l'Univers."
     },
     {
       "id": "crabe_annee",
@@ -1532,7 +1725,8 @@
       "valeur": "1054",
       "unite": "année",
       "legende": "Supernova à l'origine de la nébuleuse du Crabe",
-      "texte": "La nébuleuse du Crabe est le reste d'une supernova observée en 1054."
+      "texte": "La nébuleuse du Crabe est le reste d'une supernova observée en 1054.",
+      "explication": "En 1054, des astronomes chinois ont noté une « étoile invitée » visible en plein jour pendant environ trois semaines. À cet endroit, on observe aujourd'hui la nébuleuse du Crabe, premier objet du catalogue de Messier (M1), avec en son centre un pulsar qui tourne environ 30 fois par seconde."
     },
     {
       "id": "crabe_distance",
@@ -1540,7 +1734,8 @@
       "valeur": "6 500",
       "unite": "a.-l.",
       "legende": "Distance de la nébuleuse du Crabe",
-      "texte": "La nébuleuse du Crabe est à environ 6 500 années-lumière."
+      "texte": "La nébuleuse du Crabe est à environ 6 500 années-lumière.",
+      "explication": "Comme la lumière met environ 6 500 ans à nous parvenir, l'étoile a en réalité explosé il y a plus de 7 500 ans : en 1054, on n'a vu que l'arrivée de sa lumière. La nébuleuse continue de s'étendre à environ 1 500 km/s."
     },
     {
       "id": "orion",
@@ -1548,7 +1743,8 @@
       "valeur": "1 344",
       "unite": "a.-l.",
       "legende": "Nébuleuse d'Orion, pouponnière d'étoiles",
-      "texte": "La grande nébuleuse d'Orion, pouponnière d'étoiles la plus proche, est à 1 344 années-lumière."
+      "texte": "La grande nébuleuse d'Orion, pouponnière d'étoiles la plus proche, est à 1 344 années-lumière.",
+      "explication": "La nébuleuse d'Orion (M42) se voit à l'œil nu comme une petite tache floue dans l'« épée » d'Orion, sous les trois étoiles de la ceinture. Des milliers d'étoiles y naissent. Hubble y a photographié des disques autour de jeunes étoiles, où des planètes pourraient se former."
     },
     {
       "id": "omega_centauri",
@@ -1556,7 +1752,8 @@
       "valeur": "10",
       "unite": "millions d'étoiles",
       "legende": "Oméga du Centaure, plus gros amas globulaire",
-      "texte": "Oméga du Centaure, le plus gros amas globulaire de la Voie lactée, compte environ 10 millions d'étoiles."
+      "texte": "Oméga du Centaure, le plus gros amas globulaire de la Voie lactée, compte environ 10 millions d'étoiles.",
+      "explication": "Visible à l'œil nu depuis l'hémisphère sud, Oméga du Centaure pourrait être le cœur d'une ancienne galaxie naine avalée par la Voie lactée. En 2024, le mouvement rapide de quelques étoiles en son centre a trahi la présence d'un trou noir de masse intermédiaire."
     },
     {
       "id": "amas_globulaires",
@@ -1564,7 +1761,8 @@
       "valeur": "13",
       "unite": "milliards d'années",
       "legende": "Âge des plus vieux amas globulaires",
-      "texte": "Les plus vieux amas globulaires de la Voie lactée ont environ 13 milliards d'années."
+      "texte": "Les plus vieux amas globulaires de la Voie lactée ont environ 13 milliards d'années.",
+      "explication": "Les amas globulaires sont des boules de centaines de milliers d'étoiles parmi les plus vieilles de la Galaxie, qui en compte environ 150. Leur âge a longtemps servi à vérifier l'âge de l'Univers : celui-ci ne peut pas être plus jeune que ses plus vieilles étoiles."
     },
     {
       "id": "hypervelocite",
@@ -1572,7 +1770,8 @@
       "valeur": "3",
       "unite": "millions de km/h",
       "legende": "Étoiles éjectées du centre galactique",
-      "texte": "Certaines étoiles, éjectées par le trou noir central, filent à environ 3 millions de km/h."
+      "texte": "Certaines étoiles, éjectées par le trou noir central, filent à environ 3 millions de km/h.",
+      "explication": "Quand une étoile double passe trop près du trou noir central, l'une des deux peut être capturée tandis que l'autre est projetée à grande vitesse, assez pour quitter la Galaxie à jamais. Le record, l'étoile S5-HVS1 découverte en 2019, dépasse 1 700 km/s."
     },
     {
       "id": "gaia",
@@ -1580,7 +1779,8 @@
       "valeur": "1,8",
       "unite": "milliard d'étoiles",
       "legende": "Étoiles cataloguées par le satellite Gaia",
-      "texte": "Le satellite européen Gaia a catalogué environ 1,8 milliard d'étoiles."
+      "texte": "Le satellite européen Gaia a catalogué environ 1,8 milliard d'étoiles.",
+      "explication": "Lancé en décembre 2013 et mis à la retraite en mars 2025, Gaia a mesuré avec une précision inégalée la position, la distance et le mouvement de près de deux milliards d'étoiles. Ce n'est pourtant qu'environ 1 % des étoiles de la Voie lactée. Ses données vont occuper les astronomes pendant des décennies."
     },
     {
       "id": "naines_rouges",
@@ -1588,7 +1788,8 @@
       "valeur": "75",
       "unite": "%",
       "legende": "Part des étoiles qui sont des naines rouges",
-      "texte": "Environ 75 % des étoiles sont de petites naines rouges."
+      "texte": "Environ 75 % des étoiles sont de petites naines rouges.",
+      "explication": "Aucune naine rouge n'est visible à l'œil nu, pas même la plus proche, Proxima du Centaure. Ces petites étoiles brûlent leur hydrogène si lentement qu'elles peuvent vivre des milliers de milliards d'années, bien plus que l'âge actuel de l'Univers. Beaucoup ont des planètes, comme TRAPPIST-1."
     },
     {
       "id": "age_univers",
@@ -1596,7 +1797,8 @@
       "valeur": "13,8",
       "unite": "milliards d'années",
       "legende": "Âge de l'Univers",
-      "texte": "L'Univers a 13,8 milliards d'années."
+      "texte": "L'Univers a 13,8 milliards d'années.",
+      "explication": "Cet âge est notamment calculé à partir du rayonnement fossile mesuré par le satellite européen Planck et du rythme de l'expansion. Quand on observe les galaxies les plus lointaines, on les voit telles qu'elles étaient quelques centaines de millions d'années seulement après le Big Bang."
     },
     {
       "id": "univers_observable",
@@ -1604,7 +1806,8 @@
       "valeur": "93",
       "unite": "milliards d'a.-l.",
       "legende": "Diamètre de l'Univers observable",
-      "texte": "Grâce à l'expansion, l'Univers observable mesure environ 93 milliards d'années-lumière."
+      "texte": "Grâce à l'expansion, l'Univers observable mesure environ 93 milliards d'années-lumière.",
+      "explication": "Comment l'Univers observable peut-il mesurer bien plus de deux fois 13,8 milliards d'années-lumière ? Parce que l'espace a continué de s'étirer pendant que la lumière voyageait : les objets qui l'ont émise sont aujourd'hui bien plus loin. Au-delà, l'Univers continue sans doute, mais sa lumière ne nous est pas encore parvenue."
     },
     {
       "id": "fond_diffus",
@@ -1612,7 +1815,8 @@
       "valeur": "2,725",
       "unite": "kelvins",
       "legende": "Température du fond diffus cosmologique",
-      "texte": "Le rayonnement fossile du Big Bang est à 2,725 K, soit -270,4 °C."
+      "texte": "Le rayonnement fossile du Big Bang est à 2,725 K, soit -270,4 °C.",
+      "explication": "Ce rayonnement a été découvert par hasard en 1965 par Arno Penzias et Robert Wilson, qui ont d'abord soupçonné des fientes de pigeon dans leur antenne. Il leur a valu le prix Nobel en 1978. Une petite partie de la « neige » des anciennes télévisions venait de ce rayonnement."
     },
     {
       "id": "recombinaison",
@@ -1620,7 +1824,8 @@
       "valeur": "380 000",
       "unite": "ans",
       "legende": "Âge de l'Univers quand la lumière s'est libérée",
-      "texte": "380 000 ans après le Big Bang, la lumière a enfin pu voyager librement."
+      "texte": "380 000 ans après le Big Bang, la lumière a enfin pu voyager librement.",
+      "explication": "Avant, l'Univers était une soupe brûlante de particules où la lumière ne pouvait pas circuler. En refroidissant vers 3 000 degrés, les électrons se sont liés aux noyaux pour former des atomes, et l'Univers est devenu transparent. Cette première lumière libérée est le rayonnement fossile."
     },
     {
       "id": "matiere_ordinaire",
@@ -1628,7 +1833,8 @@
       "valeur": "5",
       "unite": "%",
       "legende": "Part de la matière ordinaire dans l'Univers",
-      "texte": "La matière ordinaire, celle des étoiles et de nous, ne représente qu'environ 5 % de l'Univers."
+      "texte": "La matière ordinaire, celle des étoiles et de nous, ne représente qu'environ 5 % de l'Univers.",
+      "explication": "Tout ce que nous connaissons, atomes, étoiles, planètes et êtres vivants, ne fait qu'environ 5 % du contenu de l'Univers. Et la plus grande partie de cette matière ordinaire n'est même pas dans les étoiles, mais dans du gaz diffus entre les galaxies."
     },
     {
       "id": "matiere_noire",
@@ -1636,7 +1842,8 @@
       "valeur": "27",
       "unite": "%",
       "legende": "Part de la matière noire dans l'Univers",
-      "texte": "La matière noire représenterait environ 27 % de l'Univers."
+      "texte": "La matière noire représenterait environ 27 % de l'Univers.",
+      "explication": "La matière noire n'émet pas de lumière, mais sa gravité se fait sentir. Fritz Zwicky l'a soupçonnée dès 1933, puis Vera Rubin a montré dans les années 1970 que les galaxies tournent trop vite pour leur seule matière visible. Sa nature reste l'une des grandes énigmes de la physique."
     },
     {
       "id": "energie_noire",
@@ -1644,7 +1851,8 @@
       "valeur": "68",
       "unite": "%",
       "legende": "Part de l'énergie noire dans l'Univers",
-      "texte": "L'énergie noire, qui accélère l'expansion, représenterait environ 68 % de l'Univers."
+      "texte": "L'énergie noire, qui accélère l'expansion, représenterait environ 68 % de l'Univers.",
+      "explication": "En 1998, deux équipes ont découvert, grâce aux supernovae lointaines, que l'expansion de l'Univers accélère, travaux récompensés par le prix Nobel 2011. La cause, baptisée énergie noire, reste inconnue. Des relevés récents, comme celui du projet DESI, laissent penser qu'elle pourrait varier avec le temps."
     },
     {
       "id": "hubble_tension",
@@ -1652,7 +1860,8 @@
       "valeur": "67",
       "unite": "à 73 km/s/Mpc",
       "legende": "Constante de Hubble : les mesures divergent",
-      "texte": "Selon les méthodes, l'expansion de l'Univers est mesurée entre 67 et 73 km/s par mégaparsec : c'est la « tension de Hubble »."
+      "texte": "Selon les méthodes, l'expansion de l'Univers est mesurée entre 67 et 73 km/s par mégaparsec : c'est la « tension de Hubble ».",
+      "explication": "Le rayonnement fossile mesuré par Planck donne environ 67 km/s par mégaparsec ; les étoiles céphéides et les supernovae proches donnent environ 73. L'écart dépasse les marges d'erreur. Le télescope James Webb a confirmé les mesures proches, ce qui laisse soupçonner une physique encore inconnue, ou une erreur bien cachée."
     },
     {
       "id": "ondes_grav",
@@ -1660,7 +1869,8 @@
       "valeur": "2015",
       "unite": "année",
       "legende": "Première détection d'ondes gravitationnelles",
-      "texte": "En 2015, les détecteurs LIGO ont capté pour la première fois des ondes gravitationnelles."
+      "texte": "En 2015, les détecteurs LIGO ont capté pour la première fois des ondes gravitationnelles.",
+      "explication": "Prédites par Einstein en 1916, les ondes gravitationnelles sont des vibrations de l'espace-temps. Le premier signal a été capté le 14 septembre 2015 et annoncé en février 2016, ce qui a valu le prix Nobel 2017. Le détecteur européen Virgo, franco-italien, près de Pise, a rejoint la traque en 2017."
     },
     {
       "id": "gw150914_distance",
@@ -1668,7 +1878,8 @@
       "valeur": "1,3",
       "unite": "milliard d'a.-l.",
       "legende": "Distance de la 1re fusion de trous noirs captée",
-      "texte": "La fusion de trous noirs à l'origine du premier signal, GW150914, a eu lieu à 1,3 milliard d'années-lumière."
+      "texte": "La fusion de trous noirs à l'origine du premier signal, GW150914, a eu lieu à 1,3 milliard d'années-lumière.",
+      "explication": "Deux trous noirs d'environ 36 et 29 masses solaires ont fusionné il y a environ 1,3 milliard d'années, quand la vie sur Terre se limitait à des organismes simples. Le signal a déformé les bras des détecteurs LIGO d'une fraction de la taille d'un proton."
     },
     {
       "id": "gw150914_energie",
@@ -1676,7 +1887,8 @@
       "valeur": "3",
       "unite": "masses solaires",
       "legende": "Masse changée en ondes gravitationnelles",
-      "texte": "Lors de GW150914, l'équivalent de 3 masses solaires a été converti en ondes gravitationnelles."
+      "texte": "Lors de GW150914, l'équivalent de 3 masses solaires a été converti en ondes gravitationnelles.",
+      "explication": "En une fraction de seconde, trois fois la masse du Soleil a été convertie en énergie selon E = mc². Pendant cet instant, la puissance libérée a dépassé celle de toutes les étoiles de l'Univers observable réunies. Pourtant, ces ondes étaient d'une faiblesse extrême en arrivant sur Terre."
     },
     {
       "id": "constellations",
@@ -1684,7 +1896,8 @@
       "valeur": "88",
       "unite": "constellations",
       "legende": "Constellations officielles de l'UAI",
-      "texte": "L'Union astronomique internationale découpe le ciel en 88 constellations."
+      "texte": "L'Union astronomique internationale découpe le ciel en 88 constellations.",
+      "explication": "Les 88 constellations ont été officialisées par l'Union astronomique internationale en 1922, et leurs frontières tracées par le Belge Eugène Delporte. Près de la moitié viennent des 48 constellations décrites par Ptolémée au IIe siècle. Leurs étoiles sont souvent sans aucun lien entre elles, à des distances très différentes."
     },
     {
       "id": "messier",
@@ -1692,7 +1905,8 @@
       "valeur": "110",
       "unite": "objets",
       "legende": "Catalogue de Messier, de M1 à M110",
-      "texte": "Le catalogue de Charles Messier compte 110 objets du ciel profond."
+      "texte": "Le catalogue de Charles Messier compte 110 objets du ciel profond.",
+      "explication": "Charles Messier, chasseur de comètes à Paris au XVIIIe siècle, a dressé cette liste d'objets flous pour ne plus les confondre avec des comètes. Ironie de l'histoire : c'est ce catalogue, et non ses comètes, qui l'a rendu célèbre. Les astronomes amateurs tentent chaque printemps le « marathon Messier », les 110 objets en une nuit."
     },
     {
       "id": "ngc",
@@ -1700,7 +1914,8 @@
       "valeur": "7 840",
       "unite": "objets",
       "legende": "Objets du catalogue NGC",
-      "texte": "Le New General Catalogue recense 7 840 nébuleuses, amas et galaxies."
+      "texte": "Le New General Catalogue recense 7 840 nébuleuses, amas et galaxies.",
+      "explication": "Le New General Catalogue a été publié en 1888 par l'astronome danois John Dreyer, en s'appuyant notamment sur les catalogues de William et John Herschel. Beaucoup d'objets portent encore son numéro, comme NGC 7000, la nébuleuse de l'Amérique du Nord."
     },
     {
       "id": "etoiles_visibles",
@@ -1708,7 +1923,8 @@
       "valeur": "6 000",
       "unite": "à 9 000",
       "legende": "Étoiles visibles à l'œil nu sur tout le ciel",
-      "texte": "Sous un ciel parfaitement noir, on voit 6 000 à 9 000 étoiles à l'œil nu sur l'ensemble du ciel."
+      "texte": "Sous un ciel parfaitement noir, on voit 6 000 à 9 000 étoiles à l'œil nu sur l'ensemble du ciel.",
+      "explication": "À un instant donné, on ne voit que la moitié du ciel, soit environ 2 500 à 4 500 étoiles dans les meilleures conditions. En ville, la pollution lumineuse en laisse parfois moins d'une centaine. Plus d'un tiers de l'humanité ne peut plus voir la Voie lactée depuis chez soi."
     },
     {
       "id": "magnitude_limite",
@@ -1716,7 +1932,8 @@
       "valeur": "6,5",
       "unite": "magnitude",
       "legende": "Étoiles les plus faibles visibles à l'œil nu",
-      "texte": "Sous un ciel sans pollution lumineuse, l'œil voit jusqu'à la magnitude 6,5."
+      "texte": "Sous un ciel sans pollution lumineuse, l'œil voit jusqu'à la magnitude 6,5.",
+      "explication": "Plus la magnitude est grande, plus l'étoile est faible. Ce système remonte à l'astronome grec Hipparque, qui classait les étoiles de la 1re grandeur (les plus brillantes) à la 6e (les plus faibles). Des jumelles permettent déjà d'atteindre la magnitude 9 ou 10."
     },
     {
       "id": "magnitude_soleil",
@@ -1724,7 +1941,8 @@
       "valeur": "-26,74",
       "unite": "magnitude",
       "legende": "Éclat du Soleil vu de la Terre",
-      "texte": "Vu de la Terre, le Soleil brille à la magnitude -26,74."
+      "texte": "Vu de la Terre, le Soleil brille à la magnitude -26,74.",
+      "explication": "Le Soleil apparaît environ 400 000 fois plus brillant que la pleine Lune. Il ne faut jamais le regarder directement, ni à travers un instrument sans filtre spécial : quelques secondes suffisent pour abîmer la rétine sans douleur."
     },
     {
       "id": "magnitude_lune",
@@ -1732,7 +1950,8 @@
       "valeur": "-12,74",
       "unite": "magnitude",
       "legende": "Éclat moyen de la pleine Lune",
-      "texte": "La pleine Lune brille en moyenne à la magnitude -12,74."
+      "texte": "La pleine Lune brille en moyenne à la magnitude -12,74.",
+      "explication": "La pleine Lune n'est pas seulement deux fois plus brillante qu'un quartier, mais environ dix fois. Au moment de la pleine Lune, les ombres des reliefs disparaissent et les grains du sol renvoient particulièrement bien la lumière vers nous."
     },
     {
       "id": "magnitude_venus",
@@ -1740,7 +1959,8 @@
       "valeur": "-4,9",
       "unite": "magnitude",
       "legende": "Éclat maximal de Vénus",
-      "texte": "Au mieux, Vénus atteint la magnitude -4,9 : l'astre le plus brillant après le Soleil et la Lune."
+      "texte": "Au mieux, Vénus atteint la magnitude -4,9 : l'astre le plus brillant après le Soleil et la Lune.",
+      "explication": "À son maximum d'éclat, Vénus peut projeter de faibles ombres par une nuit sans Lune, loin de toute lumière, et même être aperçue en plein jour si l'on sait où regarder. Ce n'est pas lors de sa pleine phase qu'elle brille le plus, mais en croissant, quand elle est plus proche de nous."
     },
     {
       "id": "magnitude_sirius",
@@ -1748,7 +1968,8 @@
       "valeur": "-1,46",
       "unite": "magnitude",
       "legende": "Éclat de Sirius",
-      "texte": "Sirius, l'étoile la plus brillante du ciel, brille à la magnitude -1,46."
+      "texte": "Sirius, l'étoile la plus brillante du ciel, brille à la magnitude -1,46.",
+      "explication": "Sirius doit son éclat à sa proximité, 8,6 années-lumière, et à sa luminosité, environ 25 fois celle du Soleil. Près de l'horizon, la turbulence de l'air la fait scintiller de toutes les couleurs. La deuxième étoile la plus brillante, Canopus, est invisible depuis la France métropolitaine."
     },
     {
       "id": "magnitudes_100",
@@ -1756,7 +1977,8 @@
       "valeur": "100",
       "unite": "fois",
       "legende": "Écart d'éclat pour 5 magnitudes",
-      "texte": "Un écart de 5 magnitudes correspond à un éclat 100 fois plus faible ou plus fort."
+      "texte": "Un écart de 5 magnitudes correspond à un éclat 100 fois plus faible ou plus fort.",
+      "explication": "En 1856, l'Anglais Norman Pogson a fixé cette règle pour rendre précis le vieux système d'Hipparque : chaque magnitude correspond à un facteur d'environ 2,5. Ainsi une étoile de magnitude 1 est 100 fois plus brillante qu'une étoile de magnitude 6."
     },
     {
       "id": "taille_lune",
@@ -1764,7 +1986,8 @@
       "valeur": "0,5",
       "unite": "degré",
       "legende": "Taille apparente de la Lune et du Soleil",
-      "texte": "La pleine Lune et le Soleil mesurent chacun environ un demi-degré dans le ciel."
+      "texte": "La pleine Lune et le Soleil mesurent chacun environ un demi-degré dans le ciel.",
+      "explication": "C'est une coïncidence : le Soleil est environ 400 fois plus grand que la Lune, mais aussi environ 400 fois plus loin. Voilà pourquoi la Lune peut le masquer exactement lors des éclipses totales. La Lune paraît plus grosse près de l'horizon, mais c'est une illusion d'optique."
     },
     {
       "id": "jwst_miroir",
@@ -1772,7 +1995,8 @@
       "valeur": "6,5",
       "unite": "mètres",
       "legende": "Miroir du télescope James Webb",
-      "texte": "Le miroir du télescope James Webb mesure 6,5 m et compte 18 segments hexagonaux."
+      "texte": "Le miroir du télescope James Webb mesure 6,5 m et compte 18 segments hexagonaux.",
+      "explication": "Le miroir du James Webb est fait de béryllium recouvert d'une fine couche d'or, qui réfléchit très bien l'infrarouge. Trop grand pour entrer dans la coiffe d'Ariane 5, il a été replié pour le lancement puis déployé dans l'espace, une opération inédite et très risquée."
     },
     {
       "id": "l2",
@@ -1780,7 +2004,8 @@
       "valeur": "1,5",
       "unite": "million de km",
       "legende": "Distance du point L2, où orbite Webb",
-      "texte": "Les télescopes James Webb et Euclid orbitent autour du point L2, à 1,5 million de km de la Terre."
+      "texte": "Les télescopes James Webb et Euclid orbitent autour du point L2, à 1,5 million de km de la Terre.",
+      "explication": "Au point de Lagrange L2, la gravité de la Terre et celle du Soleil se combinent pour qu'un satellite fasse le tour du Soleil au même rythme que la Terre. Le Soleil, la Terre et la Lune restent du même côté, faciles à masquer, ce qui est idéal pour un télescope. Gaia et Planck y ont aussi travaillé."
     },
     {
       "id": "hubble_miroir",
@@ -1788,7 +2013,8 @@
       "valeur": "2,4",
       "unite": "mètres",
       "legende": "Miroir du télescope Hubble (1990)",
-      "texte": "Le télescope spatial Hubble, lancé en 1990, a un miroir de 2,4 m."
+      "texte": "Le télescope spatial Hubble, lancé en 1990, a un miroir de 2,4 m.",
+      "explication": "Hubble orbite à environ 500 km d'altitude, au-dessus des turbulences de l'atmosphère, ce qui lui donne des images très nettes. Il observe surtout en lumière visible et en ultraviolet, en complément du James Webb, qui travaille en infrarouge."
     },
     {
       "id": "elt",
@@ -1796,7 +2022,8 @@
       "valeur": "39,3",
       "unite": "mètres",
       "legende": "Miroir de l'ELT européen, au Chili",
-      "texte": "Le futur Extremely Large Telescope européen, au Chili, aura un miroir de 39,3 m."
+      "texte": "Le futur Extremely Large Telescope européen, au Chili, aura un miroir de 39,3 m.",
+      "explication": "L'ELT de l'Observatoire européen austral est en construction au sommet du Cerro Armazones, dans le désert d'Atacama. Son miroir principal sera composé de 798 segments hexagonaux. Il devrait pouvoir étudier l'atmosphère de planètes rocheuses autour d'étoiles proches."
     },
     {
       "id": "gtc",
@@ -1804,7 +2031,8 @@
       "valeur": "10,4",
       "unite": "mètres",
       "legende": "Gran Telescopio Canarias, à La Palma",
-      "texte": "Le Gran Telescopio Canarias, à La Palma, a un miroir segmenté de 10,4 m."
+      "texte": "Le Gran Telescopio Canarias, à La Palma, a un miroir segmenté de 10,4 m.",
+      "explication": "Le Gran Telescopio Canarias est installé à l'observatoire du Roque de los Muchachos, à plus de 2 200 m d'altitude, l'un des meilleurs ciels d'Europe. Son miroir est composé de 36 segments hexagonaux, comme celui des télescopes Keck à Hawaï."
     },
     {
       "id": "fast",
@@ -1812,7 +2040,8 @@
       "valeur": "500",
       "unite": "mètres",
       "legende": "FAST, plus grande antenne radio à parabole unique",
-      "texte": "Le radiotélescope chinois FAST a une antenne de 500 m, la plus grande parabole unique au monde."
+      "texte": "Le radiotélescope chinois FAST a une antenne de 500 m, la plus grande parabole unique au monde.",
+      "explication": "FAST est installé dans une cuvette naturelle de la province du Guizhou et a été achevé en 2016. Sa surface est faite de milliers de panneaux réglables. Il a déjà découvert plus d'un millier de pulsars. Le précédent record, le radiotélescope d'Arecibo (305 m), s'est effondré en 2020."
     },
     {
       "id": "adaptation_oeil",
@@ -1820,7 +2049,8 @@
       "valeur": "20",
       "unite": "à 30 minutes",
       "legende": "Temps d'adaptation de l'œil à l'obscurité",
-      "texte": "Il faut 20 à 30 minutes pour que l'œil s'adapte pleinement à l'obscurité."
+      "texte": "Il faut 20 à 30 minutes pour que l'œil s'adapte pleinement à l'obscurité.",
+      "explication": "Dans le noir, la pupille s'ouvre en quelques secondes, mais la rétine a besoin de temps pour régénérer un pigment sensible à la faible lumière, la rhodopsine. Une lumière blanche suffit à tout effacer : les astronomes utilisent donc une lampe rouge. Regarder un peu à côté d'un objet faible aide aussi à mieux le voir."
     },
     {
       "id": "bortle",
@@ -1828,7 +2058,8 @@
       "valeur": "9",
       "unite": "classes",
       "legende": "Échelle de Bortle de la qualité du ciel",
-      "texte": "L'échelle de Bortle classe le ciel nocturne de 1, ciel noir parfait, à 9, centre-ville."
+      "texte": "L'échelle de Bortle classe le ciel nocturne de 1, ciel noir parfait, à 9, centre-ville.",
+      "explication": "L'échelle a été proposée en 2001 par l'astronome amateur américain John Bortle. Sous un ciel de classe 1, la Voie lactée projette presque des ombres et la lumière zodiacale est évidente. En classe 9, seules la Lune, les planètes et quelques étoiles brillantes restent visibles."
     },
     {
       "id": "h_alpha",
@@ -1836,7 +2067,8 @@
       "valeur": "656,28",
       "unite": "nm",
       "legende": "Raie H-alpha, le rouge des nébuleuses",
-      "texte": "La raie de l'hydrogène H-alpha, à 656,28 nm, donne leur couleur rouge aux nébuleuses."
+      "texte": "La raie de l'hydrogène H-alpha, à 656,28 nm, donne leur couleur rouge aux nébuleuses.",
+      "explication": "La raie H-alpha est émise quand l'électron d'un atome d'hydrogène redescend du troisième au deuxième niveau d'énergie. Les nébuleuses, faites surtout d'hydrogène excité par des étoiles chaudes, brillent donc en rouge. Les astrophotographes utilisent des filtres centrés sur cette raie pour les capter, même en ville."
     },
     {
       "id": "oiii",
@@ -1844,7 +2076,8 @@
       "valeur": "500,7",
       "unite": "nm",
       "legende": "Raie de l'oxygène [O III], vert-bleu",
-      "texte": "La raie de l'oxygène [O III], à 500,7 nm, colore en bleu-vert les nébuleuses planétaires."
+      "texte": "La raie de l'oxygène [O III], à 500,7 nm, colore en bleu-vert les nébuleuses planétaires.",
+      "explication": "Cette raie est si inhabituelle sur Terre que les astronomes du XIXe siècle ont cru à un nouvel élément, le « nébulium ». En 1927, Ira Bowen a montré qu'il s'agissait d'oxygène ionisé, dans un gaz si peu dense qu'il émet des raies impossibles à produire en laboratoire."
     },
     {
       "id": "mom_z14",
@@ -1852,7 +2085,8 @@
       "valeur": "280",
       "unite": "millions d'années",
       "legende": "MoM-z14, galaxie la plus lointaine confirmée",
-      "texte": "Le télescope James Webb voit la galaxie MoM-z14 telle qu'elle était 280 millions d'années après le Big Bang."
+      "texte": "Le télescope James Webb voit la galaxie MoM-z14 telle qu'elle était 280 millions d'années après le Big Bang.",
+      "explication": "Découverte en 2025 par le télescope James Webb, MoM-z14 détient le record de la galaxie confirmée la plus lointaine. Sa lumière a voyagé environ 13,5 milliards d'années. Les astronomes sont surpris de trouver déjà des galaxies aussi brillantes si tôt dans l'histoire de l'Univers."
     },
     {
       "id": "vie",
@@ -1860,7 +2094,8 @@
       "valeur": "1",
       "unite": "planète",
       "legende": "Planète connue abritant la vie : la Terre",
-      "texte": "À ce jour, une seule planète est connue pour abriter la vie : la Terre."
+      "texte": "À ce jour, une seule planète est connue pour abriter la vie : la Terre.",
+      "explication": "La recherche de vie ailleurs explore plusieurs pistes : le passé de Mars, les océans cachés d'Europe ou d'Encelade, et l'atmosphère des exoplanètes, où l'on cherche des gaz pouvant trahir une activité biologique. Plusieurs annonces récentes, comme pour l'exoplanète K2-18 b, restent très débattues."
     }
   ]
 }

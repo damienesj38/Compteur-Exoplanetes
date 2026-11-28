@@ -13,6 +13,14 @@ struct Lune {
 };
 
 Lune calculerLune(time_t utc, int decalageUtc);
+
+// Phases principales : 0 nouvelle lune, 1 premier quartier, 2 pleine lune, 3 dernier quartier.
+struct PhaseLune {
+    int type;
+    time_t t;  // UTC
+};
+int phasesPrincipales(time_t debut, time_t fin, PhaseLune* sortie, int max);
+double ageLune(time_t utc);  // jours depuis la dernière nouvelle lune
 std::string nomPhase(const Lune& l);
 
 // Date/heure locale décomposée (sans dépendre du fuseau du système).
