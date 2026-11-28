@@ -244,7 +244,12 @@ void ficheLancements(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_
         std::string ligne2 = la.lieu + (la.pasDeTir.empty() ? "" : " · " + la.pasDeTir);
         std::string ligne3 = la.typeMission + (la.typeMission.empty() || la.orbite.empty() ? "" : " · ") + la.orbite;
         texteLimite(c, ligne1, 30, 256, 462, S16, coul::GRIS);
-        texteLimite(c, ligne2, 30, 278, 462, S16, coul::GRIS);
+        if (!la.pays.empty()) {
+            drapeau(c, 30, 280, 27, 18, la.pays);
+            texteLimite(c, ligne2, 66, 278, 426, S16, coul::GRIS);
+        } else {
+            texteLimite(c, ligne2, 30, 278, 462, S16, coul::GRIS);
+        }
         texteLimite(c, ligne3, 30, 300, 462, S16, coul::BLANC);
         if (!la.descriptionEn.empty())
             texteMultiligne(c, "EN · " + la.descriptionEn, 30, 330, 462, S14, coul::GRIS_FONCE, 17, 4);
@@ -256,7 +261,9 @@ void ficheLancements(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_
             c.drawFastHLine(526, y - 6, 254, C(coul::LIGNE));
             texteLimite(c, x.fusee, 526, y, 254, S17, coul::BLANC);
             texteLimite(c, x.mission, 526, y + 22, 254, S16, coul::CYAN);
-            texteLimite(c, x.lieu + " · " + dateHeure(x.net, dec), 526, y + 44, 254, S14, coul::GRIS);
+            const int dx = x.pays.empty() ? 0 : 28;
+            if (dx) drapeau(c, 526, y + 46, 21, 14, x.pays);
+            texteLimite(c, x.lieu + " · " + dateHeure(x.net, dec), 526 + dx, y + 44, 254 - dx, S14, coul::GRIS);
         }
     }
     // Humains dans l'espace

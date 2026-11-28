@@ -135,6 +135,7 @@ bool lireDonneesCompteur(DonneesCompteur& d) {
         x.operateur = chaine(l["operateur"]);
         x.lieu = chaine(l["lieu_court"]);
         x.pasDeTir = chaine(l["pas_de_tir"]);
+        x.pays = chaine(l["pays2"]);
         x.statut = chaine(l["statut_fr"]);
         x.typeMission = chaine(l["type_mission"]);
         x.orbite = chaine(l["orbite"]);

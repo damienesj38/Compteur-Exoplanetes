@@ -1,5 +1,6 @@
 #include "pages.h"
 
+#include "dessins.h"
 #include "fiches.h"
 #include "logo_escale.h"
 
@@ -255,7 +256,12 @@ void blocLancement(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t 
         char lieu[96];
         snprintf(lieu, sizeof lieu, "%s · %s %02d/%02d à %02d:%02d", la->lieu.c_str(), JOURS_COURTS[ln.tm_wday],
                  ln.tm_mday, ln.tm_mon + 1, ln.tm_hour, ln.tm_min);
-        texteLimite(c, lieu, 588, 450, 196, S14, coul::GRIS);
+        if (!la->pays.empty()) {  // drapeau du pays du site de lancement
+            drapeau(c, 588, 451, 24, 16, la->pays);
+            texteLimite(c, lieu, 620, 450, 164, S14, coul::GRIS);
+        } else {
+            texteLimite(c, lieu, 588, 450, 196, S14, coul::GRIS);
+        }
     }
 }
 

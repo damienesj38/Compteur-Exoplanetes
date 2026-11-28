@@ -18,6 +18,7 @@ struct Lancement {
     std::string operateur;
     std::string lieu;      // lieu court (ex. « Kourou »)
     std::string pasDeTir;
+    std::string pays;      // pays du site de lancement, code ISO à 2 lettres (drapeau)
     std::string statut;    // en français
     std::string typeMission;  // en français
     std::string orbite;       // en français

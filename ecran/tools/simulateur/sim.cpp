@@ -76,6 +76,7 @@ int main() {
         auto& b = d.lancements[1];
         b.fuseeComplete = "Ariane 64"; b.operateur = "Arianespace"; b.pasDeTir = "ELA-4";
         b.typeMission = "Communications"; b.orbite = "Orbite basse";
+        a.pays = "KZ"; b.pays = "FR"; d.lancements[2].pays = "US";
     }
     d.kp = 3.3f; d.kpMax24 = 4.0f;
     d.espaceTotal = 10; d.nbStations = 2;

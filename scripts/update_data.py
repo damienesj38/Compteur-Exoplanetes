@@ -264,6 +264,15 @@ def lieu_court(nom_lieu: str) -> str:
     return nom_lieu.split(",")[0].strip()
 
 
+# Pays du site de lancement (code ISO à 3 lettres de Launch Library 2) -> code à 2 lettres pour
+# le drapeau. Kourou est en Guyane, donc sous drapeau français.
+PAYS_2 = {
+    "USA": "US", "RUS": "RU", "KAZ": "KZ", "CHN": "CN", "GUF": "FR", "FRA": "FR", "JPN": "JP", "IND": "IN",
+    "NZL": "NZ", "KOR": "KR", "PRK": "KP", "IRN": "IR", "ISR": "IL", "GBR": "GB", "NOR": "NO", "SWE": "SE",
+    "AUS": "AU", "BRA": "BR", "DEU": "DE", "ITA": "IT", "ESP": "ES", "CAN": "CA", "MHL": "MH",
+}
+
+
 def analyser_lancements(source: str, maintenant: dt.datetime, nombre: int, filtre: list[str]) -> list[dict]:
     resultats = json.loads(source).get("results") or []
     sortie = []
@@ -302,6 +311,7 @@ def analyser_lancements(source: str, maintenant: dt.datetime, nombre: int, filtr
             "lieu": lieu,
             "lieu_court": lieu_court(lieu) if lieu else "",
             "pays": (pad.get("location") or {}).get("country_code") or "",
+            "pays2": PAYS_2.get(((pad.get("location") or {}).get("country_code") or "").upper(), ""),
             "type_mission": TYPES_MISSION_FR.get(type_m.lower(), type_m),
             "orbite": ORBITES_FR.get(orbite.lower(), orbite),
             "description_en": description,

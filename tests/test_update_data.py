@@ -287,3 +287,12 @@ class YouTube(unittest.TestCase):
                 self.assertFalse((Path(d) / "vieille.jpg").exists())
             finally:
                 u.MINIATURES, u.telecharger_binaire = anciens
+
+
+class PaysLancement(unittest.TestCase):
+    def test_pays2(self):
+        src = json.dumps({"results": [{"name": "Ariane 6 | X", "net": "2026-12-01T10:00:00Z", "status": {"abbrev": "Go"},
+                                        "pad": {"name": "ELA-4", "location": {"name": "Guiana Space Centre, French Guiana",
+                                                                              "country_code": "GUF"}}}]})
+        l = u.analyser_lancements(src, dt.datetime(2026, 11, 28, tzinfo=dt.timezone.utc), 5, [])
+        self.assertEqual(l[0]["pays2"], "FR")
