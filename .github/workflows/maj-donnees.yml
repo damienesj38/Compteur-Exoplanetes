@@ -20,7 +20,10 @@ jobs:
     steps:
       - name: Récupérer le dépôt
         uses: actions/checkout@v6
-
+        
+      - name: Installer Pillow (miniatures YouTube)
+        run: python3 -m pip install --user --break-system-packages pillow || python3 -m pip install --user pillow || echo "Pillow non installé"
+        
       - name: Tests
         run: python3 -m unittest discover tests
 
