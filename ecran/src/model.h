@@ -130,6 +130,7 @@ struct PrefsUtilisateur {
     bool alerte = true;        // alerte « nouvelle exoplanète »
     int affichage = 0;         // réglage du signal vidéo (voir ecran.cpp)
     bool logo = true;          // logo Escale sous les étoiles sur l'accueil
+    bool rotation = false;     // écran retourné de 180° (câble à droite)
 };
 
 struct EtatEcran {

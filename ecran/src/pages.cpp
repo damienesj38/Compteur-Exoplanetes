@@ -467,8 +467,10 @@ int zoneReglages(int x, int y) {
     for (int i = 0; i < REG_LIGNES; ++i) {
         const int y0 = REG_Y0 + i * REG_PAS;
         if (y < y0 - 4 || y > y0 + REG_H + 4) continue;
-        if (i == 4 || i == 6)
-            return (x >= REG_MOINS_X - 6 && x <= REG_MOINS_X + REG_BASCULE_L + 6) ? (i == 4 ? Z_ALERTE : Z_LOGO) : Z_AUCUNE;
+        if (i == 4 || i == 6 || i == 7)
+            return (x >= REG_MOINS_X - 6 && x <= REG_MOINS_X + REG_BASCULE_L + 6)
+                       ? (i == 4 ? Z_ALERTE : i == 6 ? Z_LOGO : Z_ROTATION)
+                       : Z_AUCUNE;
         if (x >= REG_MOINS_X - 8 && x <= REG_MOINS_X + REG_BTN_L + 4) return Z_MOINS + i;
         if (x >= REG_PLUS_X - 4 && x <= REG_PLUS_X + REG_BTN_L + 8) return Z_PLUS + i;
         return Z_AUCUNE;
@@ -495,11 +497,18 @@ void ecranReglages(Canevas& c, const PrefsUtilisateur& p, const std::string& nom
         {"Alerte « nouvelle exoplanète »", ""},
         {"Affichage (si l'image saute)", nomAffichage},
         {"Logo Escale sous les étoiles", ""},
+        {"Orientation de l'écran", ""},
     };
     for (int i = 0; i < REG_LIGNES; ++i) {
         const int y = REG_Y0 + i * REG_PAS;
         c.fillSmoothRoundRect(24, y, 752, REG_H, 8, C(coul::CASE));
-        texte(c, lignes[i][0], 40, y + 9, S17, coul::BLANC);
+        texte(c, lignes[i][0], 40, y + 7, S17, coul::BLANC);
+        if (i == 7) {  // deux choix neutres, pas de rouge
+            boutonReglage(c, REG_MOINS_X, y + 3, REG_BASCULE_L, REG_H - 6, p.rotation ? "Retournée (180°)" : "Normale",
+                          0x1F3A5C, S17);
+            texte(c, p.rotation ? "câble à droite" : "câble à gauche", REG_MOINS_X - 20, y + 9, S14, coul::GRIS, DROITE);
+            continue;
+        }
         if (i == 4 || i == 6) {
             const bool on = i == 4 ? p.alerte : p.logo;
             const char* oui = i == 4 ? "Activée" : "Affiché";
@@ -507,7 +516,7 @@ void ecranReglages(Canevas& c, const PrefsUtilisateur& p, const std::string& nom
             boutonReglage(c, REG_MOINS_X, y + 3, REG_BASCULE_L, REG_H - 6, on ? oui : non, on ? 0x1E6B45 : 0x5A2A2A, S17);
             continue;
         }
-        texte(c, lignes[i][1], REG_MOINS_X - 20, y + 7, B24, coul::CYAN, DROITE);
+        texte(c, lignes[i][1], REG_MOINS_X - 20, y + 4, B24, coul::CYAN, DROITE);
         boutonReglage(c, REG_MOINS_X, y + 3, REG_BTN_L, REG_H - 6, "−", 0x1F3A5C);
         boutonReglage(c, REG_PLUS_X, y + 3, REG_BTN_L, REG_H - 6, "+", 0x1F3A5C);
     }

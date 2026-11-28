@@ -17,6 +17,8 @@ const char* nomReglageAffichage(int n);
 
 bool initEcran(int reglage = 0);
 void afficher();
+// Retourne l'image de 180° (et le tactile doit l'être aussi, voir main.cpp).
+void reglerRotation(bool retournee);
 // Ne recopie que les lignes y0 à y1 (animation). Retombe sur une copie complète tant
 // que les deux images de l'écran ne contiennent pas encore la même page.
 void afficherLignes(int y0, int y1);

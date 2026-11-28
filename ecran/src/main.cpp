@@ -60,6 +60,10 @@ bool doigtPose = false;
 int16_t xDepart = 0, yDepart = 0, xDernier = 0, yDernier = 0;
 uint32_t tDepart = 0;
 
+// Coordonnées tactiles dans le repère de l'image (inversées si l'écran est retourné).
+int16_t toucheX() { return pu.rotation ? 799 - tactileX() : tactileX(); }
+int16_t toucheY() { return pu.rotation ? 479 - tactileY() : tactileY(); }
+
 bool heureCalme(time_t maintenant) {
     if (pu.nuitDebut == pu.nuitFin) return false;
     const int h = heureLocale(maintenant, meteo.decalageUtc).tm_hour;
@@ -140,6 +144,7 @@ void chargerPrefs() {
     pu.nuitFin = prefs.getInt("nuit_fin", HEURE_FIN_NUIT);
     pu.alerte = prefs.getBool("alerte", true);
     pu.logo = prefs.getBool("logo", true);
+    pu.rotation = prefs.getBool("rotation", false);
     etat.logo = pu.logo;
     pu.affichage = prefs.getInt("affichage4", 0) % nombreReglagesAffichage();
     affichageAuDemarrage = pu.affichage;
@@ -168,6 +173,13 @@ void toucherReglages(int x, int y) {
     if (z == Z_AUCUNE) return;
     if (z == Z_RETOUR) { fermerReglages(); return; }
     if (z == Z_WIFI) { etat.reglages = false; menuReinit = true; aRedessiner = true; return; }
+    if (z == Z_ROTATION) {
+        pu.rotation = !pu.rotation;
+        prefs.putBool("rotation", pu.rotation);
+        reglerRotation(pu.rotation);
+        aRedessiner = true;
+        return;
+    }
     if (z == Z_LOGO) {
         pu.logo = !pu.logo;
         etat.logo = pu.logo;
@@ -390,12 +402,12 @@ void gestes() {
     if (appuye) {
         if (!doigtPose) {
             doigtPose = true;
-            xDepart = xDernier = tactileX();
-            yDepart = yDernier = tactileY();
+            xDepart = xDernier = toucheX();
+            yDepart = yDernier = toucheY();
             tDepart = t;
         } else {
-            xDernier = tactileX();
-            yDernier = tactileY();
+            xDernier = toucheX();
+            yDernier = toucheY();
         }
         // Appui long immobile : menu de réinitialisation.
         if (!menuReinit && t - tDepart > 5000 && abs(xDernier - xDepart) < 30 && abs(yDernier - yDepart) < 30) {
@@ -495,6 +507,7 @@ void setup() {
         delay(5000);
         ESP.restart();
     }
+    reglerRotation(pu.rotation);
     message("Compteur d'exoplanètes", {"Démarrage… (version " FW_VERSION ")"});
     delay(200);  // laisser l'horloge de l'écran se stabiliser avant d'allumer
     panel_mcu::backlightLevel(pu.lumJour);

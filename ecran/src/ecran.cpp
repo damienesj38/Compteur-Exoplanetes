@@ -127,6 +127,12 @@ bool initEcran(int n) {
 }
 
 static int imagesIdentiques = 0;
+static bool retournee = false;
+
+void reglerRotation(bool r) {
+    if (r != retournee) imagesIdentiques = 0;  // les deux images devront être recopiées en entier
+    retournee = r;
+}
 
 static void copierEtBasculer(int y0, int y1, int x0 = 0, int x1 = L);
 
@@ -166,9 +172,19 @@ static void copierEtBasculer(int y0, int y1, int x0, int x1) {
         const int yf = std::min(yt + 40, y1);
         for (int y = yt; y < yf; ++y) {
             const int debut = (y * L + x0) / 2, fin = (y * L + x1) / 2;
-            for (int i = debut; i < fin; ++i) {
-                const uint32_t x = src[i];
-                dst[i] = ((x & 0x00FF00FFu) << 8) | ((x >> 8) & 0x00FF00FFu);
+            if (!retournee) {
+                for (int i = debut; i < fin; ++i) {
+                    const uint32_t x = src[i];
+                    dst[i] = ((x & 0x00FF00FFu) << 8) | ((x >> 8) & 0x00FF00FFu);
+                }
+            } else {
+                // Rotation de 180° : le pixel p va en N-1-p, donc le mot i en N/2-1-i, ses deux pixels inversés.
+                constexpr int DERNIER = L * H / 2 - 1;
+                for (int i = debut; i < fin; ++i) {
+                    const uint32_t x = src[i];
+                    const uint32_t v = ((x & 0x00FF00FFu) << 8) | ((x >> 8) & 0x00FF00FFu);
+                    dst[DERNIER - i] = (v << 16) | (v >> 16);
+                }
             }
         }
         vTaskDelay(1);
