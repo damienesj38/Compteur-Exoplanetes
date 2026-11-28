@@ -1,0 +1,26 @@
+{
+  "fuseau": "Europe/Paris",
+  "compteur": {
+    "libelle": "Objets extrasolaires confirmés"
+  },
+  "lancements": {
+    "nombre": 5,
+    "operateurs_filtre": []
+  },
+  "chiffre_du_jour": {
+    "ecart_minimum_jours": 40,
+    "commencer_par": [
+      "voyager1_distance"
+    ]
+  },
+  "firmware": {
+    "version": "1.4.4",
+    "url": "https://damienesj38.github.io/Compteur-Exoplanetes/firmware/compteur-{rev}.bin"
+  },
+  "youtube": {
+    "chaine": "https://www.youtube.com/@Escalesouslesetoiles",
+    "nombre": 9,
+    "avec_shorts": false,
+    "_aide": "Adresse de la chaîne (https://www.youtube.com/@pseudo), pseudo @… ou identifiant UC…"
+  }
+}
