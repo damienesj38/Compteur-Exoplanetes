@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-11-28T17:22:25Z",
+ "genere_le": "2026-11-28T17:27:57Z",
  "exoplanetes": {
   "total": 8739,
   "libelle": "Objets extrasolaires confirmés",
@@ -257,7 +257,7 @@
     "equipage": 6
    }
   ],
-  "le": "2026-11-28T17:22:25Z"
+  "le": "2026-11-28T17:27:57Z"
  },
  "kp": {
   "actuel": 2.67,
@@ -283,6 +283,62 @@
     "vues": 707,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
+   },
+   {
+    "id": "gn2tIQaKwNE",
+    "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
+    "date": "2026-09-13",
+    "vues": 1072,
+    "court": false,
+    "miniature": "miniatures/gn2tIQaKwNE.jpg"
+   },
+   {
+    "id": "ZR-UVnTj2No",
+    "titre": "ECLIPSE 2026 : Les Mythes et Légendes avec l'astrophysicienne Yaël Nazé",
+    "date": "2026-05-25",
+    "vues": 433,
+    "court": false,
+    "miniature": "miniatures/ZR-UVnTj2No.jpg"
+   },
+   {
+    "id": "BhKCvW5uV3Q",
+    "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
+    "date": "2026-02-23",
+    "vues": 4259,
+    "court": false,
+    "miniature": "miniatures/BhKCvW5uV3Q.jpg"
+   },
+   {
+    "id": "-A9fYTqsLZc",
+    "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
+    "date": "2025-11-25",
+    "vues": 722,
+    "court": false,
+    "miniature": "miniatures/-A9fYTqsLZc.jpg"
+   },
+   {
+    "id": "hZCfjanLWyE",
+    "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
+    "date": "2025-09-15",
+    "vues": 3154,
+    "court": false,
+    "miniature": "miniatures/hZCfjanLWyE.jpg"
+   },
+   {
+    "id": "mN6d7nnuJ8Q",
+    "titre": "On prend la voie lactée en photo avec Aurélien Fontenoy - champion du monde de VTT Trial ✨",
+    "date": "2025-06-05",
+    "vues": 1112,
+    "court": false,
+    "miniature": "miniatures/mN6d7nnuJ8Q.jpg"
+   },
+   {
+    "id": "3uBq-yq6Suc",
+    "titre": "On observe Jupiter avec l'humoriste Gérémy Crédeville au Festival de l'Alpe d'Huez 2025",
+    "date": "2025-02-27",
+    "vues": 765,
+    "court": false,
+    "miniature": "miniatures/3uBq-yq6Suc.jpg"
    }
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
