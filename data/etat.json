@@ -51,7 +51,7 @@
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "Cygnus CRS-2 NG-25",
    "operateur": "SpaceX",
-   "net": "2026-11-29T15:47:00Z",
+   "net": "2026-11-29T15:47:23Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 40",
@@ -239,7 +239,7 @@
     "equipage": 6
    }
   ],
-  "le": "2026-11-28T15:35:09Z"
+  "le": "2026-11-28T16:51:58Z"
  },
  "kp": {
   "actuel": 2.67,
@@ -379,5 +379,31 @@
   }
  ],
  "exo_recentes_source": "NASA Exoplanet Archive",
- "exo_recentes_le": "2026-11-28T15:35:09Z"
+ "exo_recentes_le": "2026-11-28T15:35:09Z",
+ "youtube_id": {
+  "pour": "https://www.youtube.com/@Escalesouslesetoiles",
+  "id": "UCYAvEsqVidlYJ80BLENCY0A"
+ },
+ "youtube": {
+  "chaine": "Escale sous les étoiles",
+  "url": "https://www.youtube.com/channel/UCYAvEsqVidlYJ80BLENCY0A",
+  "videos": [
+   {
+    "id": "twFPMU2tpUw",
+    "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
+    "date": "2026-11-23",
+    "vues": 393,
+    "court": false
+   },
+   {
+    "id": "ax0GIPI1bSw",
+    "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
+    "date": "2026-10-28",
+    "vues": 707,
+    "court": false
+   }
+  ],
+  "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
+ },
+ "youtube_le": "2026-11-28T16:51:58Z"
 }
