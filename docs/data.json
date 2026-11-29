@@ -1,10 +1,10 @@
 {
  "version_format": 1,
- "genere_le": "2026-11-29T13:24:52Z",
+ "genere_le": "2026-11-29T21:46:16Z",
  "exoplanetes": {
   "total": 8739,
   "libelle": "Objets extrasolaires confirmés",
-  "maj_catalogue": "2026-11-28",
+  "maj_catalogue": "2026-11-29",
   "source": "exoplanet.eu (Observatoire de Paris)",
   "nouvelles_24h": 0,
   "nouvelles_7j": null,
@@ -57,30 +57,12 @@
  },
  "lancements": [
   {
-   "nom": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "Cygnus CRS-2 NG-25",
-   "operateur": "SpaceX",
-   "net": "2026-11-29T15:47:23Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 40",
-   "lieu": "Cape Canaveral SFS, FL, USA",
-   "lieu_court": "Cap Canaveral",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Ravitaillement",
-   "orbite": "Orbite basse",
-   "description_en": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA."
-  },
-  {
    "nom": "Falcon 9 Block 5 | USSF-380",
    "fusee": "Falcon 9",
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "USSF-380",
    "operateur": "SpaceX",
-   "net": "2026-11-30T02:26:00Z",
+   "net": "2026-11-30T04:22:05Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
@@ -145,6 +127,24 @@
    "type_mission": "Mission gouvernementale",
    "orbite": "Orbite basse",
    "description_en": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
+  },
+  {
+   "nom": "Falcon 9 Block 5 | CHORUS",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "CHORUS",
+   "operateur": "SpaceX",
+   "net": "2026-12-04T12:55:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 40",
+   "lieu": "Cape Canaveral SFS, FL, USA",
+   "lieu_court": "Cap Canaveral",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Observation de la Terre",
+   "orbite": "Orbite basse",
+   "description_en": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery…"
   }
  ],
  "espace": {
@@ -159,7 +159,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 137
+      "jours": 138
      },
      {
       "nom": "Anil Menon",
@@ -167,7 +167,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 137
+      "jours": 138
      },
      {
       "nom": "Anna Kikina",
@@ -175,7 +175,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 137
+      "jours": 138
      },
      {
       "nom": "Joshua Kutryk",
@@ -183,7 +183,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 58
+      "jours": 59
      },
      {
       "nom": "Luke Delaney",
@@ -191,7 +191,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 58
+      "jours": 59
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -199,7 +199,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 58
+      "jours": 59
      },
      {
       "nom": "Jessica Watkins",
@@ -207,7 +207,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 58
+      "jours": 59
      }
     ],
     "equipage": 7
@@ -221,7 +221,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 188
+      "jours": 189
      },
      {
       "nom": "Tang Hongbo",
@@ -237,7 +237,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 188
+      "jours": 189
      },
      {
       "nom": "Zhang Zhiyuan",
@@ -245,7 +245,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 188
+      "jours": 189
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -267,12 +267,12 @@
     "equipage": 6
    }
   ],
-  "le": "2026-11-29T13:24:52Z"
+  "le": "2026-11-29T21:46:16Z"
  },
  "kp": {
-  "actuel": 3.67,
-  "le": "2026-11-29T12:00:00Z",
-  "max_24h": 3.67
+  "actuel": 2.67,
+  "le": "2026-11-29T21:00:00Z",
+  "max_24h": 3.0
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -282,7 +282,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 394,
+    "vues": 395,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -290,7 +290,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 709,
+    "vues": 711,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -330,7 +330,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3156,
+    "vues": 3158,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
