@@ -5,7 +5,8 @@
   "2026-11-25": 8603,
   "2026-11-26": 8665,
   "2026-11-27": 8739,
-  "2026-11-28": 8739
+  "2026-11-28": 8739,
+  "2026-11-29": 8739
  },
  "dernier_total": 8739,
  "date_catalogue": "2026-11-28",
@@ -30,24 +31,6 @@
    "description_en": "Details TBD."
   },
   {
-   "nom": "Falcon 9 Block 5 | USSF-380",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "USSF-380",
-   "operateur": "SpaceX",
-   "net": "2026-11-29T06:26:45Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Mission gouvernementale",
-   "orbite": "Orbite basse",
-   "description_en": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches."
-  },
-  {
    "nom": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25",
    "fusee": "Falcon 9",
    "fusee_complete": "Falcon 9 Block 5",
@@ -64,6 +47,24 @@
    "type_mission": "Ravitaillement",
    "orbite": "Orbite basse",
    "description_en": "This is the 25th flight of the Orbital ATK's uncrewed resupply spacecraft Cygnus and its 24th flight to the International Space Station under the Commercial Resupply Services contract with NASA."
+  },
+  {
+   "nom": "Falcon 9 Block 5 | USSF-380",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "USSF-380",
+   "operateur": "SpaceX",
+   "net": "2026-11-30T02:26:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Orbite basse",
+   "description_en": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches."
   },
   {
    "nom": "Kinetica 1 | Unknown Payload",
@@ -108,15 +109,17 @@
   "jours_philae": "2026-11-25",
   "clipper_distance": "2026-11-26",
   "jours_jwst": "2026-11-27",
-  "mars_distance": "2026-11-28"
+  "mars_distance": "2026-11-28",
+  "univers_observable": "2026-11-29"
  },
  "chiffre_courant": {
-  "date": "2026-11-28",
-  "id": "mars_distance",
-  "valeur": "180",
-  "unite": "millions de km",
-  "legende": "Mars · distance",
-  "texte": "Mars est à 180 millions de km de la Terre aujourd'hui."
+  "date": "2026-11-29",
+  "id": "univers_observable",
+  "valeur": "93",
+  "unite": "milliards d'a.-l.",
+  "legende": "Diamètre de l'Univers observable",
+  "texte": "Grâce à l'expansion, l'Univers observable mesure environ 93 milliards d'années-lumière.",
+  "explication": "Comment l'Univers observable peut-il mesurer bien plus de deux fois 13,8 milliards d'années-lumière ? Parce que l'espace a continué de s'étirer pendant que la lumière voyageait : les objets qui l'ont émise sont aujourd'hui bien plus loin. Au-delà, l'Univers continue sans doute, mais sa lumière ne nous est pas encore parvenue."
  },
  "derniere_variation": {
   "le": "2026-11-27T15:06:10Z",
@@ -206,7 +209,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 3
+      "jours": 4
      },
      {
       "nom": "Lai Ka-ying",
@@ -230,7 +233,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 3
+      "jours": 4
      },
      {
       "nom": "Wu Yi",
@@ -238,18 +241,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 3
+      "jours": 4
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-11-28T22:48:30Z"
+  "le": "2026-11-29T03:45:06Z"
  },
  "kp": {
-  "actuel": 4.67,
-  "le": "2026-11-28T21:00:00Z",
-  "max_24h": 4.67
+  "actuel": 3.0,
+  "le": "2026-11-29T00:00:00Z",
+  "max_24h": 3.0
  },
  "exo_recentes": [
   {
@@ -384,7 +387,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-11-28T17:22:25Z",
+ "exo_recentes_le": "2026-11-29T03:45:06Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -445,7 +448,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3154,
+    "vues": 3155,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -468,5 +471,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-11-28T22:48:30Z"
+ "youtube_le": "2026-11-29T03:45:06Z"
 }
