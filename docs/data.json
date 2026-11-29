@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-11-29T03:45:06Z",
+ "genere_le": "2026-11-29T13:24:52Z",
  "exoplanetes": {
   "total": 8739,
   "libelle": "Objets extrasolaires confirmés",
@@ -56,24 +56,6 @@
   "explication": "Comment l'Univers observable peut-il mesurer bien plus de deux fois 13,8 milliards d'années-lumière ? Parce que l'espace a continué de s'étirer pendant que la lumière voyageait : les objets qui l'ont émise sont aujourd'hui bien plus loin. Au-delà, l'Univers continue sans doute, mais sa lumière ne nous est pas encore parvenue."
  },
  "lancements": [
-  {
-   "nom": "Long March 6C | Unknown Payload",
-   "fusee": "Long March 6C",
-   "fusee_complete": "Long March 6C",
-   "mission": "Charge non communiquée",
-   "operateur": "China Aerospace Science and Technology Corporation",
-   "net": "2026-11-29T03:50:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Launch Complex 9A",
-   "lieu": "Taiyuan Satellite Launch Center, People's Republic of China",
-   "lieu_court": "Taiyuan",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "",
-   "orbite": "Unknown",
-   "description_en": "Details TBD."
-  },
   {
    "nom": "Falcon 9 Block 5 | Cygnus CRS-2 NG-25",
    "fusee": "Falcon 9",
@@ -145,6 +127,24 @@
    "type_mission": "",
    "orbite": "Unknown",
    "description_en": "Details TBD."
+  },
+  {
+   "nom": "Falcon 9 Block 5 | NROL-132",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "NROL-132",
+   "operateur": "SpaceX",
+   "net": "2026-12-02T20:30:00Z",
+   "statut": "TBC",
+   "statut_fr": "À confirmer",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Orbite basse",
+   "description_en": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
   }
  ],
  "espace": {
@@ -267,12 +267,12 @@
     "equipage": 6
    }
   ],
-  "le": "2026-11-29T03:45:06Z"
+  "le": "2026-11-29T13:24:52Z"
  },
  "kp": {
-  "actuel": 3.0,
-  "le": "2026-11-29T00:00:00Z",
-  "max_24h": 3.0
+  "actuel": 3.67,
+  "le": "2026-11-29T12:00:00Z",
+  "max_24h": 3.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -330,7 +330,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3155,
+    "vues": 3156,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
