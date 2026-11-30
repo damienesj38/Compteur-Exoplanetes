@@ -1,19 +1,19 @@
 {
  "version_format": 1,
- "genere_le": "2026-11-30T03:27:53Z",
+ "genere_le": "2026-11-30T12:21:04Z",
  "exoplanetes": {
-  "total": 8739,
+  "total": 8742,
   "libelle": "Objets extrasolaires confirmés",
-  "maj_catalogue": "2026-11-29",
+  "maj_catalogue": "2026-11-30",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 0,
-  "nouvelles_7j": 193,
+  "nouvelles_24h": 3,
+  "nouvelles_7j": 196,
   "nouvelles_30j": null,
   "derniere_variation": {
-   "le": "2026-11-27T15:06:10Z",
-   "de": 8718,
-   "a": 8739,
-   "nombre": 21
+   "le": "2026-11-30T12:21:04Z",
+   "de": 8739,
+   "a": 8742,
+   "nombre": 3
   },
   "historique_30j": [
    {
@@ -46,7 +46,7 @@
    },
    {
     "date": "2026-11-30",
-    "total": 8739
+    "total": 8742
    }
   ]
  },
@@ -60,24 +60,6 @@
   "explication": "Vesta est le deuxième plus gros objet de la ceinture et le plus brillant : il est parfois visible à l'œil nu. Un énorme impact y a creusé le bassin Rheasilvia, avec un pic central d'environ 22 km. Certaines météorites tombées sur Terre proviennent de Vesta."
  },
  "lancements": [
-  {
-   "nom": "Falcon 9 Block 5 | USSF-380",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "USSF-380",
-   "operateur": "SpaceX",
-   "net": "2026-11-30T04:22:05Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Mission gouvernementale",
-   "orbite": "Orbite basse",
-   "description_en": "A classified mission for the United States Space Force. It is possibly a batch of classified LEO satellites based on SpaceX’s Starshield satellite bus, based on locations of rocket stage drop zones being exact fits with previous Starlink Group 15 launches."
-  },
   {
    "nom": "Kinetica 1 | Unknown Payload",
    "fusee": "Kinetica 1",
@@ -149,10 +131,28 @@
    "type_mission": "Observation de la Terre",
    "orbite": "Orbite basse",
    "description_en": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery…"
+  },
+  {
+   "nom": "Long March 12 | SatNet LEO Group TBD?",
+   "fusee": "Long March 12",
+   "fusee_complete": "Long March 12",
+   "mission": "SatNet LEO Group TBD?",
+   "operateur": "China Aerospace Science and Technology Corporation",
+   "net": "2026-12-10T07:00:00Z",
+   "statut": "TBC",
+   "statut_fr": "À confirmer",
+   "pas_de_tir": "Commercial LC-2",
+   "lieu": "Wenchang Space Launch Site, People's Republic of China",
+   "lieu_court": "Wenchang",
+   "pays": "CHN",
+   "pays2": "CN",
+   "type_mission": "Télécommunications",
+   "orbite": "Orbite basse",
+   "description_en": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. The constellation will eventually consists of 13000 satellites."
   }
  ],
  "espace": {
-  "total": 13,
+  "total": 10,
   "stations": [
    {
     "nom": "ISS",
@@ -236,30 +236,6 @@
       "jours": 5
      },
      {
-      "nom": "Lai Ka-ying",
-      "pays": "CN",
-      "agence": "CMSA (Chine)",
-      "role": "Opérateur",
-      "depuis": "2026-05-24",
-      "jours": 189
-     },
-     {
-      "nom": "Zhang Zhiyuan",
-      "pays": "CN",
-      "agence": "CMSA (Chine)",
-      "role": "Opérateur",
-      "depuis": "2026-05-24",
-      "jours": 189
-     },
-     {
-      "nom": "Muhammad Zeeshan Ali",
-      "pays": "PK",
-      "agence": "SUPARCO",
-      "role": "Opérateur",
-      "depuis": "2026-11-25",
-      "jours": 5
-     },
-     {
       "nom": "Wu Yi",
       "pays": "CN",
       "agence": "CMSA (Chine)",
@@ -268,15 +244,16 @@
       "jours": 5
      }
     ],
-    "equipage": 6
+    "equipage": 3
    }
   ],
-  "le": "2026-11-30T03:27:53Z"
+  "le": "2026-11-30T12:21:04Z",
+  "corrige": true
  },
  "kp": {
   "actuel": 1.0,
-  "le": "2026-11-30T00:00:00Z",
-  "max_24h": 1.67
+  "le": "2026-11-30T12:00:00Z",
+  "max_24h": 2.0
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -286,7 +263,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 395,
+    "vues": 397,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -318,7 +295,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4264,
+    "vues": 4266,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
