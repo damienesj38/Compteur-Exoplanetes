@@ -385,6 +385,30 @@ def analyser_equipages(source: str, maintenant: dt.datetime) -> dict:
     return {"total": sum(s["equipage"] for s in liste), "stations": liste}
 
 
+def corriger_equipages(espace: dict, corrections: dict, jour: dt.date) -> dict:
+    """Corrections manuelles (config/reglages.json, rubrique « espace ») : Launch Library 2 met parfois
+    un jour ou plus à enregistrer un retour sur Terre. Chaque correction expire à sa date « jusqu_au »."""
+    retirer = set()
+    for c in corrections.get("retirer", []):
+        try:
+            fin = dt.date.fromisoformat(c.get("jusqu_au", "1970-01-01"))
+        except ValueError:
+            continue
+        if jour <= fin and c.get("nom"):
+            retirer.add(c["nom"].strip().lower())
+    if not retirer or not espace.get("stations"):
+        return espace
+    stations = []
+    for st in espace["stations"]:
+        if "astronautes" not in st:  # comptage simple, sans noms : rien à corriger
+            stations.append(st)
+            continue
+        gardes = [a for a in st["astronautes"] if a["nom"].strip().lower() not in retirer]
+        if gardes:
+            stations.append(st | {"astronautes": gardes, "equipage": len(gardes)})
+    return espace | {"stations": stations, "total": sum(s["equipage"] for s in stations), "corrige": True}
+
+
 # --------------------------------------------------------------------------- Exoplanètes récentes
 
 def tableau_tap(source: str) -> list[dict]:
@@ -888,7 +912,7 @@ def main() -> int:
         "exoplanetes": exo,
         "chiffre_du_jour": chiffre,
         "lancements": lancements,
-        "espace": etat.get("espace"),
+        "espace": corriger_equipages(etat.get("espace") or {}, reglages.get("espace", {}), jour) or None,
         "kp": etat.get("kp"),
         "youtube": etat.get("youtube"),
         "exo_recentes": {"source": etat.get("exo_recentes_source"), "liste": etat.get("exo_recentes") or []},

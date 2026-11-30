@@ -22,5 +22,25 @@
     "nombre": 9,
     "avec_shorts": false,
     "_aide": "Adresse de la chaîne (https://www.youtube.com/@pseudo), pseudo @… ou identifiant UC…"
+  },
+  "espace": {
+    "_aide": "Launch Library 2 met parfois un jour ou plus à enregistrer un retour sur Terre. Ajoute ici les astronautes rentrés (nom exact tel qu'affiché) avec une date de fin : passé cette date, la correction est ignorée.",
+    "retirer": [
+      {
+        "nom": "Muhammad Zeeshan Ali",
+        "jusqu_au": "2026-12-14",
+        "raison": "Retour sur Terre avec Shenzhou 23 le 29/11/2026"
+      },
+      {
+        "nom": "Zhang Zhiyuan",
+        "jusqu_au": "2026-12-14",
+        "raison": "Retour sur Terre avec Shenzhou 23 le 29/11/2026"
+      },
+      {
+        "nom": "Lai Ka-ying",
+        "jusqu_au": "2026-12-14",
+        "raison": "Retour sur Terre avec Shenzhou 23 le 29/11/2026"
+      }
+    ]
   }
 }

@@ -296,3 +296,15 @@ class PaysLancement(unittest.TestCase):
                                                                               "country_code": "GUF"}}}]})
         l = u.analyser_lancements(src, dt.datetime(2026, 11, 28, tzinfo=dt.timezone.utc), 5, [])
         self.assertEqual(l[0]["pays2"], "FR")
+
+
+class CorrectionsEquipages(unittest.TestCase):
+    def test_retrait_et_expiration(self):
+        esp = {"total": 4, "stations": [
+            {"nom": "ISS", "equipage": 1, "astronautes": [{"nom": "A"}]},
+            {"nom": "Tiangong", "equipage": 3, "astronautes": [{"nom": "Zhu"}, {"nom": "Zeeshan"}, {"nom": "Lai"}]}]}
+        corr = {"retirer": [{"nom": "zeeshan", "jusqu_au": "2026-12-14"}, {"nom": "Lai", "jusqu_au": "2026-11-01"}]}
+        r = u.corriger_equipages(esp, corr, dt.date(2026, 11, 30))
+        self.assertEqual(r["total"], 3)
+        self.assertEqual([a["nom"] for a in r["stations"][1]["astronautes"]], ["Zhu", "Lai"])
+        self.assertEqual(u.corriger_equipages(esp, corr, dt.date(2026, 12, 20))["total"], 4)
