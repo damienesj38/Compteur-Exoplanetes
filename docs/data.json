@@ -1,19 +1,19 @@
 {
  "version_format": 1,
- "genere_le": "2026-11-30T12:21:04Z",
+ "genere_le": "2026-11-30T15:28:22Z",
  "exoplanetes": {
-  "total": 8742,
+  "total": 8743,
   "libelle": "Objets extrasolaires confirmés",
   "maj_catalogue": "2026-11-30",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 3,
-  "nouvelles_7j": 196,
+  "nouvelles_24h": 4,
+  "nouvelles_7j": 197,
   "nouvelles_30j": null,
   "derniere_variation": {
-   "le": "2026-11-30T12:21:04Z",
-   "de": 8739,
-   "a": 8742,
-   "nombre": 3
+   "le": "2026-11-30T15:28:22Z",
+   "de": 8742,
+   "a": 8743,
+   "nombre": 1
   },
   "historique_30j": [
    {
@@ -46,7 +46,7 @@
    },
    {
     "date": "2026-11-30",
-    "total": 8742
+    "total": 8743
    }
   ]
  },
@@ -163,7 +163,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 138
+      "jours": 139
      },
      {
       "nom": "Anil Menon",
@@ -171,7 +171,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 138
+      "jours": 139
      },
      {
       "nom": "Anna Kikina",
@@ -179,7 +179,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 138
+      "jours": 139
      },
      {
       "nom": "Joshua Kutryk",
@@ -187,7 +187,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 59
+      "jours": 60
      },
      {
       "nom": "Luke Delaney",
@@ -195,7 +195,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 59
+      "jours": 60
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -203,7 +203,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 59
+      "jours": 60
      },
      {
       "nom": "Jessica Watkins",
@@ -211,7 +211,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 59
+      "jours": 60
      }
     ],
     "equipage": 7
@@ -225,7 +225,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 189
+      "jours": 190
      },
      {
       "nom": "Tang Hongbo",
@@ -247,12 +247,12 @@
     "equipage": 3
    }
   ],
-  "le": "2026-11-30T12:21:04Z",
+  "le": "2026-11-30T15:28:22Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 1.0,
-  "le": "2026-11-30T12:00:00Z",
+  "actuel": 2.0,
+  "le": "2026-11-30T15:00:00Z",
   "max_24h": 2.0
  },
  "youtube": {
@@ -263,7 +263,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 397,
+    "vues": 398,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
