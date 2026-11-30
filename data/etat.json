@@ -6,7 +6,8 @@
   "2026-11-26": 8665,
   "2026-11-27": 8739,
   "2026-11-28": 8739,
-  "2026-11-29": 8739
+  "2026-11-29": 8739,
+  "2026-11-30": 8739
  },
  "dernier_total": 8739,
  "date_catalogue": "2026-11-29",
@@ -110,16 +111,17 @@
   "clipper_distance": "2026-11-26",
   "jours_jwst": "2026-11-27",
   "mars_distance": "2026-11-28",
-  "univers_observable": "2026-11-29"
+  "univers_observable": "2026-11-29",
+  "vesta": "2026-11-30"
  },
  "chiffre_courant": {
-  "date": "2026-11-29",
-  "id": "univers_observable",
-  "valeur": "93",
-  "unite": "milliards d'a.-l.",
-  "legende": "Diamètre de l'Univers observable",
-  "texte": "Grâce à l'expansion, l'Univers observable mesure environ 93 milliards d'années-lumière.",
-  "explication": "Comment l'Univers observable peut-il mesurer bien plus de deux fois 13,8 milliards d'années-lumière ? Parce que l'espace a continué de s'étirer pendant que la lumière voyageait : les objets qui l'ont émise sont aujourd'hui bien plus loin. Au-delà, l'Univers continue sans doute, mais sa lumière ne nous est pas encore parvenue."
+  "date": "2026-11-30",
+  "id": "vesta",
+  "valeur": "525",
+  "unite": "km",
+  "legende": "Vesta, deuxième corps de la ceinture d'astéroïdes",
+  "texte": "Vesta mesure environ 525 km.",
+  "explication": "Vesta est le deuxième plus gros objet de la ceinture et le plus brillant : il est parfois visible à l'œil nu. Un énorme impact y a creusé le bassin Rheasilvia, avec un pic central d'environ 22 km. Certaines météorites tombées sur Terre proviennent de Vesta."
  },
  "derniere_variation": {
   "le": "2026-11-27T15:06:10Z",
@@ -209,7 +211,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 4
+      "jours": 5
      },
      {
       "nom": "Lai Ka-ying",
@@ -233,7 +235,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 4
+      "jours": 5
      },
      {
       "nom": "Wu Yi",
@@ -241,18 +243,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 4
+      "jours": 5
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-11-29T21:46:16Z"
+  "le": "2026-11-30T03:27:53Z"
  },
  "kp": {
-  "actuel": 2.67,
-  "le": "2026-11-29T21:00:00Z",
-  "max_24h": 3.0
+  "actuel": 1.0,
+  "le": "2026-11-30T00:00:00Z",
+  "max_24h": 1.67
  },
  "exo_recentes": [
   {
@@ -408,7 +410,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 711,
+    "vues": 712,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -432,7 +434,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4261,
+    "vues": 4264,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -471,5 +473,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-11-29T21:46:16Z"
+ "youtube_le": "2026-11-30T03:27:53Z"
 }
