@@ -7,30 +7,13 @@
   "2026-11-27": 8739,
   "2026-11-28": 8739,
   "2026-11-29": 8739,
-  "2026-11-30": 8743
+  "2026-11-30": 8743,
+  "2026-12-01": 8743
  },
  "dernier_total": 8743,
- "date_catalogue": "2026-11-30",
+ "date_catalogue": "2026-12-01",
  "source_compteur": "compteur",
  "lancements_cache": [
-  {
-   "nom": "Kinetica 1 | Unknown Payload",
-   "fusee": "Kinetica 1",
-   "fusee_complete": "Kinetica 1",
-   "mission": "Charge non communiquée",
-   "operateur": "CAS Space",
-   "net": "2026-12-01T01:45:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "South China Sea (launch location 4)",
-   "lieu": "Haiyang Oriental Spaceport",
-   "lieu_court": "Haiyang Oriental Spaceport",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "",
-   "orbite": "Unknown",
-   "description_en": "Details TBD."
-  },
   {
    "nom": "Kuaizhou 11 | Unknown Payload",
    "fusee": "Kuaizhou 11",
@@ -55,9 +38,9 @@
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "NROL-132",
    "operateur": "SpaceX",
-   "net": "2026-12-02T20:30:00Z",
-   "statut": "TBC",
-   "statut_fr": "À confirmer",
+   "net": "2026-12-03T20:16:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
    "lieu": "Vandenberg SFB, CA, USA",
    "lieu_court": "Vandenberg",
@@ -86,6 +69,24 @@
    "description_en": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery…"
   },
   {
+   "nom": "Falcon 9 Block 5 | OneWeb 21",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "OneWeb 21",
+   "operateur": "SpaceX",
+   "net": "2026-12-06T15:44:00Z",
+   "statut": "TBC",
+   "statut_fr": "À confirmer",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Télécommunications",
+   "orbite": "Orbite polaire",
+   "description_en": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit."
+  },
+  {
    "nom": "Long March 12 | SatNet LEO Group TBD?",
    "fusee": "Long March 12",
    "fusee_complete": "Long March 12",
@@ -112,16 +113,17 @@
   "jours_jwst": "2026-11-27",
   "mars_distance": "2026-11-28",
   "univers_observable": "2026-11-29",
-  "vesta": "2026-11-30"
+  "vesta": "2026-11-30",
+  "soleil_cycle": "2026-12-01"
  },
  "chiffre_courant": {
-  "date": "2026-11-30",
-  "id": "vesta",
-  "valeur": "525",
-  "unite": "km",
-  "legende": "Vesta, deuxième corps de la ceinture d'astéroïdes",
-  "texte": "Vesta mesure environ 525 km.",
-  "explication": "Vesta est le deuxième plus gros objet de la ceinture et le plus brillant : il est parfois visible à l'œil nu. Un énorme impact y a creusé le bassin Rheasilvia, avec un pic central d'environ 22 km. Certaines météorites tombées sur Terre proviennent de Vesta."
+  "date": "2026-12-01",
+  "id": "soleil_cycle",
+  "valeur": "11",
+  "unite": "ans",
+  "legende": "Durée moyenne d'un cycle d'activité solaire",
+  "texte": "Le Soleil suit un cycle d'activité d'environ 11 ans, avec un pic de taches solaires.",
+  "explication": "Tous les 11 ans environ, le champ magnétique du Soleil s'inverse : il faut donc environ 22 ans pour revenir au même état magnétique. Au maximum d'activité, les taches, les éruptions et les aurores sont plus fréquentes. Le cycle actuel, le 25e depuis le début des relevés, a connu son maximum vers 2024-2025."
  },
  "derniere_variation": {
   "le": "2026-11-30T15:28:22Z",
@@ -211,7 +213,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 5
+      "jours": 6
      },
      {
       "nom": "Lai Ka-ying",
@@ -235,7 +237,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 5
+      "jours": 6
      },
      {
       "nom": "Wu Yi",
@@ -243,20 +245,72 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 5
+      "jours": 6
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-11-30T15:28:22Z"
+  "le": "2026-12-01T06:53:48Z"
  },
  "kp": {
-  "actuel": 2.0,
-  "le": "2026-11-30T15:00:00Z",
-  "max_24h": 2.0
+  "actuel": 1.67,
+  "le": "2026-12-01T06:00:00Z",
+  "max_24h": 1.67
  },
  "exo_recentes": [
+  {
+   "nom": "HIP 46065 b",
+   "etoile": "HIP 46065",
+   "methode": "imagerie directe",
+   "annee": 2026,
+   "masse_mj": 47.0,
+   "rayon_rj": null,
+   "periode_j": 95265.0,
+   "distance_al": 295,
+   "ajoutee": "2026-11-30",
+   "description": "Géante gazeuse (47,0 fois la masse de Jupiter), fait le tour de son étoile en 261 ans.",
+   "type": "geante"
+  },
+  {
+   "nom": "HD 203432 c",
+   "etoile": "HD 203432",
+   "methode": "vitesses radiales",
+   "annee": 2026,
+   "masse_mj": 2.43,
+   "rayon_rj": null,
+   "periode_j": 17049.0,
+   "distance_al": 114,
+   "ajoutee": "2026-11-30",
+   "description": "Géante gazeuse (2,4 fois la masse de Jupiter), fait le tour de son étoile en 47 ans.",
+   "type": "geante"
+  },
+  {
+   "nom": "HD 203432 b",
+   "etoile": "HD 203432",
+   "methode": "vitesses radiales",
+   "annee": 2026,
+   "masse_mj": 0.66,
+   "rayon_rj": null,
+   "periode_j": 6335.0,
+   "distance_al": 114,
+   "ajoutee": "2026-11-30",
+   "description": "Géante gazeuse (0,66 fois la masse de Jupiter), fait le tour de son étoile en 17 ans.",
+   "type": "geante"
+  },
+  {
+   "nom": "mu2 Oct Bb",
+   "etoile": "mu2 Oct B",
+   "methode": "vitesses radiales",
+   "annee": 2026,
+   "masse_mj": 2.21,
+   "rayon_rj": null,
+   "periode_j": 8360.0,
+   "distance_al": 130,
+   "ajoutee": "2026-11-30",
+   "description": "Géante gazeuse (2,2 fois la masse de Jupiter), fait le tour de son étoile en 23 ans.",
+   "type": "geante"
+  },
   {
    "nom": "E-782404",
    "etoile": "",
@@ -334,62 +388,10 @@
    "ajoutee": "2026-11-27",
    "description": "Géante gazeuse (0,96 fois le rayon de Jupiter).",
    "type": "geante"
-  },
-  {
-   "nom": "E-590091",
-   "etoile": "",
-   "methode": "imagerie directe",
-   "annee": 2026,
-   "masse_mj": 10.89,
-   "rayon_rj": 1.14,
-   "periode_j": null,
-   "distance_al": null,
-   "ajoutee": "2026-11-27",
-   "description": "Géante gazeuse (1,1 fois le rayon de Jupiter).",
-   "type": "geante"
-  },
-  {
-   "nom": "E-357304",
-   "etoile": "",
-   "methode": "imagerie directe",
-   "annee": 2026,
-   "masse_mj": 10.18,
-   "rayon_rj": 1.15,
-   "periode_j": null,
-   "distance_al": null,
-   "ajoutee": "2026-11-27",
-   "description": "Géante gazeuse (1,1 fois le rayon de Jupiter).",
-   "type": "geante"
-  },
-  {
-   "nom": "E277816",
-   "etoile": "",
-   "methode": "imagerie directe",
-   "annee": 2026,
-   "masse_mj": 21.18,
-   "rayon_rj": 0.98,
-   "periode_j": null,
-   "distance_al": null,
-   "ajoutee": "2026-11-27",
-   "description": "Géante gazeuse (0,98 fois le rayon de Jupiter).",
-   "type": "geante"
-  },
-  {
-   "nom": "E266795",
-   "etoile": "",
-   "methode": "imagerie directe",
-   "annee": 2026,
-   "masse_mj": 2.38,
-   "rayon_rj": 1.55,
-   "periode_j": null,
-   "distance_al": null,
-   "ajoutee": "2026-11-27",
-   "description": "Géante gazeuse (1,6 fois le rayon de Jupiter).",
-   "type": "geante"
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-11-30T12:21:04Z",
+ "exo_recentes_le": "2026-12-01T06:53:48Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -410,7 +412,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 712,
+    "vues": 715,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -450,7 +452,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3158,
+    "vues": 3159,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -466,12 +468,12 @@
     "id": "3uBq-yq6Suc",
     "titre": "On observe Jupiter avec l'humoriste Gérémy Crédeville au Festival de l'Alpe d'Huez 2025",
     "date": "2025-02-27",
-    "vues": 765,
+    "vues": 767,
     "court": false,
     "miniature": "miniatures/3uBq-yq6Suc.jpg"
    }
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-11-30T15:28:22Z"
+ "youtube_le": "2026-12-01T06:53:48Z"
 }
