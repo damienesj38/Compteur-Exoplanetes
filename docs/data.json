@@ -1,19 +1,19 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-01T06:53:48Z",
+ "genere_le": "2026-12-02T04:30:03Z",
  "exoplanetes": {
-  "total": 8743,
+  "total": 8751,
   "libelle": "Objets extrasolaires confirmés",
   "maj_catalogue": "2026-12-01",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 0,
-  "nouvelles_7j": 173,
+  "nouvelles_24h": 8,
+  "nouvelles_7j": 148,
   "nouvelles_30j": null,
   "derniere_variation": {
-   "le": "2026-11-30T15:28:22Z",
-   "de": 8742,
-   "a": 8743,
-   "nombre": 1
+   "le": "2026-12-02T04:30:03Z",
+   "de": 8743,
+   "a": 8751,
+   "nombre": 8
   },
   "historique_30j": [
    {
@@ -51,17 +51,21 @@
    {
     "date": "2026-12-01",
     "total": 8743
+   },
+   {
+    "date": "2026-12-02",
+    "total": 8751
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-01",
-  "id": "soleil_cycle",
-  "valeur": "11",
-  "unite": "ans",
-  "legende": "Durée moyenne d'un cycle d'activité solaire",
-  "texte": "Le Soleil suit un cycle d'activité d'environ 11 ans, avec un pic de taches solaires.",
-  "explication": "Tous les 11 ans environ, le champ magnétique du Soleil s'inverse : il faut donc environ 22 ans pour revenir au même état magnétique. Au maximum d'activité, les taches, les éruptions et les aurores sont plus fréquentes. Le cycle actuel, le 25e depuis le début des relevés, a connu son maximum vers 2024-2025."
+  "date": "2026-12-02",
+  "id": "chandrasekhar",
+  "valeur": "1,44",
+  "unite": "masse solaire",
+  "legende": "Limite de Chandrasekhar des naines blanches",
+  "texte": "Au-delà de 1,44 masse solaire, une naine blanche s'effondre.",
+  "explication": "Cette limite a été calculée par Subrahmanyan Chandrasekhar, à 19 ans, sur le bateau qui l'emmenait d'Inde en Angleterre en 1930 ; elle lui a valu le prix Nobel en 1983. Une naine blanche qui la dépasse explose en supernova de type Ia, si régulière qu'elle sert d'étalon pour mesurer l'Univers."
  },
  "lancements": [
   {
@@ -83,24 +87,6 @@
    "description_en": "Details TBD."
   },
   {
-   "nom": "Falcon 9 Block 5 | NROL-132",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "NROL-132",
-   "operateur": "SpaceX",
-   "net": "2026-12-03T20:16:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Mission gouvernementale",
-   "orbite": "Orbite basse",
-   "description_en": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
-  },
-  {
    "nom": "Falcon 9 Block 5 | CHORUS",
    "fusee": "Falcon 9",
    "fusee_complete": "Falcon 9 Block 5",
@@ -117,6 +103,24 @@
    "type_mission": "Observation de la Terre",
    "orbite": "Orbite basse",
    "description_en": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery…"
+  },
+  {
+   "nom": "Falcon 9 Block 5 | NROL-132",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "NROL-132",
+   "operateur": "SpaceX",
+   "net": "2026-12-04T20:02:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Orbite basse",
+   "description_en": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
   },
   {
    "nom": "Falcon 9 Block 5 | OneWeb 21",
@@ -167,7 +171,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 139
+      "jours": 140
      },
      {
       "nom": "Anil Menon",
@@ -175,7 +179,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 139
+      "jours": 140
      },
      {
       "nom": "Anna Kikina",
@@ -183,7 +187,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 139
+      "jours": 140
      },
      {
       "nom": "Joshua Kutryk",
@@ -191,7 +195,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 60
+      "jours": 61
      },
      {
       "nom": "Luke Delaney",
@@ -199,7 +203,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 60
+      "jours": 61
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -207,7 +211,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 60
+      "jours": 61
      },
      {
       "nom": "Jessica Watkins",
@@ -215,7 +219,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 60
+      "jours": 61
      }
     ],
     "equipage": 7
@@ -229,7 +233,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 190
+      "jours": 191
      },
      {
       "nom": "Tang Hongbo",
@@ -237,7 +241,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 6
+      "jours": 7
      },
      {
       "nom": "Wu Yi",
@@ -245,19 +249,19 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 6
+      "jours": 7
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-01T06:53:48Z",
+  "le": "2026-12-02T04:30:03Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 1.67,
-  "le": "2026-12-01T06:00:00Z",
-  "max_24h": 1.67
+  "actuel": 1.33,
+  "le": "2026-12-02T03:00:00Z",
+  "max_24h": 2.33
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -267,7 +271,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 398,
+    "vues": 401,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -275,7 +279,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 715,
+    "vues": 717,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -299,7 +303,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4266,
+    "vues": 4269,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -315,7 +319,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3159,
+    "vues": 3162,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -331,7 +335,7 @@
     "id": "3uBq-yq6Suc",
     "titre": "On observe Jupiter avec l'humoriste Gérémy Crédeville au Festival de l'Alpe d'Huez 2025",
     "date": "2025-02-27",
-    "vues": 767,
+    "vues": 768,
     "court": false,
     "miniature": "miniatures/3uBq-yq6Suc.jpg"
    }
@@ -341,6 +345,110 @@
  "exo_recentes": {
   "source": "exoplanet.eu",
   "liste": [
+   {
+    "nom": "GDR3-4593 b",
+    "etoile": "GDR3-4593",
+    "methode": "astrométrie",
+    "annee": 2026,
+    "masse_mj": 47.0,
+    "rayon_rj": null,
+    "periode_j": 426.8,
+    "distance_al": 546,
+    "ajoutee": "2026-12-01",
+    "description": "Géante gazeuse (47,0 fois la masse de Jupiter), fait le tour de son étoile en 427 jours.",
+    "type": "geante"
+   },
+   {
+    "nom": "GDR3-2259 b",
+    "etoile": "GDR3-2259",
+    "methode": "astrométrie",
+    "annee": 2026,
+    "masse_mj": 59.0,
+    "rayon_rj": null,
+    "periode_j": 360.3,
+    "distance_al": 605,
+    "ajoutee": "2026-12-01",
+    "description": "Géante gazeuse (59,0 fois la masse de Jupiter), fait le tour de son étoile en 360 jours.",
+    "type": "geante"
+   },
+   {
+    "nom": "GDR3-1977 b",
+    "etoile": "GDR3-1977",
+    "methode": "astrométrie",
+    "annee": 2026,
+    "masse_mj": 30.0,
+    "rayon_rj": null,
+    "periode_j": 226.07,
+    "distance_al": 378,
+    "ajoutee": "2026-12-01",
+    "description": "Géante gazeuse (30,0 fois la masse de Jupiter), fait le tour de son étoile en 226 jours.",
+    "type": "geante"
+   },
+   {
+    "nom": "L 386-14 b",
+    "etoile": "L 386-14",
+    "methode": "astrométrie",
+    "annee": 2026,
+    "masse_mj": 47.83,
+    "rayon_rj": null,
+    "periode_j": 683.01,
+    "distance_al": 121,
+    "ajoutee": "2026-12-01",
+    "description": "Géante gazeuse (47,8 fois la masse de Jupiter), fait le tour de son étoile en 683 jours.",
+    "type": "geante"
+   },
+   {
+    "nom": "G 145-23 b",
+    "etoile": "G 145-23",
+    "methode": "astrométrie",
+    "annee": 2026,
+    "masse_mj": 62.7,
+    "rayon_rj": null,
+    "periode_j": 182.818,
+    "distance_al": 179,
+    "ajoutee": "2026-12-01",
+    "description": "Géante gazeuse (62,7 fois la masse de Jupiter), fait le tour de son étoile en 183 jours.",
+    "type": "geante"
+   },
+   {
+    "nom": "2MASS J0844-4814 b",
+    "etoile": "2MASS J0844-4814",
+    "methode": "astrométrie",
+    "annee": 2026,
+    "masse_mj": 52.2,
+    "rayon_rj": null,
+    "periode_j": 490.71,
+    "distance_al": 433,
+    "ajoutee": "2026-12-01",
+    "description": "Géante gazeuse (52,2 fois la masse de Jupiter), fait le tour de son étoile en 491 jours.",
+    "type": "geante"
+   },
+   {
+    "nom": "2MASS J0323-4542 b",
+    "etoile": "2MASS J0323-4542",
+    "methode": "astrométrie",
+    "annee": 2026,
+    "masse_mj": 35.7,
+    "rayon_rj": null,
+    "periode_j": 623.1,
+    "distance_al": 501,
+    "ajoutee": "2026-12-01",
+    "description": "Géante gazeuse (35,7 fois la masse de Jupiter), fait le tour de son étoile en 623 jours.",
+    "type": "geante"
+   },
+   {
+    "nom": "2MASS J0933-5828 b",
+    "etoile": "2MASS J0933-5828",
+    "methode": "astrométrie",
+    "annee": 2026,
+    "masse_mj": 37.39,
+    "rayon_rj": null,
+    "periode_j": 524.0,
+    "distance_al": 554,
+    "ajoutee": "2026-12-01",
+    "description": "Géante gazeuse (37,4 fois la masse de Jupiter), fait le tour de son étoile en 524 jours.",
+    "type": "geante"
+   },
    {
     "nom": "HIP 46065 b",
     "etoile": "HIP 46065",
@@ -365,110 +473,6 @@
     "distance_al": 114,
     "ajoutee": "2026-11-30",
     "description": "Géante gazeuse (2,4 fois la masse de Jupiter), fait le tour de son étoile en 47 ans.",
-    "type": "geante"
-   },
-   {
-    "nom": "HD 203432 b",
-    "etoile": "HD 203432",
-    "methode": "vitesses radiales",
-    "annee": 2026,
-    "masse_mj": 0.66,
-    "rayon_rj": null,
-    "periode_j": 6335.0,
-    "distance_al": 114,
-    "ajoutee": "2026-11-30",
-    "description": "Géante gazeuse (0,66 fois la masse de Jupiter), fait le tour de son étoile en 17 ans.",
-    "type": "geante"
-   },
-   {
-    "nom": "mu2 Oct Bb",
-    "etoile": "mu2 Oct B",
-    "methode": "vitesses radiales",
-    "annee": 2026,
-    "masse_mj": 2.21,
-    "rayon_rj": null,
-    "periode_j": 8360.0,
-    "distance_al": 130,
-    "ajoutee": "2026-11-30",
-    "description": "Géante gazeuse (2,2 fois la masse de Jupiter), fait le tour de son étoile en 23 ans.",
-    "type": "geante"
-   },
-   {
-    "nom": "E-782404",
-    "etoile": "",
-    "methode": "imagerie directe",
-    "annee": 2026,
-    "masse_mj": 3.8,
-    "rayon_rj": 1.49,
-    "periode_j": null,
-    "distance_al": null,
-    "ajoutee": "2026-11-27",
-    "description": "Géante gazeuse (1,5 fois le rayon de Jupiter).",
-    "type": "geante"
-   },
-   {
-    "nom": "E-748122",
-    "etoile": "",
-    "methode": "imagerie directe",
-    "annee": 2026,
-    "masse_mj": 3.0,
-    "rayon_rj": 1.48,
-    "periode_j": null,
-    "distance_al": null,
-    "ajoutee": "2026-11-27",
-    "description": "Géante gazeuse (1,5 fois le rayon de Jupiter).",
-    "type": "geante"
-   },
-   {
-    "nom": "E-645408",
-    "etoile": "",
-    "methode": "imagerie directe",
-    "annee": 2026,
-    "masse_mj": 29.28,
-    "rayon_rj": 0.94,
-    "periode_j": null,
-    "distance_al": null,
-    "ajoutee": "2026-11-27",
-    "description": "Géante gazeuse (0,94 fois le rayon de Jupiter).",
-    "type": "geante"
-   },
-   {
-    "nom": "E-782405",
-    "etoile": "",
-    "methode": "imagerie directe",
-    "annee": 2026,
-    "masse_mj": 2.53,
-    "rayon_rj": 1.55,
-    "periode_j": null,
-    "distance_al": null,
-    "ajoutee": "2026-11-27",
-    "description": "Géante gazeuse (1,6 fois le rayon de Jupiter).",
-    "type": "geante"
-   },
-   {
-    "nom": "E-455633",
-    "etoile": "",
-    "methode": "imagerie directe",
-    "annee": 2026,
-    "masse_mj": 29.16,
-    "rayon_rj": 0.94,
-    "periode_j": null,
-    "distance_al": null,
-    "ajoutee": "2026-11-27",
-    "description": "Géante gazeuse (0,94 fois le rayon de Jupiter).",
-    "type": "geante"
-   },
-   {
-    "nom": "E-647204",
-    "etoile": "",
-    "methode": "imagerie directe",
-    "annee": 2026,
-    "masse_mj": 26.04,
-    "rayon_rj": 0.96,
-    "periode_j": null,
-    "distance_al": null,
-    "ajoutee": "2026-11-27",
-    "description": "Géante gazeuse (0,96 fois le rayon de Jupiter).",
     "type": "geante"
    }
   ]
