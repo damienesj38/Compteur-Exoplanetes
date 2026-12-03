@@ -9,30 +9,13 @@
   "2026-11-29": 8739,
   "2026-11-30": 8743,
   "2026-12-01": 8743,
-  "2026-12-02": 8751
+  "2026-12-02": 8751,
+  "2026-12-03": 8751
  },
  "dernier_total": 8751,
  "date_catalogue": "2026-12-01",
  "source_compteur": "compteur",
  "lancements_cache": [
-  {
-   "nom": "Kuaizhou 11 | Unknown Payload",
-   "fusee": "Kuaizhou 11",
-   "fusee_complete": "Kuaizhou 11",
-   "mission": "Charge non communiquée",
-   "operateur": "ExPace",
-   "net": "2026-12-02T11:55:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Launch Area 95A",
-   "lieu": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "lieu_court": "Jiuquan",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "",
-   "orbite": "Unknown",
-   "description_en": "Details TBD."
-  },
   {
    "nom": "Falcon 9 Block 5 | CHORUS",
    "fusee": "Falcon 9",
@@ -104,6 +87,24 @@
    "type_mission": "Télécommunications",
    "orbite": "Orbite basse",
    "description_en": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. The constellation will eventually consists of 13000 satellites."
+  },
+  {
+   "nom": "Falcon 9 Block 5 | NROL-53",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "NROL-53",
+   "operateur": "SpaceX",
+   "net": "2026-12-10T13:50:00Z",
+   "statut": "TBC",
+   "statut_fr": "À confirmer",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Unknown",
+   "description_en": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit."
   }
  ],
  "chiffres_vus": {
@@ -116,16 +117,17 @@
   "univers_observable": "2026-11-29",
   "vesta": "2026-11-30",
   "soleil_cycle": "2026-12-01",
-  "chandrasekhar": "2026-12-02"
+  "chandrasekhar": "2026-12-02",
+  "chicxulub_cratere": "2026-12-03"
  },
  "chiffre_courant": {
-  "date": "2026-12-02",
-  "id": "chandrasekhar",
-  "valeur": "1,44",
-  "unite": "masse solaire",
-  "legende": "Limite de Chandrasekhar des naines blanches",
-  "texte": "Au-delà de 1,44 masse solaire, une naine blanche s'effondre.",
-  "explication": "Cette limite a été calculée par Subrahmanyan Chandrasekhar, à 19 ans, sur le bateau qui l'emmenait d'Inde en Angleterre en 1930 ; elle lui a valu le prix Nobel en 1983. Une naine blanche qui la dépasse explose en supernova de type Ia, si régulière qu'elle sert d'étalon pour mesurer l'Univers."
+  "date": "2026-12-03",
+  "id": "chicxulub_cratere",
+  "valeur": "180",
+  "unite": "km",
+  "legende": "Cratère de Chicxulub, au Mexique",
+  "texte": "Le cratère de Chicxulub, au Mexique, mesure environ 180 km.",
+  "explication": "Le cratère de Chicxulub est enfoui sous la péninsule du Yucatán et sous la mer : il est invisible en surface. Il a été repéré grâce à des mesures de gravité et du magnétisme du sous-sol, puis confirmé par des forages."
  },
  "derniere_variation": {
   "le": "2026-12-02T04:30:03Z",
@@ -145,7 +147,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 140
+      "jours": 141
      },
      {
       "nom": "Anil Menon",
@@ -153,7 +155,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 140
+      "jours": 141
      },
      {
       "nom": "Anna Kikina",
@@ -161,7 +163,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 140
+      "jours": 141
      },
      {
       "nom": "Joshua Kutryk",
@@ -169,7 +171,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 61
+      "jours": 62
      },
      {
       "nom": "Luke Delaney",
@@ -177,7 +179,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 61
+      "jours": 62
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -185,7 +187,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 61
+      "jours": 62
      },
      {
       "nom": "Jessica Watkins",
@@ -193,7 +195,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 61
+      "jours": 62
      }
     ],
     "equipage": 7
@@ -207,7 +209,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 191
+      "jours": 192
      },
      {
       "nom": "Tang Hongbo",
@@ -215,7 +217,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 7
+      "jours": 8
      },
      {
       "nom": "Lai Ka-ying",
@@ -223,7 +225,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 191
+      "jours": 192
      },
      {
       "nom": "Zhang Zhiyuan",
@@ -231,7 +233,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 191
+      "jours": 192
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -239,7 +241,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 7
+      "jours": 8
      },
      {
       "nom": "Wu Yi",
@@ -247,18 +249,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 7
+      "jours": 8
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-12-02T04:30:03Z"
+  "le": "2026-12-03T05:02:51Z"
  },
  "kp": {
-  "actuel": 1.33,
-  "le": "2026-12-02T03:00:00Z",
-  "max_24h": 2.33
+  "actuel": 2.0,
+  "le": "2026-12-03T03:00:00Z",
+  "max_24h": 5.0
  },
  "exo_recentes": [
   {
@@ -393,7 +395,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-02T04:30:03Z",
+ "exo_recentes_le": "2026-12-03T05:02:51Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -406,7 +408,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 401,
+    "vues": 402,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -414,7 +416,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 717,
+    "vues": 719,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -422,7 +424,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1072,
+    "vues": 1073,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },
@@ -438,7 +440,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4269,
+    "vues": 4271,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -454,7 +456,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3162,
+    "vues": 3165,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -477,5 +479,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-02T04:30:03Z"
+ "youtube_le": "2026-12-03T05:02:51Z"
 }
