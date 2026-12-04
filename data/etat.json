@@ -18,30 +18,12 @@
  "source_compteur": "compteur",
  "lancements_cache": [
   {
-   "nom": "Falcon 9 Block 5 | CHORUS",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "CHORUS",
-   "operateur": "SpaceX",
-   "net": "2026-12-04T12:55:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 40",
-   "lieu": "Cape Canaveral SFS, FL, USA",
-   "lieu_court": "Cap Canaveral",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Observation de la Terre",
-   "orbite": "Orbite basse",
-   "description_en": "CHORUS is MDA's next generation Earth observation constellation, consisting of 2 radar satellites (C-band SAR and X-band SAR), in a 53.5 degree 600 km altitude LEO, with the X-band trailing the C-band by 60 minutes. A collaborative multi-sensor constellation, CHORUS will bring together diverse and unique imagery…"
-  },
-  {
    "nom": "Falcon 9 Block 5 | NROL-132",
    "fusee": "Falcon 9",
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "NROL-132",
    "operateur": "SpaceX",
-   "net": "2026-12-04T20:02:00Z",
+   "net": "2026-12-04T20:17:56Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
@@ -70,6 +52,24 @@
    "type_mission": "Télécommunications",
    "orbite": "Orbite polaire",
    "description_en": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit."
+  },
+  {
+   "nom": "Long March 4B | Unknown Payload",
+   "fusee": "Long March 4B",
+   "fusee_complete": "Long March 4B",
+   "mission": "Charge non communiquée",
+   "operateur": "China Aerospace Science and Technology Corporation",
+   "net": "2026-12-09T23:25:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Launch Area 94 (SLS-2 / 603)",
+   "lieu": "Jiuquan Satellite Launch Center, People's Republic of China",
+   "lieu_court": "Jiuquan",
+   "pays": "CHN",
+   "pays2": "CN",
+   "type_mission": "",
+   "orbite": "Unknown",
+   "description_en": "Details TBD."
   },
   {
    "nom": "Long March 12 | SatNet LEO Group TBD?",
@@ -149,7 +149,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 142
+      "jours": 143
      },
      {
       "nom": "Anil Menon",
@@ -157,7 +157,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 142
+      "jours": 143
      },
      {
       "nom": "Anna Kikina",
@@ -165,7 +165,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 142
+      "jours": 143
      },
      {
       "nom": "Joshua Kutryk",
@@ -257,11 +257,11 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-04T05:57:49Z"
+  "le": "2026-12-04T14:51:37Z"
  },
  "kp": {
-  "actuel": 1.0,
-  "le": "2026-12-04T03:00:00Z",
+  "actuel": 3.0,
+  "le": "2026-12-04T12:00:00Z",
   "max_24h": 4.67
  },
  "exo_recentes": [
@@ -397,7 +397,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-04T05:57:49Z",
+ "exo_recentes_le": "2026-12-04T14:51:37Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -481,5 +481,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-04T05:57:49Z"
+ "youtube_le": "2026-12-04T14:51:37Z"
 }
