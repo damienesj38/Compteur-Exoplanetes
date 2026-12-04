@@ -10,7 +10,8 @@
   "2026-11-30": 8743,
   "2026-12-01": 8743,
   "2026-12-02": 8751,
-  "2026-12-03": 8751
+  "2026-12-03": 8751,
+  "2026-12-04": 8751
  },
  "dernier_total": 8751,
  "date_catalogue": "2026-12-01",
@@ -58,9 +59,9 @@
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "OneWeb 21",
    "operateur": "SpaceX",
-   "net": "2026-12-06T15:44:00Z",
-   "statut": "TBC",
-   "statut_fr": "À confirmer",
+   "net": "2026-12-06T15:54:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
    "lieu": "Vandenberg SFB, CA, USA",
    "lieu_court": "Vandenberg",
@@ -94,9 +95,9 @@
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "NROL-53",
    "operateur": "SpaceX",
-   "net": "2026-12-10T13:50:00Z",
-   "statut": "TBC",
-   "statut_fr": "À confirmer",
+   "net": "2026-12-10T14:01:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
    "lieu": "Vandenberg SFB, CA, USA",
    "lieu_court": "Vandenberg",
@@ -118,16 +119,17 @@
   "vesta": "2026-11-30",
   "soleil_cycle": "2026-12-01",
   "chandrasekhar": "2026-12-02",
-  "chicxulub_cratere": "2026-12-03"
+  "chicxulub_cratere": "2026-12-03",
+  "orion": "2026-12-04"
  },
  "chiffre_courant": {
-  "date": "2026-12-03",
-  "id": "chicxulub_cratere",
-  "valeur": "180",
-  "unite": "km",
-  "legende": "Cratère de Chicxulub, au Mexique",
-  "texte": "Le cratère de Chicxulub, au Mexique, mesure environ 180 km.",
-  "explication": "Le cratère de Chicxulub est enfoui sous la péninsule du Yucatán et sous la mer : il est invisible en surface. Il a été repéré grâce à des mesures de gravité et du magnétisme du sous-sol, puis confirmé par des forages."
+  "date": "2026-12-04",
+  "id": "orion",
+  "valeur": "1 344",
+  "unite": "a.-l.",
+  "legende": "Nébuleuse d'Orion, pouponnière d'étoiles",
+  "texte": "La grande nébuleuse d'Orion, pouponnière d'étoiles la plus proche, est à 1 344 années-lumière.",
+  "explication": "La nébuleuse d'Orion (M42) se voit à l'œil nu comme une petite tache floue dans l'« épée » d'Orion, sous les trois étoiles de la ceinture. Des milliers d'étoiles y naissent. Hubble y a photographié des disques autour de jeunes étoiles, où des planètes pourraient se former."
  },
  "derniere_variation": {
   "le": "2026-12-02T04:30:03Z",
@@ -147,7 +149,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 141
+      "jours": 142
      },
      {
       "nom": "Anil Menon",
@@ -155,7 +157,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 141
+      "jours": 142
      },
      {
       "nom": "Anna Kikina",
@@ -163,7 +165,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 141
+      "jours": 142
      },
      {
       "nom": "Joshua Kutryk",
@@ -171,7 +173,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 62
+      "jours": 63
      },
      {
       "nom": "Luke Delaney",
@@ -179,7 +181,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 62
+      "jours": 63
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -187,7 +189,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 62
+      "jours": 63
      },
      {
       "nom": "Jessica Watkins",
@@ -195,7 +197,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 62
+      "jours": 63
      }
     ],
     "equipage": 7
@@ -209,7 +211,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 192
+      "jours": 193
      },
      {
       "nom": "Tang Hongbo",
@@ -217,7 +219,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 8
+      "jours": 9
      },
      {
       "nom": "Lai Ka-ying",
@@ -225,7 +227,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 192
+      "jours": 193
      },
      {
       "nom": "Zhang Zhiyuan",
@@ -233,7 +235,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 192
+      "jours": 193
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -241,7 +243,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 8
+      "jours": 9
      },
      {
       "nom": "Wu Yi",
@@ -249,18 +251,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 8
+      "jours": 9
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-12-03T05:02:51Z"
+  "le": "2026-12-04T05:57:49Z"
  },
  "kp": {
-  "actuel": 2.0,
-  "le": "2026-12-03T03:00:00Z",
-  "max_24h": 5.0
+  "actuel": 1.0,
+  "le": "2026-12-04T03:00:00Z",
+  "max_24h": 4.67
  },
  "exo_recentes": [
   {
@@ -395,7 +397,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-03T05:02:51Z",
+ "exo_recentes_le": "2026-12-04T05:57:49Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -408,7 +410,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 402,
+    "vues": 404,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -416,7 +418,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 719,
+    "vues": 721,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -424,7 +426,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1073,
+    "vues": 1074,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },
@@ -432,7 +434,7 @@
     "id": "ZR-UVnTj2No",
     "titre": "ECLIPSE 2026 : Les Mythes et Légendes avec l'astrophysicienne Yaël Nazé",
     "date": "2026-05-25",
-    "vues": 433,
+    "vues": 439,
     "court": false,
     "miniature": "miniatures/ZR-UVnTj2No.jpg"
    },
@@ -440,7 +442,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4271,
+    "vues": 4277,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -448,7 +450,7 @@
     "id": "-A9fYTqsLZc",
     "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
     "date": "2025-11-25",
-    "vues": 722,
+    "vues": 723,
     "court": false,
     "miniature": "miniatures/-A9fYTqsLZc.jpg"
    },
@@ -456,7 +458,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3165,
+    "vues": 3175,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -479,5 +481,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-03T05:02:51Z"
+ "youtube_le": "2026-12-04T05:57:49Z"
 }
