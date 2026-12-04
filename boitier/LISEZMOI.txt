@@ -1,0 +1,31 @@
+Boîtier du compteur d'exoplanètes (version 2.1 : trous BOOT et RESET corrigés)
+Pour Elecrow CrowPanel Advance 7" V1.4 / V1.5, carte nue (sans boîtier acrylique).
+Cotes tirées du plan Eagle V1.5 et du modèle 3D officiel d'Elecrow. Vérifié par calcul :
+aucune collision avec la carte, et la carte descend à plat dans la façade.
+
+Dimensions : 182,9 x 110,0 x 21,5 mm (écran droit, posé sur 2 pieds).
+
+FICHIERS (déjà orientés pour l'impression, tout s'imprime sans support)
+- facade.stl     x1  face avant sur le plateau (lamelles ajourées sur les côtés)
+- couvercle.stl  x1  face extérieure sur le plateau
+- pied.stl       x2  fente vers le haut
+PLA ou PETG, 0,2 mm, 3 parois, 15 à 20 % de remplissage.
+
+QUINCAILLERIE
+- 4 inserts M3 (trou de 4,0 mm, 4,5 mm de long au maximum), posés au fer
+  au sommet des 4 colonnettes d'angle de la façade
+- 4 vis M3 x 18 à tête fraisée (M3 x 16 possible, mais elles mordent moins)
+  C'est tout : ces 4 vis tiennent à la fois le circuit et le couvercle.
+
+MONTAGE
+1. Poser les 4 inserts au sommet des colonnettes d'angle de la façade.
+2. Poser l'écran face contre la fenêtre, prise USB-C en face de l'ouverture :
+   il descend à plat, ses 4 trous d'angle sur les colonnettes.
+3. Poser le couvercle : ses 4 tubes viennent appuyer sur les coins du circuit.
+4. Visser les 4 vis à travers le couvercle et le circuit, dans les inserts.
+5. Emboîter les 2 pieds sous le bord inférieur.
+
+Les 2 petits trous du couvercle donnent accès aux boutons BOOT et RESET
+(avec une pointe de trombone).
+
+boitier.py : le modèle paramétrique (CadQuery), pour modifier les cotes.
