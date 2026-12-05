@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-05T14:23:34Z",
+ "genere_le": "2026-12-05T22:19:30Z",
  "exoplanetes": {
   "total": 8753,
   "libelle": "Objets extrasolaires confirmés",
@@ -81,24 +81,6 @@
  },
  "lancements": [
   {
-   "nom": "Falcon 9 Block 5 | NROL-132",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "NROL-132",
-   "operateur": "SpaceX",
-   "net": "2026-12-05T19:48:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Mission gouvernementale",
-   "orbite": "Orbite basse",
-   "description_en": "Sixteenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
-  },
-  {
    "nom": "Falcon 9 Block 5 | OneWeb 21",
    "fusee": "Falcon 9",
    "fusee_complete": "Falcon 9 Block 5",
@@ -169,6 +151,24 @@
    "type_mission": "Mission gouvernementale",
    "orbite": "Unknown",
    "description_en": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit."
+  },
+  {
+   "nom": "Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "USSF-xxx (\"TH-4\")",
+   "operateur": "SpaceX",
+   "net": "2026-12-13T00:20:00Z",
+   "statut": "TBC",
+   "statut_fr": "À confirmer",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Orbite polaire",
+   "description_en": "Note: USSF official designation is TBD. A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program. The Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the…"
   }
  ],
  "espace": {
@@ -183,7 +183,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 143
+      "jours": 144
      },
      {
       "nom": "Anil Menon",
@@ -191,7 +191,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 143
+      "jours": 144
      },
      {
       "nom": "Anna Kikina",
@@ -199,7 +199,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 143
+      "jours": 144
      },
      {
       "nom": "Joshua Kutryk",
@@ -207,7 +207,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 64
+      "jours": 65
      },
      {
       "nom": "Luke Delaney",
@@ -215,7 +215,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 64
+      "jours": 65
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -223,7 +223,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 64
+      "jours": 65
      },
      {
       "nom": "Jessica Watkins",
@@ -231,7 +231,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 64
+      "jours": 65
      }
     ],
     "equipage": 7
@@ -245,7 +245,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 194
+      "jours": 195
      },
      {
       "nom": "Tang Hongbo",
@@ -267,12 +267,12 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-05T14:23:34Z",
+  "le": "2026-12-05T22:19:30Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 2.67,
-  "le": "2026-12-05T12:00:00Z",
+  "actuel": 4.67,
+  "le": "2026-12-05T21:00:00Z",
   "max_24h": 4.67
  },
  "youtube": {
@@ -283,7 +283,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 404,
+    "vues": 405,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -291,7 +291,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 722,
+    "vues": 723,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -299,7 +299,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1074,
+    "vues": 1075,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },
@@ -315,7 +315,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4279,
+    "vues": 4281,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -323,7 +323,7 @@
     "id": "-A9fYTqsLZc",
     "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
     "date": "2025-11-25",
-    "vues": 724,
+    "vues": 723,
     "court": false,
     "miniature": "miniatures/-A9fYTqsLZc.jpg"
    },
@@ -331,7 +331,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3178,
+    "vues": 3179,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
