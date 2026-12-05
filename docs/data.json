@@ -1,19 +1,19 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-05T04:23:09Z",
+ "genere_le": "2026-12-05T14:23:34Z",
  "exoplanetes": {
-  "total": 8751,
+  "total": 8753,
   "libelle": "Objets extrasolaires confirmés",
-  "maj_catalogue": "2026-12-01",
+  "maj_catalogue": "2026-12-05",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 0,
-  "nouvelles_7j": 12,
+  "nouvelles_24h": 2,
+  "nouvelles_7j": 14,
   "nouvelles_30j": null,
   "derniere_variation": {
-   "le": "2026-12-02T04:30:03Z",
-   "de": 8743,
-   "a": 8751,
-   "nombre": 8
+   "le": "2026-12-05T14:23:34Z",
+   "de": 8751,
+   "a": 8753,
+   "nombre": 2
   },
   "historique_30j": [
    {
@@ -66,7 +66,7 @@
    },
    {
     "date": "2026-12-05",
-    "total": 8751
+    "total": 8753
    }
   ]
  },
@@ -267,12 +267,12 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-05T04:23:09Z",
+  "le": "2026-12-05T14:23:34Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 3.67,
-  "le": "2026-12-05T03:00:00Z",
+  "actuel": 2.67,
+  "le": "2026-12-05T12:00:00Z",
   "max_24h": 4.67
  },
  "youtube": {
@@ -323,7 +323,7 @@
     "id": "-A9fYTqsLZc",
     "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
     "date": "2025-11-25",
-    "vues": 723,
+    "vues": 724,
     "court": false,
     "miniature": "miniatures/-A9fYTqsLZc.jpg"
    },
