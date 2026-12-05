@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-04T22:30:32Z",
+ "genere_le": "2026-12-05T04:23:09Z",
  "exoplanetes": {
   "total": 8751,
   "libelle": "Objets extrasolaires confirmés",
@@ -63,17 +63,21 @@
    {
     "date": "2026-12-04",
     "total": 8751
+   },
+   {
+    "date": "2026-12-05",
+    "total": 8751
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-04",
-  "id": "orion",
-  "valeur": "1 344",
-  "unite": "a.-l.",
-  "legende": "Nébuleuse d'Orion, pouponnière d'étoiles",
-  "texte": "La grande nébuleuse d'Orion, pouponnière d'étoiles la plus proche, est à 1 344 années-lumière.",
-  "explication": "La nébuleuse d'Orion (M42) se voit à l'œil nu comme une petite tache floue dans l'« épée » d'Orion, sous les trois étoiles de la ceinture. Des milliers d'étoiles y naissent. Hubble y a photographié des disques autour de jeunes étoiles, où des planètes pourraient se former."
+  "date": "2026-12-05",
+  "id": "asteroides_ceinture",
+  "valeur": "1,3",
+  "unite": "million et plus",
+  "legende": "Astéroïdes catalogués dans la ceinture principale",
+  "texte": "Plus de 1,3 million d'astéroïdes sont catalogués entre Mars et Jupiter.",
+  "explication": "Le premier astéroïde, Cérès, a été découvert le 1er janvier 1801 par Giuseppe Piazzi à Palerme. Malgré leur nombre, les astéroïdes sont très éloignés les uns des autres : les sondes traversent la ceinture sans risque, loin des champs d'astéroïdes des films."
  },
  "lancements": [
   {
@@ -249,7 +253,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 9
+      "jours": 10
      },
      {
       "nom": "Wu Yi",
@@ -257,19 +261,19 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 9
+      "jours": 10
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-04T22:30:32Z",
+  "le": "2026-12-05T04:23:09Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 5.0,
-  "le": "2026-12-04T21:00:00Z",
-  "max_24h": 5.0
+  "actuel": 3.67,
+  "le": "2026-12-05T03:00:00Z",
+  "max_24h": 4.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -311,7 +315,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4278,
+    "vues": 4279,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -327,7 +331,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3177,
+    "vues": 3178,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
