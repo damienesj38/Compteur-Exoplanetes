@@ -153,7 +153,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 144
+      "jours": 145
      },
      {
       "nom": "Anil Menon",
@@ -161,7 +161,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 144
+      "jours": 145
      },
      {
       "nom": "Anna Kikina",
@@ -169,7 +169,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 144
+      "jours": 145
      },
      {
       "nom": "Joshua Kutryk",
@@ -177,7 +177,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 65
+      "jours": 66
      },
      {
       "nom": "Luke Delaney",
@@ -185,7 +185,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 65
+      "jours": 66
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -193,7 +193,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 65
+      "jours": 66
      },
      {
       "nom": "Jessica Watkins",
@@ -201,7 +201,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 65
+      "jours": 66
      }
     ],
     "equipage": 7
@@ -215,7 +215,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 195
+      "jours": 196
      },
      {
       "nom": "Tang Hongbo",
@@ -231,7 +231,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 195
+      "jours": 196
      },
      {
       "nom": "Zhang Zhiyuan",
@@ -239,7 +239,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 195
+      "jours": 196
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -261,12 +261,12 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-06T13:30:25Z"
+  "le": "2026-12-06T21:53:17Z"
  },
  "kp": {
-  "actuel": 2.0,
-  "le": "2026-12-06T12:00:00Z",
-  "max_24h": 3.0
+  "actuel": 2.67,
+  "le": "2026-12-06T21:00:00Z",
+  "max_24h": 2.67
  },
  "exo_recentes": [
   {
@@ -401,7 +401,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-06T13:30:25Z",
+ "exo_recentes_le": "2026-12-06T21:53:17Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -414,7 +414,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 85,
+    "vues": 157,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -454,7 +454,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4281,
+    "vues": 4286,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -462,7 +462,7 @@
     "id": "-A9fYTqsLZc",
     "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
     "date": "2025-11-25",
-    "vues": 723,
+    "vues": 724,
     "court": false,
     "miniature": "miniatures/-A9fYTqsLZc.jpg"
    },
@@ -470,7 +470,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3179,
+    "vues": 3180,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -485,5 +485,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-06T13:30:25Z"
+ "youtube_le": "2026-12-06T21:53:17Z"
 }
