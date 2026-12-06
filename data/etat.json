@@ -16,7 +16,7 @@
   "2026-12-06": 8753
  },
  "dernier_total": 8753,
- "date_catalogue": "2026-12-05",
+ "date_catalogue": "2026-12-06",
  "source_compteur": "compteur",
  "lancements_cache": [
   {
@@ -261,14 +261,40 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-06T03:57:22Z"
+  "le": "2026-12-06T13:30:25Z"
  },
  "kp": {
-  "actuel": 3.0,
-  "le": "2026-12-06T00:00:00Z",
-  "max_24h": 2.67
+  "actuel": 2.0,
+  "le": "2026-12-06T12:00:00Z",
+  "max_24h": 3.0
  },
  "exo_recentes": [
+  {
+   "nom": "TOI-125 e",
+   "etoile": "TOI-125",
+   "methode": "transit",
+   "annee": 2026,
+   "masse_mj": 0.016,
+   "rayon_rj": 0.2703,
+   "periode_j": 49.059,
+   "distance_al": 363,
+   "ajoutee": "2026-12-05",
+   "description": "Mini-Neptune (3,0 fois le rayon de la Terre), fait le tour de son étoile en 49 jours.",
+   "type": "mini_neptune"
+  },
+  {
+   "nom": "OGLE-2017-BLG-1598",
+   "etoile": "",
+   "methode": "microlentille",
+   "annee": 2026,
+   "masse_mj": 15.6,
+   "rayon_rj": null,
+   "periode_j": null,
+   "distance_al": null,
+   "ajoutee": "2026-12-05",
+   "description": "Géante gazeuse (15,6 fois la masse de Jupiter).",
+   "type": "geante"
+  },
   {
    "nom": "GDR3-4593 b",
    "etoile": "GDR3-4593",
@@ -372,36 +398,10 @@
    "ajoutee": "2026-12-01",
    "description": "Géante gazeuse (37,4 fois la masse de Jupiter), fait le tour de son étoile en 524 jours.",
    "type": "geante"
-  },
-  {
-   "nom": "HIP 46065 b",
-   "etoile": "HIP 46065",
-   "methode": "imagerie directe",
-   "annee": 2026,
-   "masse_mj": 47.0,
-   "rayon_rj": null,
-   "periode_j": 95265.0,
-   "distance_al": 295,
-   "ajoutee": "2026-11-30",
-   "description": "Géante gazeuse (47,0 fois la masse de Jupiter), fait le tour de son étoile en 261 ans.",
-   "type": "geante"
-  },
-  {
-   "nom": "HD 203432 c",
-   "etoile": "HD 203432",
-   "methode": "vitesses radiales",
-   "annee": 2026,
-   "masse_mj": 2.43,
-   "rayon_rj": null,
-   "periode_j": 17049.0,
-   "distance_al": 114,
-   "ajoutee": "2026-11-30",
-   "description": "Géante gazeuse (2,4 fois la masse de Jupiter), fait le tour de son étoile en 47 ans.",
-   "type": "geante"
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-05T22:19:30Z",
+ "exo_recentes_le": "2026-12-06T13:30:25Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -411,10 +411,18 @@
   "url": "https://www.youtube.com/channel/UCYAvEsqVidlYJ80BLENCY0A",
   "videos": [
    {
+    "id": "Y1JAV_RFPvU",
+    "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
+    "date": "2026-12-06",
+    "vues": 85,
+    "court": false,
+    "miniature": "miniatures/Y1JAV_RFPvU.jpg"
+   },
+   {
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 408,
+    "vues": 409,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -422,7 +430,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 725,
+    "vues": 726,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -473,17 +481,9 @@
     "vues": 1112,
     "court": false,
     "miniature": "miniatures/mN6d7nnuJ8Q.jpg"
-   },
-   {
-    "id": "3uBq-yq6Suc",
-    "titre": "On observe Jupiter avec l'humoriste Gérémy Crédeville au Festival de l'Alpe d'Huez 2025",
-    "date": "2025-02-27",
-    "vues": 768,
-    "court": false,
-    "miniature": "miniatures/3uBq-yq6Suc.jpg"
    }
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-06T03:57:22Z"
+ "youtube_le": "2026-12-06T13:30:25Z"
 }
