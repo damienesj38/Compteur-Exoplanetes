@@ -12,7 +12,8 @@
   "2026-12-02": 8751,
   "2026-12-03": 8751,
   "2026-12-04": 8751,
-  "2026-12-05": 8753
+  "2026-12-05": 8753,
+  "2026-12-06": 8753
  },
  "dernier_total": 8753,
  "date_catalogue": "2026-12-05",
@@ -122,16 +123,17 @@
   "chandrasekhar": "2026-12-02",
   "chicxulub_cratere": "2026-12-03",
   "orion": "2026-12-04",
-  "asteroides_ceinture": "2026-12-05"
+  "asteroides_ceinture": "2026-12-05",
+  "centre_galactique": "2026-12-06"
  },
  "chiffre_courant": {
-  "date": "2026-12-05",
-  "id": "asteroides_ceinture",
-  "valeur": "1,3",
-  "unite": "million et plus",
-  "legende": "Astéroïdes catalogués dans la ceinture principale",
-  "texte": "Plus de 1,3 million d'astéroïdes sont catalogués entre Mars et Jupiter.",
-  "explication": "Le premier astéroïde, Cérès, a été découvert le 1er janvier 1801 par Giuseppe Piazzi à Palerme. Malgré leur nombre, les astéroïdes sont très éloignés les uns des autres : les sondes traversent la ceinture sans risque, loin des champs d'astéroïdes des films."
+  "date": "2026-12-06",
+  "id": "centre_galactique",
+  "valeur": "26 000",
+  "unite": "a.-l.",
+  "legende": "Distance du Soleil au centre de la Galaxie",
+  "texte": "Le Soleil est à environ 26 000 années-lumière du centre de la Voie lactée.",
+  "explication": "Le centre de la Voie lactée se trouve dans la direction de la constellation du Sagittaire, bien visible l'été. On ne peut pas le voir en lumière visible, caché derrière d'épais nuages de poussière : il faut l'observer en infrarouge, en rayons X ou en ondes radio."
  },
  "derniere_variation": {
   "le": "2026-12-05T14:23:34Z",
@@ -221,7 +223,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 10
+      "jours": 11
      },
      {
       "nom": "Lai Ka-ying",
@@ -245,7 +247,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 10
+      "jours": 11
      },
      {
       "nom": "Wu Yi",
@@ -253,18 +255,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 10
+      "jours": 11
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-12-05T22:19:30Z"
+  "le": "2026-12-06T03:57:22Z"
  },
  "kp": {
-  "actuel": 4.67,
-  "le": "2026-12-05T21:00:00Z",
-  "max_24h": 4.67
+  "actuel": 3.0,
+  "le": "2026-12-06T00:00:00Z",
+  "max_24h": 2.67
  },
  "exo_recentes": [
   {
@@ -412,7 +414,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 405,
+    "vues": 408,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -420,7 +422,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 723,
+    "vues": 725,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -483,5 +485,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-05T22:19:30Z"
+ "youtube_le": "2026-12-06T03:57:22Z"
 }
