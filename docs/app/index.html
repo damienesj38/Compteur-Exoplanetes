@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Compteur d'exoplanètes</title>
+<meta name="description" content="Le compteur d'exoplanètes d'Escale sous les étoiles, en direct depuis le catalogue exoplanet.eu de l'Observatoire de Paris.">
+<meta name="theme-color" content="#070b16">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-192.png">
+<style>
+  :root {
+    --fond: #070b16; --case: #101827; --case2: #162034; --ligne: #22304a;
+    --texte: #e8edf6; --gris: #93a0b8; --gris2: #5f6b82;
+    --cyan: #5ad7ff; --violet: #b48cff; --jaune: #ffd36b; --corail: #ff7a59; --vert: #3ddc84; --orange: #ff9f43; --rouge: #ff4d5e;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--fond); color: var(--texte); }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-size: 16px; line-height: 1.4;
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  }
+  a { color: var(--cyan); }
+  header { display: flex; align-items: center; gap: 12px; margin: 4px 2px 14px; }
+  header img { height: 42px; width: auto; }
+  header .titre { flex: 1; font-size: 13px; color: var(--gris); text-transform: uppercase; letter-spacing: .12em; text-align: right; }
+  .grille { display: grid; gap: 12px; grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .grille { grid-template-columns: 1fr 1fr; } .large { grid-column: 1 / -1; } }
+  @media (min-width: 1100px) { .grille { grid-template-columns: 1fr 1fr 1fr; } }
+  .case { background: var(--case); border: 1px solid var(--ligne); border-radius: 14px; padding: 14px 16px; position: relative; }
+  .case.cliquable { cursor: pointer; }
+  .case.cliquable::after { content: "›"; position: absolute; right: 14px; top: 10px; color: var(--gris2); font-size: 22px; }
+  .etiquette { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+  .chiffre { font-variant-numeric: tabular-nums; font-weight: 800; letter-spacing: -.01em; }
+  .gris { color: var(--gris); } .petit { font-size: 13px; } .tres-petit { font-size: 12px; color: var(--gris2); }
+  .ligne { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  /* Compteur */
+  #compteur .chiffre { font-size: clamp(56px, 16vw, 96px); line-height: 1; color: #dff3ff; text-shadow: 0 0 30px rgba(90,215,255,.25); }
+  .variations { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .pastille { border: 1px solid var(--ligne); border-radius: 999px; padding: 3px 10px; font-size: 13px; color: var(--gris); }
+  .pastille b { color: var(--vert); }
+  svg.courbe { width: 100%; height: 46px; margin-top: 10px; display: block; }
+  /* Lancement */
+  #rebours { font-size: clamp(34px, 10vw, 52px); color: var(--corail); line-height: 1.05; }
+  #rebours small { font-size: .45em; color: #ffb8a6; margin: 0 6px 0 2px; }
+  .drapeau { font-size: 1.15em; }
+  /* Kp */
+  .jauge { display: flex; gap: 3px; margin: 10px 0 6px; }
+  .jauge span { flex: 1; height: 12px; border-radius: 3px; opacity: .22; }
+  .jauge span.on { opacity: 1; }
+  /* Lune */
+  .lune-ligne { display: flex; gap: 16px; align-items: center; }
+  .phases { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; margin-top: 10px; }
+  /* Astronautes */
+  .station { margin-top: 10px; }
+  .station h3 { margin: 0 0 4px; font-size: 14px; color: var(--cyan); font-weight: 700; }
+  .astro { display: flex; gap: 8px; align-items: baseline; font-size: 14px; padding: 2px 0; }
+  .astro .nom { flex: 1; } .astro.cdt .nom { color: var(--jaune); }
+  /* Chiffre du jour */
+  #chiffre .chiffre { font-size: clamp(36px, 10vw, 54px); color: var(--violet); }
+  #explication { display: none; margin-top: 10px; color: var(--gris); }
+  #chiffre.ouvert #explication { display: block; }
+  /* YouTube */
+  .videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 6px; }
+  .video { text-decoration: none; color: var(--texte); font-size: 13px; }
+  .video img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; background: var(--case2); }
+  .video span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 4px; }
+  /* Fenêtre de détail */
+  dialog { background: var(--case); color: var(--texte); border: 1px solid var(--ligne); border-radius: 16px; width: min(640px, 94vw); max-height: 86vh; padding: 0; }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog .tete { display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--ligne); position: sticky; top: 0; background: var(--case); }
+  dialog .tete b { flex: 1; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; }
+  dialog .corps { padding: 6px 16px 16px; }
+  .fermer { background: var(--case2); color: var(--texte); border: 0; border-radius: 10px; padding: 8px 14px; font-size: 15px; }
+  .item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ligne); }
+  .item:last-child { border-bottom: 0; }
+  .planete { width: 34px; height: 34px; border-radius: 50%; flex: none; margin-top: 2px; }
+  /* Boutons et formulaire */
+  button.action { background: var(--case2); color: var(--texte); border: 1px solid var(--ligne); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+  input[type=search] { width: 100%; background: var(--fond); color: var(--texte); border: 1px solid var(--ligne); border-radius: 10px; padding: 10px 12px; font-size: 16px; }
+  .resultat { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--ligne); color: var(--texte); padding: 10px 2px; font-size: 15px; }
+  footer { margin: 18px 4px 4px; font-size: 12px; color: var(--gris2); line-height: 1.6; }
+  .meteo-grille { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .meteo-grille div { background: var(--case2); border-radius: 10px; padding: 8px; text-align: center; }
+  .meteo-grille b { display: block; font-size: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <img id="logo" src="logo.png" alt="Escale sous les étoiles">
+  <div class="titre">Compteur<br>d'exoplanètes</div>
+</header>
+
+<main class="grille">
+  <section class="case cliquable large" id="compteur" data-fiche="exo">
+    <div class="etiquette" style="color:var(--cyan)">Exoplanètes confirmées</div>
+    <div class="chiffre" id="total">…</div>
+    <div class="variations" id="variations"></div>
+    <svg class="courbe" id="courbe" viewBox="0 0 300 46" preserveAspectRatio="none"></svg>
+    <div class="tres-petit" id="source-exo"></div>
+  </section>
+
+  <section class="case cliquable" id="lancement" data-fiche="lancements">
+    <div class="etiquette" style="color:var(--corail)">Prochain lancement</div>
+    <div class="chiffre" id="rebours">…</div>
+    <div id="lancement-nom" style="font-weight:700;margin-top:6px"></div>
+    <div class="gris petit" id="lancement-lieu"></div>
+  </section>
+
+  <section class="case" id="ciel">
+    <div class="etiquette" style="color:var(--cyan)">Ciel cette nuit</div>
+    <div id="meteo"><button class="action" id="choisir-ville">Choisir ma ville</button></div>
+  </section>
+
+  <section class="case" id="lune">
+    <div class="etiquette" style="color:var(--jaune)">Lune</div>
+    <div class="lune-ligne">
+      <svg id="lune-dessin" width="78" height="78" viewBox="-40 -40 80 80"></svg>
+      <div><div id="lune-nom" style="font-weight:700"></div><div class="gris petit" id="lune-info"></div></div>
+    </div>
+    <div class="phases" id="lune-phases"></div>
+  </section>
+
+  <section class="case" id="aurores">
+    <div class="etiquette" style="color:var(--vert)">Aurores · indice Kp</div>
+    <div class="ligne"><span class="chiffre" id="kp" style="font-size:40px">…</span><span class="gris" id="kp-max"></span></div>
+    <div class="jauge" id="jauge"></div>
+    <div class="petit" id="kp-verdict"></div>
+  </section>
+
+  <section class="case" id="humains">
+    <div class="etiquette" style="color:var(--cyan)">Humains dans l'espace</div>
+    <div class="chiffre" id="humains-total" style="font-size:40px">…</div>
+    <div id="stations"></div>
+  </section>
+
+  <section class="case cliquable large" id="chiffre">
+    <div class="etiquette" style="color:var(--violet)">Chiffre du jour</div>
+    <div class="ligne"><span class="chiffre" id="chiffre-valeur"></span><span id="chiffre-unite" style="color:#e9dcff"></span></div>
+    <div class="gris petit" id="chiffre-legende" style="text-transform:uppercase;letter-spacing:.08em"></div>
+    <div id="chiffre-texte" style="margin-top:8px"></div>
+    <div id="explication"></div>
+  </section>
+
+  <section class="case large" id="youtube">
+    <div class="etiquette" style="color:#ff5a6e">Nos émissions</div>
+    <div class="videos" id="videos"></div>
+    <p class="petit" style="margin:10px 0 0"><a id="lien-chaine" href="https://www.youtube.com/@Escalesouslesetoiles/videos" target="_blank" rel="noopener">Toutes les émissions sur YouTube</a></p>
+  </section>
+</main>
+
+<p style="text-align:center;margin:16px 0 0"><button class="action" id="veille">Garder l'écran allumé</button></p>
+
+<footer>
+  <div id="maj"></div>
+  Données : exoplanet.eu (Observatoire de Paris), Launch Library 2 (The Space Devs), NOAA SWPC, Open-Meteo, YouTube.
+  Phases de la Lune calculées sur l'appareil. Un écran tactile dédié existe aussi :
+  <a href="../installer/">installer le compteur sur un écran Elecrow</a>.
+</footer>
+
+<dialog id="fiche"><div class="tete"><b id="fiche-titre"></b><button class="fermer" id="fiche-fermer">Fermer</button></div><div class="corps" id="fiche-corps"></div></dialog>
+
+<script>
+"use strict";
+const DONNEES = "../data.json";
+let donnees = null;
+const $ = (id) => document.getElementById(id);
+const nf = new Intl.NumberFormat("fr-FR");
+const echap = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const drapeau = (p) => (p && p.length === 2) ? String.fromCodePoint(...[...p.toUpperCase()].map((c) => 0x1F1E6 + c.charCodeAt(0) - 65)) : "";
+const dateCourte = (iso, heure = true) => {
+  const d = new Date(iso);
+  return d.toLocaleDateString("fr-FR", {weekday: "short", day: "numeric", month: "short"}) +
+         (heure ? " à " + d.toLocaleTimeString("fr-FR", {hour: "2-digit", minute: "2-digit"}) : "");
+};
+function lireLocal(cle) { try { return JSON.parse(localStorage.getItem(cle)); } catch (e) { return null; } }
+function ecrireLocal(cle, v) { try { localStorage.setItem(cle, JSON.stringify(v)); } catch (e) {} }
+
+// ------------------------------------------------------------------ Données
+async function charger() {
+  try {
+    const r = await fetch(DONNEES + "?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw new Error(r.status);
+    donnees = await r.json();
+    ecrireLocal("donnees", donnees);
+  } catch (e) {
+    donnees = donnees || lireLocal("donnees");  // hors ligne : dernière copie
+  }
+  if (donnees) afficher();
+}
+
+function afficher() {
+  const d = donnees;
+  // Compteur
+  const exo = d.exoplanetes || {};
+  $("total").textContent = exo.total ? nf.format(exo.total) : "…";
+  const v = [];
+  if (exo.nouvelles_24h) v.push(`<span class="pastille"><b>+${exo.nouvelles_24h}</b> en 24 h</span>`);
+  if (exo.nouvelles_7j) v.push(`<span class="pastille"><b>+${exo.nouvelles_7j}</b> en 7 jours</span>`);
+  if (exo.nouvelles_30j) v.push(`<span class="pastille"><b>+${exo.nouvelles_30j}</b> en 30 jours</span>`);
+  $("variations").innerHTML = v.join("");
+  const h = exo.historique_30j || [];
+  if (h.length > 1) {
+    const min = Math.min(...h.map((x) => x.total)), max = Math.max(...h.map((x) => x.total)) || 1;
+    const pts = h.map((x, i) => `${(i / (h.length - 1)) * 300},${44 - ((x.total - min) / Math.max(1, max - min)) * 40}`).join(" ");
+    $("courbe").innerHTML = `<polyline points="${pts}" fill="none" stroke="#5ad7ff" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+  }
+  $("source-exo").textContent = `${exo.source || "exoplanet.eu"} · touche pour voir les dernières découvertes`;
+
+  // Kp
+  const kp = d.kp;
+  const couleurs = ["#2fbf71", "#3ddc84", "#7be07a", "#b5e853", "#ffd36b", "#ff9f43", "#ff7a45", "#ff4d5e", "#e040fb"];
+  if (kp && kp.actuel != null) {
+    $("kp").textContent = kp.actuel.toFixed(1).replace(".", ",");
+    $("kp").style.color = couleurs[Math.min(8, Math.floor(kp.actuel))];
+    const prev = Math.max(kp.actuel, kp.max_24h ?? 0);
+    $("kp-max").textContent = kp.max_24h != null ? `max prévu sur 24 h : ${kp.max_24h.toFixed(1).replace(".", ",")}` : "";
+    $("jauge").innerHTML = couleurs.map((c, i) => `<span class="${i < kp.actuel ? "on" : ""}" style="background:${c}"></span>`).join("");
+    $("kp-verdict").textContent =
+      prev < 4 ? "Calme : pas d'aurore visible en France." :
+      prev < 5 ? "Activité agitée : pas d'aurore attendue en France." :
+      prev < 7 ? "Orage magnétique : aurores possibles en Scandinavie et en Écosse, très peu probables chez nous." :
+      prev < 8 ? "Orage fort : aurores possibles dans le nord de la France, surtout en photo, en regardant vers le nord." :
+                 "Orage très fort : aurores possibles dans toute la France. Regarde vers le nord !";
+  } else {
+    $("kp").textContent = "–"; $("kp-verdict").textContent = "Indice indisponible pour le moment.";
+  }
+
+  // Humains dans l'espace
+  const esp = d.espace;
+  if (esp && esp.total != null) {
+    $("humains-total").textContent = esp.total;
+    $("stations").innerHTML = (esp.stations || []).map((s) => `
+      <div class="station"><h3>${echap(s.nom === "ISS" ? "Station spatiale internationale" : s.nom)} · ${s.equipage}</h3>
+      ${(s.astronautes || []).map((a) => `<div class="astro ${a.role === "Commandant" ? "cdt" : ""}">
+        <span class="drapeau">${drapeau(a.pays)}</span><span class="nom">${echap(a.nom)}</span>
+        <span class="tres-petit">${echap(a.agence)}${a.jours != null ? " · " + a.jours + " j" : ""}</span></div>`).join("")}
+      </div>`).join("");
+  }
+
+  // Chiffre du jour
+  const c = d.chiffre_du_jour || {};
+  $("chiffre-valeur").textContent = c.valeur || "";
+  $("chiffre-unite").textContent = c.unite || "";
+  $("chiffre-legende").textContent = c.legende || "";
+  $("chiffre-texte").textContent = c.texte || "";
+  $("explication").textContent = c.explication || "";
+  $("chiffre").classList.toggle("cliquable", !!c.explication);
+
+  // YouTube
+  const yt = d.youtube;
+  if (yt && yt.videos) {
+    $("videos").innerHTML = yt.videos.map((v) => `
+      <a class="video" href="https://youtu.be/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">
+        <img loading="lazy" alt="" src="${v.miniature ? "../" + echap(v.miniature) : "https://i.ytimg.com/vi/" + encodeURIComponent(v.id) + "/mqdefault.jpg"}">
+        <span>${echap(v.titre)}</span></a>`).join("");
+    if (yt.page) $("lien-chaine").href = yt.page;
+  } else {
+    $("youtube").style.display = "none";
+  }
+
+  $("maj").textContent = d.genere_le ? `Données du ${dateCourte(d.genere_le)}.` : "";
+  rebours();
+}
+
+// ------------------------------------------------------------------ Lancement (à la seconde)
+function prochainsLancements() {
+  const t = Date.now() - 30 * 60 * 1000;
+  return (donnees?.lancements || []).filter((l) => new Date(l.net).getTime() > t);
+}
+function rebours() {
+  const l = prochainsLancements()[0];
+  if (!l) { $("rebours").textContent = "–"; $("lancement-nom").textContent = "Aucun lancement connu"; return; }
+  let s = Math.max(0, Math.floor((new Date(l.net) - Date.now()) / 1000));
+  const j = Math.floor(s / 86400); s -= j * 86400;
+  const hh = String(Math.floor(s / 3600)).padStart(2, "0"), mm = String(Math.floor(s % 3600 / 60)).padStart(2, "0"), ss = String(s % 60).padStart(2, "0");
+  $("rebours").innerHTML = s + j > 0 ? (j ? `${j}<small>J</small>` : "") + `${hh}:${mm}:${ss}` : "Décollage !";
+  $("lancement-nom").textContent = `${l.fusee_complete || l.fusee} · ${l.mission || ""}`;
+  $("lancement-lieu").innerHTML = `<span class="drapeau">${drapeau(l.pays2)}</span> ${echap(l.lieu_court || l.lieu)} · ${dateCourte(l.net)} · ${echap(l.statut_fr || "")}`;
+}
+setInterval(rebours, 1000);
+
+// ------------------------------------------------------------------ Lune (calcul local, termes principaux de Meeus)
+const RAD = Math.PI / 180, norm = (a) => ((a % 360) + 360) % 360;
+function elongation(ms) {
+  const T = (ms / 86400000 + 2440587.5 - 2451545) / 36525;
+  const D = norm(297.8501921 + 445267.1114034 * T) * RAD, M = norm(357.5291092 + 35999.0502909 * T) * RAD;
+  const Mp = norm(134.9633964 + 477198.8675055 * T) * RAD, F = norm(93.2720950 + 483202.0175233 * T) * RAD;
+  const lune = 218.3164477 + 481267.88123421 * T + 6.288774 * Math.sin(Mp) + 1.274027 * Math.sin(2 * D - Mp) +
+    0.658314 * Math.sin(2 * D) + 0.213618 * Math.sin(2 * Mp) - 0.185116 * Math.sin(M) - 0.114332 * Math.sin(2 * F) +
+    0.058793 * Math.sin(2 * D - 2 * Mp) + 0.057066 * Math.sin(2 * D - M - Mp) + 0.053322 * Math.sin(2 * D + Mp) +
+    0.045758 * Math.sin(2 * D - M) - 0.040923 * Math.sin(M - Mp) - 0.034720 * Math.sin(D) - 0.030383 * Math.sin(M + Mp);
+  const soleil = 280.46646 + 36000.76983 * T + (1.914602 - 0.004817 * T) * Math.sin(M) + 0.019993 * Math.sin(2 * M);
+  return norm(lune - soleil);
+}
+function phases(debut, n) {
+  const res = [], pas = 3600e3;
+  let t = debut, e0 = elongation(t);
+  while (res.length < n && t < debut + 60 * 86400e3) {
+    const t1 = t + pas, e1 = elongation(t1);
+    for (let k = 0; k < 4; k++) {
+      const cible = k * 90, a = norm(e0 - cible + 180) - 180, b = norm(e1 - cible + 180) - 180;
+      if (a < 0 && b >= 0) {
+        let lo = t, hi = t1;
+        for (let i = 0; i < 30; i++) { const m = (lo + hi) / 2; (norm(elongation(m) - cible + 180) - 180 < 0) ? lo = m : hi = m; }
+        res.push({type: k, t: (lo + hi) / 2});
+      }
+    }
+    t = t1; e0 = e1;
+  }
+  return res;
+}
+function dessinerLune() {
+  const now = Date.now(), e = elongation(now), k = (1 - Math.cos(e * RAD)) / 2, croissante = e < 180;
+  const noms = ["Nouvelle lune", "Premier croissant", "Premier quartier", "Lune gibbeuse croissante", "Pleine lune",
+                "Lune gibbeuse décroissante", "Dernier quartier", "Dernier croissant"];
+  // Nom de la phase : les 4 phases principales ne durent qu'un instant, on leur laisse une marge étroite
+  const nom = k < 0.02 ? noms[0] : k > 0.98 ? noms[4] : Math.abs(e - 90) < 6 ? noms[2] : Math.abs(e - 270) < 6 ? noms[6]
+            : e < 90 ? noms[1] : e < 180 ? noms[3] : e < 270 ? noms[5] : noms[7];
+  $("lune-nom").textContent = nom;
+  $("lune-info").textContent = `Éclairée à ${Math.round(k * 100)} %`;
+  // Partie éclairée : demi-disque + ellipse dont la largeur dépend de la phase
+  const r = 34, rx = Math.abs(1 - 2 * k) * r, cote = croissante ? 1 : 0;
+  const bord = k < 0.5 ? 0 : 1;
+  const chemin = `M0,${-r} A${r},${r} 0 0 ${cote} 0,${r} A${rx},${r} 0 0 ${cote ^ (bord ? 0 : 1)} 0,${-r}Z`;
+  $("lune-dessin").innerHTML = `<circle r="${r}" fill="#1f2638"/><path d="${chemin}" fill="#f2ead2"/>`;
+  const nomsP = ["Nouvelle lune", "Premier quartier", "Pleine lune", "Dernier quartier"];
+  $("lune-phases").innerHTML = phases(now, 4).map((p) =>
+    `<span>${nomsP[p.type]}</span><span class="gris">${dateCourte(p.t, false)}, vers ${new Date(p.t + 1800e3).getHours()} h</span>`).join("");
+}
+
+// ------------------------------------------------------------------ Météo (Open-Meteo, depuis l'appareil)
+async function meteo() {
+  const v = lireLocal("ville");
+  if (!v) return;
+  $("meteo").innerHTML = `<div class="gris petit">${echap(v.nom)}…</div>`;
+  try {
+    const u = `https://api.open-meteo.com/v1/forecast?latitude=${v.lat}&longitude=${v.lon}&hourly=cloud_cover,temperature_2m,wind_speed_10m&daily=sunset&timezone=auto&forecast_days=2`;
+    const m = await (await fetch(u)).json();
+    // Nuit : de 21 h à 2 h (heure locale du lieu)
+    const heures = m.hourly.time.map((t, i) => ({t, i})).filter(({t}) => {
+      const h = +t.slice(11, 13), jour = t.slice(0, 10);
+      return (jour === m.daily.time[0] && h >= 21) || (jour === m.daily.time[1] && h <= 2);
+    });
+    const moy = (cle) => heures.reduce((s, {i}) => s + m.hourly[cle][i], 0) / Math.max(1, heures.length);
+    const nuages = Math.round(moy("cloud_cover")), temp = Math.round(moy("temperature_2m")), vent = Math.round(moy("wind_speed_10m"));
+    const verdict = nuages < 20 ? ["Ciel dégagé, sors le télescope !", "var(--vert)"] :
+                    nuages < 50 ? ["Quelques nuages, observation possible.", "var(--jaune)"] :
+                    nuages < 80 ? ["Plutôt nuageux.", "var(--orange)"] : ["Couvert, nuit sans étoiles.", "var(--rouge)"];
+    $("meteo").innerHTML = `
+      <div style="font-weight:700;color:${verdict[1]}">${verdict[0]}</div>
+      <div class="meteo-grille"><div><b>${nuages} %</b><span class="tres-petit">nuages</span></div>
+      <div><b>${temp}°</b><span class="tres-petit">moyenne</span></div><div><b>${vent}</b><span class="tres-petit">km/h</span></div></div>
+      <div class="tres-petit" style="margin-top:8px">${echap(v.nom)} · nuit de 21 h à 2 h · coucher du soleil ${m.daily.sunset[0].slice(11, 16)}
+      · <a href="#" id="changer-ville">changer</a></div>`;
+    $("changer-ville").onclick = (ev) => { ev.preventDefault(); choisirVille(); };
+  } catch (e) {
+    $("meteo").innerHTML = `<div class="gris petit">Météo indisponible pour le moment.</div>`;
+  }
+}
+function choisirVille() {
+  ouvrirFiche("Ta ville", `
+    <p class="gris petit">Pour la météo de la nuit. Elle reste enregistrée sur ce téléphone seulement.</p>
+    <input type="search" id="recherche" placeholder="ex. Tencin" autocomplete="off">
+    <p><button class="action" id="position">Utiliser ma position</button></p>
+    <div id="resultats"></div>`);
+  let minuteur;
+  $("recherche").oninput = () => {
+    clearTimeout(minuteur);
+    minuteur = setTimeout(async () => {
+      const q = $("recherche").value.trim();
+      if (q.length < 2) return;
+      const r = await (await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=fr`)).json();
+      $("resultats").innerHTML = (r.results || []).map((x, i) =>
+        `<button class="resultat" data-i="${i}">${echap(x.name)} <span class="gris petit">${echap([x.admin2 || x.admin1, x.country].filter(Boolean).join(", "))}</span></button>`).join("") ||
+        `<p class="gris petit">Aucune ville trouvée.</p>`;
+      $("resultats").querySelectorAll(".resultat").forEach((b) => b.onclick = () => {
+        const x = r.results[b.dataset.i];
+        ecrireLocal("ville", {nom: x.name, lat: x.latitude, lon: x.longitude});
+        $("fiche").close(); meteo();
+      });
+    }, 300);
+  };
+  $("position").onclick = () => navigator.geolocation?.getCurrentPosition((p) => {
+    ecrireLocal("ville", {nom: "Ma position", lat: +p.coords.latitude.toFixed(3), lon: +p.coords.longitude.toFixed(3)});
+    $("fiche").close(); meteo();
+  }, () => alert("Position refusée : cherche ta ville par son nom."));
+  setTimeout(() => $("recherche").focus(), 50);
+}
+$("choisir-ville").onclick = choisirVille;
+
+// ------------------------------------------------------------------ Fiches détaillées
+function ouvrirFiche(titre, html) {
+  $("fiche-titre").textContent = titre; $("fiche-corps").innerHTML = html; $("fiche").showModal();
+}
+$("fiche-fermer").onclick = () => $("fiche").close();
+const DEGRADES = {
+  terre: "radial-gradient(circle at 35% 35%, #7fd6ff, #2268c8 55%, #0b2a5a)",
+  super_terre: "radial-gradient(circle at 35% 35%, #e0b98a, #9a6b45 55%, #3d2a1b)",
+  brulante: "radial-gradient(circle at 35% 35%, #ffb02e, #c8301a 45%, #2e2422 80%)",
+  mini_neptune: "radial-gradient(circle at 35% 35%, #d4fbff, #5ec8d8 55%, #1d5866)",
+  neptune: "radial-gradient(circle at 35% 35%, #9ab8ff, #2a4fc8 55%, #10204f)",
+  geante: "repeating-linear-gradient(0deg, #e8d2b0 0 5px, #b07a4e 5px 9px)",
+  jupiter_chaud: "repeating-linear-gradient(0deg, #ffb066 0 5px, #c4402a 5px 9px)",
+};
+function ficheExo() {
+  const l = donnees?.exo_recentes?.liste || [];
+  ouvrirFiche("Dernières exoplanètes ajoutées", l.length ? l.map((p) => `
+    <div class="item"><div class="planete" style="background:${DEGRADES[p.type] || "#5f6b82"};${p.type === "jupiter_chaud" || p.type === "brulante" ? "box-shadow:0 0 10px #ff7a3d" : ""}"></div>
+    <div><div><b style="color:var(--cyan)">${echap(p.nom)}</b> <span class="gris petit">${echap(p.methode)}${p.distance_al ? " · " + nf.format(p.distance_al) + " années-lumière" : ""}</span></div>
+    <div class="petit">${echap(p.description)}</div>
+    <div class="tres-petit">${p.ajoutee ? "Ajoutée au catalogue le " + new Date(p.ajoutee).toLocaleDateString("fr-FR") : ""}</div></div></div>`).join("") +
+    `<p class="tres-petit">Source : ${echap(donnees.exo_recentes.source || "exoplanet.eu")}. Type et description déduits de la taille, de la masse et de la période.</p>`
+    : `<p class="gris">Liste indisponible pour le moment.</p>`);
+}
+function ficheLancements() {
+  const l = prochainsLancements();
+  ouvrirFiche("Prochains lancements", l.map((x, i) => `
+    <div class="item"><div style="font-size:26px;width:34px;text-align:center">${drapeau(x.pays2) || "🚀"}</div><div>
+    <div><b>${echap(x.fusee_complete || x.fusee)}</b> · <span style="color:var(--cyan)">${echap(x.mission)}</span></div>
+    <div class="petit gris">${echap(x.operateur || "")}${x.operateur ? " · " : ""}${echap(x.lieu_court || x.lieu)}${x.pas_de_tir ? " · " + echap(x.pas_de_tir) : ""}</div>
+    <div class="petit">${dateCourte(x.net)} · ${echap(x.statut_fr || "")}${x.type_mission ? " · " + echap(x.type_mission) : ""}${x.orbite ? " · " + echap(x.orbite) : ""}</div>
+    ${i === 0 && x.description_en ? `<div class="tres-petit" style="margin-top:4px">EN · ${echap(x.description_en)}</div>` : ""}
+    </div></div>`).join("") || `<p class="gris">Aucun lancement connu.</p>`);
+}
+$("compteur").onclick = ficheExo;
+$("lancement").onclick = ficheLancements;
+$("chiffre").onclick = () => $("chiffre").classList.toggle("ouvert");
+
+// ------------------------------------------------------------------ Écran allumé
+let verrou = null;
+$("veille").onclick = async () => {
+  if (verrou) { await verrou.release(); verrou = null; $("veille").textContent = "Garder l'écran allumé"; return; }
+  try {
+    verrou = await navigator.wakeLock.request("screen");
+    $("veille").textContent = "Écran maintenu allumé ✓";
+    verrou.addEventListener("release", () => { if (verrou) { verrou = null; $("veille").textContent = "Garder l'écran allumé"; } });
+  } catch (e) { alert("Ce navigateur ne permet pas de garder l'écran allumé."); }
+};
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState === "visible") {
+    charger(); dessinerLune();
+    if ($("veille").textContent.includes("✓") && !verrou) try { verrou = await navigator.wakeLock.request("screen"); } catch (e) {}
+  }
+});
+
+// ------------------------------------------------------------------ Démarrage
+dessinerLune(); setInterval(dessinerLune, 15 * 60 * 1000);
+charger(); setInterval(charger, 10 * 60 * 1000);
+meteo(); setInterval(meteo, 30 * 60 * 1000);
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
