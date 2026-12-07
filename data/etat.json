@@ -21,24 +21,6 @@
  "source_compteur": "compteur",
  "lancements_cache": [
   {
-   "nom": "Falcon 9 Block 5 | OneWeb 21",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "OneWeb 21",
-   "operateur": "SpaceX",
-   "net": "2026-12-07T15:50:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Télécommunications",
-   "orbite": "Orbite polaire",
-   "description_en": "A batch of 32 satellites for the OneWeb satellite constellation, which is intended to provide global Internet broadband service for individual consumers. The constellation is planned to have around 648 microsatellites (of which 60 are spares), around 150 kg each, operating in Ku-band from low Earth orbit."
-  },
-  {
    "nom": "Long March 4B | Unknown Payload",
    "fusee": "Long March 4B",
    "fusee_complete": "Long March 4B",
@@ -109,6 +91,24 @@
    "type_mission": "Mission gouvernementale",
    "orbite": "Orbite polaire",
    "description_en": "Note: USSF official designation is TBD. A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program. The Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the…"
+  },
+  {
+   "nom": "Long March 12 | SatNet LEO Group TBD?",
+   "fusee": "Long March 12",
+   "fusee_complete": "Long March 12",
+   "mission": "SatNet LEO Group TBD?",
+   "operateur": "China Aerospace Science and Technology Corporation",
+   "net": "2026-12-14T07:25:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Commercial LC-2",
+   "lieu": "Wenchang Space Launch Site, People's Republic of China",
+   "lieu_court": "Wenchang",
+   "pays": "CHN",
+   "pays2": "CN",
+   "type_mission": "Télécommunications",
+   "orbite": "Orbite basse",
+   "description_en": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. The constellation will eventually consists of 13000 satellites."
   }
  ],
  "chiffres_vus": {
@@ -263,7 +263,7 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-07T15:23:12Z"
+  "le": "2026-12-07T16:53:23Z"
  },
  "kp": {
   "actuel": 1.33,
