@@ -54,6 +54,16 @@
   .phases { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; margin-top: 10px; }
   /* Schéma Soleil-Terre-Lune */
   .schema { width: 100%; height: auto; display: block; }
+  .cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 8px 0 12px; }
+  .cal .jsem { text-align: center; font-size: 12px; color: var(--gris, #93a0b8); font-weight: 700; }
+  .cal .jour { background: var(--case2); border-radius: 8px; padding: 3px 2px 4px; text-align: center; font-size: 11px; position: relative; min-height: 52px; }
+  .cal .jour.auj { outline: 2px solid var(--jaune); }
+  .cal .jour canvas { width: 26px; height: 26px; display: block; margin: 16px auto 0; }
+  .cal .ph { position: absolute; top: 2px; right: 4px; color: var(--jaune); font-weight: 700; font-size: 10px; }
+  .cal .num { position: absolute; top: 2px; left: 5px; color: var(--gris, #93a0b8); }
+  .cal .jour.vide { background: none; }
+  .mois-nav { display: flex; align-items: center; gap: 8px; }
+  .mois-nav b { flex: 1; text-align: center; text-transform: capitalize; }
   .curseur { width: 100%; accent-color: var(--jaune); }
   /* Astronautes */
   .station { margin-top: 10px; }
@@ -120,7 +130,7 @@
     <div class="etiquette" style="color:var(--jaune)">Lune</div>
     <div class="lune-ligne">
       <canvas id="lune-dessin" style="width:78px;height:78px"></canvas>
-      <div><div id="lune-nom" style="font-weight:700"></div><div class="gris petit" id="lune-info"></div><div class="tres-petit">Touche pour comprendre pourquoi</div></div>
+      <div><div id="lune-nom" style="font-weight:700"></div><div class="gris petit" id="lune-info"></div><div class="tres-petit">Touche pour le calendrier et l'animation</div></div>
     </div>
     <div class="phases" id="lune-phases"></div>
   </section>
@@ -399,7 +409,8 @@ $("choisir-ville").onclick = choisirVille;
 
 // ------------------------------------------------------------------ Fiches détaillées
 function ouvrirFiche(titre, html) {
-  $("fiche-titre").textContent = titre; $("fiche-corps").innerHTML = html; $("fiche").showModal();
+  $("fiche-titre").textContent = titre; $("fiche-corps").innerHTML = html;
+  if (!$("fiche").open) $("fiche").showModal(); else $("fiche-corps").scrollTop = 0;
 }
 $("fiche-fermer").onclick = () => $("fiche").close();
 const DEGRADES = {
@@ -555,7 +566,7 @@ function ficheLune() {
   ouvrirFiche("Pourquoi cette phase ?", `
     <canvas id="schema" class="schema" style="aspect-ratio:560/300;width:100%"></canvas>
     <input type="range" class="curseur" id="jours" min="0" max="29.5" step="0.05" value="0">
-    <div class="ligne petit"><span id="date-schema" style="flex:1"></span><button class="action" id="rejouer">Revoir l'animation</button></div>
+    <div class="ligne petit"><span id="date-schema" style="flex:1"></span><button class="action" id="rejouer">Revoir l'animation</button><button class="action" id="vers-cal">Calendrier</button></div>
     <p class="petit">Le Soleil éclaire toujours <b>la moitié</b> de la Lune, celle qui lui fait face. Depuis la Terre, on ne voit que
     la moitié tournée vers nous (soulignée en bleu). La part éclairée qu'on aperçoit dépend donc de la place de la Lune sur son orbite :
     entre la Terre et le Soleil, on ne voit que sa face sombre (nouvelle lune) ; de l'autre côté, on voit toute sa face éclairée (pleine lune).</p>
@@ -580,10 +591,46 @@ function ficheLune() {
   };
   curseur.oninput = () => { cancelAnimationFrame(anim); majSchema(+curseur.value); };
   $("rejouer").onclick = jouer;
+  $("vers-cal").onclick = () => { cancelAnimationFrame(anim); ficheCalendrier(0); };
   $("fiche").addEventListener("close", () => cancelAnimationFrame(anim), {once: true});
   majSchema(0); jouer();
 }
-$("lune").onclick = ficheLune;
+// Calendrier lunaire du mois (Lune vers 21 h chaque jour, comme sur l'écran)
+function miniLune(cv, e) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), n = Math.round(26 * dpr);
+  cv.width = cv.height = n;
+  const ctx = cv.getContext("2d"), img = ctx.createImageData(n, n);
+  const se = Math.sin(e * RAD), ce = -Math.cos(e * RAD);
+  corpsTransparent(img, n, n / 2, n / 2, n / 2 - 1, (u, v) => { const a = texLune(u, v) * 255; return [a, a * 0.97, a * 0.9]; },
+                   (u, v, w) => lisse(-0.04, 0.06, u * se + w * ce), 0.1);
+  ctx.putImageData(img, 0, 0);
+}
+function ficheCalendrier(decalage = 0) {
+  const auj = new Date(), d0 = new Date(auj.getFullYear(), auj.getMonth() + decalage, 1);
+  const an = d0.getFullYear(), mo = d0.getMonth(), nbJours = new Date(an, mo + 1, 0).getDate();
+  const debutSem = (d0.getDay() + 6) % 7;  // lundi = 0
+  const sigles = ["NL", "PQ", "PL", "DQ"], nomsP = ["Nouvelle lune", "Premier quartier", "Pleine lune", "Dernier quartier"];
+  const ph = phases(d0.getTime() - 3600e3, 6).filter((p) => new Date(p.t).getMonth() === mo && new Date(p.t).getFullYear() === an);
+  let cases = ["L", "M", "M", "J", "V", "S", "D"].map((j) => `<div class="jsem">${j}</div>`).join("");
+  for (let i = 0; i < debutSem; i++) cases += `<div class="jour vide"></div>`;
+  for (let j = 1; j <= nbJours; j++) {
+    const p = ph.find((x) => new Date(x.t).getDate() === j);
+    const estAuj = decalage === 0 && j === auj.getDate();
+    cases += `<div class="jour${estAuj ? " auj" : ""}"><span class="num">${j}</span>${p ? `<span class="ph">${sigles[p.type]}</span>` : ""}<canvas data-j="${j}"></canvas></div>`;
+  }
+  const titre = d0.toLocaleDateString("fr-FR", {month: "long", year: "numeric"});
+  ouvrirFiche("Calendrier lunaire", `
+    <div class="mois-nav"><button class="action" id="mois-av">‹</button><b>${titre}</b><button class="action" id="mois-ap">›</button></div>
+    <div class="cal">${cases}</div>
+    <div class="phases">${ph.map((p) => `<span>${nomsP[p.type]}</span><span class="gris">${dateCourte(p.t, false)}, vers ${new Date(p.t + 1800e3).getHours()} h</span>`).join("")}</div>
+    <p class="tres-petit">Aspect de la Lune vers 21 h chaque soir.</p>
+    <button class="action" id="pourquoi" style="width:100%;margin-top:6px;border-color:var(--jaune);color:var(--jaune)">▶ Pourquoi cette phase ? (animation)</button>`);
+  document.querySelectorAll(".cal canvas").forEach((cv) => miniLune(cv, elongation(new Date(an, mo, +cv.dataset.j, 21).getTime())));
+  $("mois-av").onclick = () => ficheCalendrier(decalage - 1);
+  $("mois-ap").onclick = () => ficheCalendrier(decalage + 1);
+  $("pourquoi").onclick = ficheLune;
+}
+$("lune").onclick = () => ficheCalendrier(0);
 $("compteur").onclick = ficheExo;
 $("lancement").onclick = ficheLancements;
 $("chiffre").onclick = () => $("chiffre").classList.toggle("ouvert");

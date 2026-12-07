@@ -154,7 +154,42 @@ void ficheAurores(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t m
           24, 452, B12, coul::GRIS_FONCE);
 }
 
-void ficheLune(Canevas& c, const Meteo& m, time_t maintenant) {
+void miniSchemaLune(Canevas& c, time_t maintenant, int image) {
+    const int x0 = MINI_X0, y0 = MINI_Y0, w = MINI_X1 - MINI_X0, h = MINI_Y1 - MINI_Y0;
+    // La Lune part de la nouvelle lune et rejoint sa place du jour
+    const double f = std::min(1.0, static_cast<double>(image) / IMAGES_SCHEMA_LUNE);
+    const double lisse = f < 0.5 ? 2 * f * f : 1 - std::pow(-2 * f + 2, 2) / 2;
+    const double e = elongation(maintenant) * lisse;
+    const double k = (1 - std::cos(e * M_PI / 180)) / 2;
+    c.fillSmoothRoundRect(x0, y0, w, h, 12, C(coul::CASE));
+    c.setClipRect(x0 + 1, y0 + 1, w - 2, h - 2);
+    ciel(c, x0 + 6, y0 + 26, w - 12, h - 32, 26, 23);
+    soleilRealiste(c, x0 - 50, y0 + 116, 84, coul::CASE);
+    c.clearClipRect();
+    etiquette(c, "POURQUOI CETTE PHASE ?", x0 + 14, y0 + 8, B12, coul::JAUNE, 2);
+    texte(c, "touche pour agrandir", x0 + w - 12, y0 + 9, B12, coul::GRIS_FONCE, DROITE);
+    for (int i = 0; i < 3; ++i) {  // rayons du Soleil
+        const int y = y0 + 76 + i * 40;
+        c.drawFastHLine(x0 + 48, y, 34, C(0x6B5A2A));
+        c.fillTriangle(x0 + 82, y - 4, x0 + 82, y + 4, x0 + 88, y, C(0x6B5A2A));
+    }
+    const int cx = x0 + 190, cy = y0 + 116, R = 70, rl = 11;
+    for (int a = 0; a < 360; a += 6) c.drawPixel(cx + R * std::cos(a * M_PI / 180), cy + R * std::sin(a * M_PI / 180), C(0x3A4A68));
+    terreDessus(c, cx, cy, 17, coul::CASE);
+    const int mx = cx - R * std::cos(e * M_PI / 180), my = cy + R * std::sin(e * M_PI / 180);
+    luneRealiste(c, mx, my, rl, -1, 0, 0, 0.06f, coul::CASE);
+    const double vers = std::atan2(cy - my, cx - mx) * 180 / M_PI;
+    const float debutArc = static_cast<float>(std::fmod(vers - 90 + 720, 360));
+    c.fillArc(mx, my, rl + 2, rl + 4, debutArc, debutArc + 180, C(coul::CYAN));
+    // Ce qu'on voit depuis la Terre
+    luneRealiste(c, x0 + 330, cy - 10, 38, std::sin(e * M_PI / 180), 0, -std::cos(e * M_PI / 180), 0.08f, coul::CASE);
+    char b[12];
+    snprintf(b, sizeof b, "%d %%", static_cast<int>(std::lround(k * 100)));
+    texte(c, b, x0 + 330, cy + 36, B15, coul::JAUNE, CENTRE);
+    texte(c, "vue de la Terre", x0 + 330, cy + 58, B12, coul::GRIS, CENTRE);
+}
+
+void ficheLune(Canevas& c, const Meteo& m, time_t maintenant, int image) {
     const int dec = m.decalageUtc;
     struct tm lt = heureLocale(maintenant, dec);
     enTete(c, "LUNE · " + majuscules(std::string(MOIS_LONGS[lt.tm_mon]) + " " + std::to_string(lt.tm_year + 1900)),
@@ -164,30 +199,17 @@ void ficheLune(Canevas& c, const Meteo& m, time_t maintenant) {
     Lune l = calculerLune(maintenant, dec);
     {
         const double el = elongation(maintenant);
-        luneRealiste(c, 150, 160, 74, std::sin(el * M_PI / 180), 0, -std::cos(el * M_PI / 180), 0.07f, coul::FOND);
+        luneRealiste(c, 200, 146, 68, std::sin(el * M_PI / 180), 0, -std::cos(el * M_PI / 180), 0.07f, coul::FOND);
     }
-    texte(c, nomPhase(l), 150, 248, S21, coul::BLANC, CENTRE);
+    texte(c, nomPhase(l), 200, 222, S21, coul::BLANC, CENTRE);
     char b[64];
     snprintf(b, sizeof b, "Éclairée à %d %% · âge %s jours", static_cast<int>(std::lround(l.eclairement * 100)),
              virgule(static_cast<float>(ageLune(maintenant))).c_str());
-    texte(c, b, 150, 276, S16, coul::GRIS, CENTRE);
-    texte(c, "Touche la Lune pour comprendre sa phase", 150, 297, B12, coul::GRIS_FONCE, CENTRE);
-
-    etiquette(c, "PROCHAINES PHASES", 24, 316, B15, coul::JAUNE, 2);
-    texte(c, "calendrier : Lune à 21 h", 300, 317, B12, coul::GRIS_FONCE, DROITE);
-    static const char* const NOMS[4] = {"Nouvelle lune", "Premier quartier", "Pleine lune", "Dernier quartier"};
-    PhaseLune p[6];
-    const int n = phasesPrincipales(maintenant, maintenant + 40L * 86400, p, 6);
-    for (int i = 0; i < std::min(n, 4); ++i) {
-        const int y = 344 + i * 32;
-        const double k = p[i].type == 0 ? 0 : p[i].type == 2 ? 1 : 0.5;
-        lune(c, 36, y + 9, 9, k, p[i].type == 1);
-        texte(c, NOMS[p[i].type], 54, y, S16, coul::BLANC);
-        texte(c, dateHeure(p[i].t, dec), 300, y + 1, S14, coul::GRIS, DROITE);
-    }
+    texte(c, b, 200, 248, S16, coul::GRIS, CENTRE);
+    miniSchemaLune(c, maintenant, image);
 
     // Calendrier du mois (semaines du lundi au dimanche)
-    const int gx = 330, gy = 76, cw = 64;
+    const int gx = 410, gy = 76, cw = 54;
     static const char* const INITIALES[7] = {"L", "M", "M", "J", "V", "S", "D"};
     for (int j = 0; j < 7; ++j) texte(c, INITIALES[j], gx + j * cw + cw / 2, gy, B15, coul::GRIS, CENTRE);
     struct tm premier = lt;
@@ -200,7 +222,7 @@ void ficheLune(Canevas& c, const Meteo& m, time_t maintenant) {
     const int an = lt.tm_year + 1900;
     if (lt.tm_mon == 1 && ((an % 4 == 0 && an % 100 != 0) || an % 400 == 0)) nbJours = 29;
     const int nbLignes = (col0 + nbJours + 6) / 7;
-    const int ch = std::min(64, 380 / nbLignes);
+    const int ch = std::min(60, 380 / nbLignes);
     PhaseLune pm[8];
     const int npm = phasesPrincipales(minuitLocal - dec - 3600, minuitLocal - dec + nbJours * 86400L, pm, 8);
     for (int jour = 1; jour <= nbJours; ++jour) {
@@ -212,7 +234,7 @@ void ficheLune(Canevas& c, const Meteo& m, time_t maintenant) {
         c.fillSmoothRoundRect(x + 2, y + 2, cw - 4, ch - 4, 8, C(aujourdhui ? 0x2A2410 : coul::CASE));
         if (aujourdhui) c.drawRoundRect(x + 2, y + 2, cw - 4, ch - 4, 8, C(coul::JAUNE));
         texte(c, std::to_string(jour), x + 8, y + 6, B12, aujourdhui ? coul::JAUNE : coul::GRIS);
-        lune(c, x + cw / 2 + 4, y + ch / 2 + 6, ch >= 60 ? 15 : 13, lj.eclairement, lj.croissante);
+        lune(c, x + cw / 2 + 3, y + ch / 2 + 6, ch >= 58 ? 14 : 12, lj.eclairement, lj.croissante);
         for (int i = 0; i < npm; ++i) {
             if (heureLocale(pm[i].t, dec).tm_mday == jour && heureLocale(pm[i].t, dec).tm_mon == lt.tm_mon) {
                 static const char* const AB[4] = {"NL", "PQ", "PL", "DQ"};

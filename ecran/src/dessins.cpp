@@ -398,7 +398,7 @@ struct TextureLune {
     int r = 0;
     uint8_t* a = nullptr;
 };
-TextureLune cacheLune[3];
+TextureLune cacheLune[6];
 
 const uint8_t* texture(int r) {
     for (auto& t : cacheLune)
@@ -476,7 +476,7 @@ void terreDessus(Canevas& c, int cx, int cy, int r, uint32_t fond) {
 
 void soleilRealiste(Canevas& c, int cx, int cy, int r, uint32_t fond) {
     for (int i = 10; i >= 1; --i)  // halo
-        c.fillSmoothCircle(cx, cy, r + i * 7, C(melange(fond, 0xFF9A3C, 0.045f * (11 - i))));
+        c.fillSmoothCircle(cx, cy, r + i * r / 19, C(melange(fond, 0xFF9A3C, 0.045f * (11 - i))));
     const int x0 = std::max(-r, -cx), x1 = std::min(r, 799 - cx);
     for (int y = -r; y <= r; ++y)
         for (int x = x0; x <= x1; ++x) {

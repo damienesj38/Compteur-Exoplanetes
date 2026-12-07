@@ -1,7 +1,7 @@
 // Service worker : permet l'installation sur l'écran d'accueil et l'ouverture hors ligne.
 // Les pages et images de l'appli sont gardées en cache ; data.json est toujours redemandé au réseau
 // (la page garde elle-même la dernière copie pour le mode hors ligne).
-const CACHE = "compteur-v1";
+const CACHE = "compteur-v2";
 const COQUILLE = ["./", "index.html", "manifest.webmanifest", "logo.png", "icone-192.png", "icone-512.png"];
 
 self.addEventListener("install", (e) => {

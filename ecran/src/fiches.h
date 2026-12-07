@@ -6,11 +6,15 @@
 #include "rendu.h"
 
 void ficheAurores(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t maintenant, int image);
-void ficheLune(Canevas& c, const Meteo& m, time_t maintenant);
+// Fiche Lune ; image : étape de la petite animation Soleil-Terre-Lune (en bas à gauche)
+void ficheLune(Canevas& c, const Meteo& m, time_t maintenant, int image = 1000);
+// Petite animation Soleil-Terre-Lune de la fiche Lune (zone MINI_*), redessinée seule pendant l'animation
+void miniSchemaLune(Canevas& c, time_t maintenant, int image);
+constexpr int MINI_X0 = 8, MINI_Y0 = 272, MINI_X1 = 398, MINI_Y1 = 476;
 // Schéma Soleil-Terre-Lune expliquant la phase. image : 0 à IMAGES_SCHEMA_LUNE (fin de l'animation).
 constexpr int IMAGES_SCHEMA_LUNE = 28, SCHEMA_Y0 = 64, SCHEMA_Y1 = 330;
 void ficheLuneSchema(Canevas& c, const Meteo& m, time_t maintenant, int image, bool complet = true);
-inline bool toucheLuneDetail(int x, int y) { return x < 300 && y > 64 && y < 300; }
+inline bool toucheLuneDetail(int x, int y) { return x < 402 && y > 64; }
 void ficheLancements(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t maintenant);
 void ficheAstronautes(Canevas& c, const DonneesCompteur& d);
 void ficheExoplanetes(Canevas& c, const DonneesCompteur& d);

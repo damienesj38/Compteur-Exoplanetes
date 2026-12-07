@@ -99,7 +99,7 @@ void dessiner() {
     if (menuReinit) ecranReinitialisation(canevas);
     else if (saisieVille) ecranSaisieVille(canevas, saisie, infoSaisie, couleurInfo);
     else if (etat.reglages) dessinerReglages();
-    else if (etat.vue == 1) ficheLune(canevas, meteo, maintenant);
+    else if (etat.vue == 1) ficheLune(canevas, meteo, maintenant, imageAnim);
     else if (etat.vue == 8) ficheLuneSchema(canevas, meteo, maintenant, imageLune);
     else if (etat.vue == 2) ficheLancements(canevas, donnees, meteo, maintenant);
     else if (etat.vue == 3) ficheAurores(canevas, donnees, meteo, maintenant, imageAnim);
@@ -555,6 +555,7 @@ void gestes() {
     }
     if (etat.vue == 8 && appuiCourt && toucheRetour(xDernier, yDernier)) {  // retour à la fiche Lune
         etat.vue = 1;
+        imageAnim = IMAGES_SCHEMA_LUNE;  // petite animation déjà vue : affichée à sa place du jour
         aRedessiner = true;
         return;
     }
@@ -677,6 +678,12 @@ void loop() {
         ++imageLune;
         ficheLuneSchema(canevas, meteo, maintenant, imageLune, false);
         afficherLignes(SCHEMA_Y0, SCHEMA_Y1);
+    } else if (etat.vue == 1 && imageAnim < IMAGES_SCHEMA_LUNE && !etat.reglages && !menuReinit && !doigtPose && t - tAnim > 110) {
+        // Petite animation Soleil-Terre-Lune de la fiche Lune : seule sa zone est recopiée
+        tAnim = t;
+        ++imageAnim;
+        miniSchemaLune(canevas, maintenant, imageAnim);
+        afficherZone(MINI_X0, MINI_Y0, MINI_X1, MINI_Y1);
     } else if (etat.vue == 3 && !etat.reglages && !menuReinit && !doigtPose && t - tAnim > 250) {
         // Aurore animée : seul le paysage est redessiné et recopié.
         tAnim = t;
