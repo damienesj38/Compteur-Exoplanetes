@@ -1,13 +1,13 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-06T21:53:17Z",
+ "genere_le": "2026-12-07T03:30:43Z",
  "exoplanetes": {
   "total": 8753,
   "libelle": "Objets extrasolaires confirmés",
   "maj_catalogue": "2026-12-06",
   "source": "exoplanet.eu (Observatoire de Paris)",
   "nouvelles_24h": 0,
-  "nouvelles_7j": 14,
+  "nouvelles_7j": 10,
   "nouvelles_30j": null,
   "derniere_variation": {
    "le": "2026-12-05T14:23:34Z",
@@ -71,17 +71,21 @@
    {
     "date": "2026-12-06",
     "total": 8753
+   },
+   {
+    "date": "2026-12-07",
+    "total": 8753
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-06",
-  "id": "centre_galactique",
-  "valeur": "26 000",
-  "unite": "a.-l.",
-  "legende": "Distance du Soleil au centre de la Galaxie",
-  "texte": "Le Soleil est à environ 26 000 années-lumière du centre de la Voie lactée.",
-  "explication": "Le centre de la Voie lactée se trouve dans la direction de la constellation du Sagittaire, bien visible l'été. On ne peut pas le voir en lumière visible, caché derrière d'épais nuages de poussière : il faut l'observer en infrarouge, en rayons X ou en ondes radio."
+  "date": "2026-12-07",
+  "id": "uranus_lunes",
+  "valeur": "29",
+  "unite": "lunes",
+  "legende": "Satellites connus d'Uranus",
+  "texte": "Uranus compte 29 lunes connues.",
+  "explication": "Les lunes d'Uranus portent des noms de personnages de Shakespeare et d'Alexander Pope, comme Titania, Obéron ou Miranda. Miranda possède l'une des plus hautes falaises connues, Verona Rupes, haute d'environ 20 km."
  },
  "lancements": [
   {
@@ -257,7 +261,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 11
+      "jours": 12
      },
      {
       "nom": "Wu Yi",
@@ -265,18 +269,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 11
+      "jours": 12
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-06T21:53:17Z",
+  "le": "2026-12-07T03:30:43Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 2.67,
-  "le": "2026-12-06T21:00:00Z",
+  "actuel": 2.33,
+  "le": "2026-12-07T03:00:00Z",
   "max_24h": 2.67
  },
  "youtube": {
@@ -287,7 +291,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 157,
+    "vues": 186,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -295,7 +299,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 409,
+    "vues": 410,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -335,7 +339,7 @@
     "id": "-A9fYTqsLZc",
     "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
     "date": "2025-11-25",
-    "vues": 724,
+    "vues": 725,
     "court": false,
     "miniature": "miniatures/-A9fYTqsLZc.jpg"
    },
@@ -343,7 +347,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3180,
+    "vues": 3183,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
