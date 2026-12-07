@@ -35,6 +35,8 @@ void phase(time_t utc, double& eclairement, bool& croissante) {
     croissante = D < 180.0;
 }
 
+}  // namespace
+
 // Élongation Lune-Soleil en longitude (degrés, 0 = nouvelle lune, 180 = pleine lune).
 // Longitude de la Lune : principaux termes de Meeus (table 47.A) ; Soleil : Meeus chap. 25.
 // Précision de l'ordre de quelques minutes sur l'heure des phases.
@@ -67,7 +69,6 @@ long jourLocal(time_t utc, int decalage) {
     return static_cast<long>(std::floor((utc + decalage) / 86400.0));
 }
 
-}  // namespace
 
 struct tm heureLocale(time_t utc, int decalageUtc) {
     time_t t = utc + decalageUtc;

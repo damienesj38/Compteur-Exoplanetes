@@ -14,7 +14,7 @@
     ]
   },
   "firmware": {
-    "version": "1.4.5",
+    "version": "1.5.1",
     "url": "https://damienesj38.github.io/Compteur-Exoplanetes/firmware/compteur-{rev}.bin"
   },
   "youtube": {
@@ -28,17 +28,17 @@
     "retirer": [
       {
         "nom": "Muhammad Zeeshan Ali",
-        "jusqu_au": "2026-12-14",
+        "jusqu_au": "2027-06-01",
         "raison": "Retour sur Terre avec Shenzhou 23 le 29/11/2026"
       },
       {
         "nom": "Zhang Zhiyuan",
-        "jusqu_au": "2026-12-14",
+        "jusqu_au": "2027-06-01",
         "raison": "Retour sur Terre avec Shenzhou 23 le 29/11/2026"
       },
       {
         "nom": "Lai Ka-ying",
-        "jusqu_au": "2026-12-14",
+        "jusqu_au": "2027-06-01",
         "raison": "Retour sur Terre avec Shenzhou 23 le 29/11/2026"
       }
     ]

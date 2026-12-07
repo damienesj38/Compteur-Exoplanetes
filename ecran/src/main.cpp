@@ -41,6 +41,7 @@ EtatEcran etat;
 PrefsUtilisateur pu;
 int affichageAuDemarrage = 0;
 int imageAnim = 0;
+int imageLune = 0;  // animation du schéma de la phase de la Lune
 // Saisie de la ville au clavier
 bool saisieVille = false;
 std::string saisie, infoSaisie;
@@ -99,6 +100,7 @@ void dessiner() {
     else if (saisieVille) ecranSaisieVille(canevas, saisie, infoSaisie, couleurInfo);
     else if (etat.reglages) dessinerReglages();
     else if (etat.vue == 1) ficheLune(canevas, meteo, maintenant);
+    else if (etat.vue == 8) ficheLuneSchema(canevas, meteo, maintenant, imageLune);
     else if (etat.vue == 2) ficheLancements(canevas, donnees, meteo, maintenant);
     else if (etat.vue == 3) ficheAurores(canevas, donnees, meteo, maintenant, imageAnim);
     else if (etat.vue == 4) ficheAstronautes(canevas, donnees);
@@ -540,6 +542,22 @@ void gestes() {
         aRedessiner = true;
         return;
     }
+    if (etat.vue == 1 && appuiCourt && toucheLuneDetail(xDernier, yDernier)) {  // « pourquoi cette phase ? »
+        etat.vue = 8;
+        imageLune = 0;
+        aRedessiner = true;
+        return;
+    }
+    if (etat.vue == 8 && appuiCourt && !toucheRetour(xDernier, yDernier)) {  // rejouer l'animation
+        imageLune = 0;
+        aRedessiner = true;
+        return;
+    }
+    if (etat.vue == 8 && appuiCourt && toucheRetour(xDernier, yDernier)) {  // retour à la fiche Lune
+        etat.vue = 1;
+        aRedessiner = true;
+        return;
+    }
     if (etat.vue != 0) {  // fiche ouverte : « Retour » ou un balayage la referme
         if ((appuiCourt && toucheRetour(xDernier, yDernier)) || (abs(dx) > 90 && abs(dx) > abs(dy))) {
             etat.vue = 0;
@@ -653,6 +671,12 @@ void loop() {
             blocLancement(canevas, donnees, meteo, maintenant);
             afficherZone(ZONE_LANCEMENT_X0, ZONE_LANCEMENT_Y0, ZONE_LANCEMENT_X1, ZONE_LANCEMENT_Y1);
         }
+    } else if (etat.vue == 8 && imageLune < IMAGES_SCHEMA_LUNE && !doigtPose && t - tAnim > 110) {
+        // Schéma de la Lune : seule la zone du dessin est recopiée
+        tAnim = t;
+        ++imageLune;
+        ficheLuneSchema(canevas, meteo, maintenant, imageLune, false);
+        afficherLignes(SCHEMA_Y0, SCHEMA_Y1);
     } else if (etat.vue == 3 && !etat.reglages && !menuReinit && !doigtPose && t - tAnim > 250) {
         // Aurore animée : seul le paysage est redessiné et recopié.
         tAnim = t;

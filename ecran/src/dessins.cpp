@@ -340,3 +340,151 @@ void planeteType(Canevas& c, int cx, int cy, int r, const std::string& t, uint32
         t != "super_terre" && t != "brulante")
         texte(c, "?", cx, cy - 7, B12, 0xFFFFFF, CENTRE);
 }
+
+// ------------------------------------------------------------------ Rendus réalistes (schéma de la Lune)
+
+namespace {
+float hasard(float x, float y) {  // en double : même résultat que la version web
+    const double n = std::sin(static_cast<double>(x) * 127.1 + static_cast<double>(y) * 311.7) * 43758.5453;
+    return static_cast<float>(n - std::floor(n));
+}
+float bruitLisse(float x, float y) {
+    const float xi = std::floor(x), yi = std::floor(y), xf = x - xi, yf = y - yi;
+    const float u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+    const float a = hasard(xi, yi), b = hasard(xi + 1, yi), c = hasard(xi, yi + 1), d = hasard(xi + 1, yi + 1);
+    return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+float fbm(float x, float y, int oct = 4) {
+    float s = 0, amp = 0.5f, f = 1;
+    for (int i = 0; i < oct; ++i) {
+        s += amp * bruitLisse(x * f, y * f);
+        f *= 2.03f;
+        amp *= 0.5f;
+    }
+    return s;
+}
+float lisse(float a, float b, float x) {
+    const float t = std::max(0.0f, std::min(1.0f, (x - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+}
+
+// Mers lunaires : taches gaussiennes qui se fondent (est à droite, sud en bas), comme dans la version web
+const float MERS[][4] = {{-0.60f, 0.02f, 0.34f, 1}, {-0.35f, -0.38f, 0.27f, 1}, {-0.62f, -0.42f, 0.18f, 0.7f},
+                         {-0.22f, 0.40f, 0.18f, 0.9f}, {-0.48f, 0.42f, 0.12f, 0.8f}, {0.15f, -0.38f, 0.17f, 1},
+                         {0.34f, -0.05f, 0.22f, 1}, {0.55f, 0.18f, 0.15f, 0.9f}, {0.33f, 0.30f, 0.10f, 0.8f},
+                         {0.70f, -0.30f, 0.11f, 1.1f}, {0.02f, -0.12f, 0.10f, 0.7f}, {-0.05f, -0.70f, 0.30f, 0.45f}};
+const float CRATERES[][3] = {{-0.15f, 0.72f, 0.05f}, {-0.32f, -0.10f, 0.045f}, {0.62f, 0.50f, 0.05f}};
+
+float albedoLune(float u, float v) {
+    float a = 0.70f + 0.16f * (fbm(u * 6 + 11, v * 6 + 4) - 0.5f);
+    float champ = 0;
+    for (const auto& m : MERS) {
+        const float dx = (u - m[0]) / m[2], dy = (v - m[1]) / (m[2] * 0.9f);
+        champ += m[3] * std::exp(-(dx * dx + dy * dy));
+    }
+    const float mer = lisse(0.42f, 0.72f, champ + 0.45f * (fbm(u * 4 + 3, v * 4 + 7) - 0.5f));
+    a = a + 0.06f - 0.30f * mer * (0.85f + 0.3f * fbm(u * 9, v * 9));
+    for (const auto& k : CRATERES) {
+        const float d = std::hypot(u - k[0], v - k[1]) / k[2];
+        if (d < 1.3f) a += d < 0.8f ? -0.03f : 0.05f * (1 - std::fabs(d - 1) / 0.3f);
+    }
+    const float t = std::hypot(u + 0.15f, v - 0.72f);  // rayons de Tycho
+    if (t < 0.45f) a += 0.10f * (1 - t / 0.45f) * (1 - t / 0.45f);
+    return std::max(0.18f, std::min(1.0f, a));
+}
+
+// Texture de la Lune gardée en mémoire pour un rayon donné (octets 0-255, hors disque = 0)
+struct TextureLune {
+    int r = 0;
+    uint8_t* a = nullptr;
+};
+TextureLune cacheLune[3];
+
+const uint8_t* texture(int r) {
+    for (auto& t : cacheLune)
+        if (t.r == r && t.a) return t.a;
+    TextureLune* libre = &cacheLune[0];
+    for (auto& t : cacheLune)
+        if (!t.a) { libre = &t; break; }
+    delete[] libre->a;
+    const int n = 2 * r + 1;
+    libre->a = new uint8_t[n * n];
+    libre->r = r;
+    for (int y = -r; y <= r; ++y)
+        for (int x = -r; x <= r; ++x)
+            libre->a[(y + r) * n + (x + r)] = static_cast<uint8_t>(255 * albedoLune(static_cast<float>(x) / r, static_cast<float>(y) / r));
+    return libre->a;
+}
+
+uint32_t rvb(float r, float g, float b) {
+    auto o = [](float x) { return static_cast<uint32_t>(std::max(0.0f, std::min(255.0f, x))); };
+    return (o(r) << 16) | (o(g) << 8) | o(b);
+}
+}  // namespace
+
+void luneRealiste(Canevas& c, int cx, int cy, int r, float lx, float ly, float lz, float ambiant, uint32_t fond) {
+    const uint8_t* tex = texture(r);
+    const int n = 2 * r + 1;
+    for (int y = -r; y <= r; ++y)
+        for (int x = -r; x <= r; ++x) {
+            const float u = static_cast<float>(x) / r, v = static_cast<float>(y) / r, d2 = u * u + v * v;
+            if (d2 > 1) continue;
+            const float w = std::sqrt(1 - d2);
+            const float e = std::max(ambiant, lisse(-0.04f, 0.06f, u * lx + v * ly + w * lz));
+            const float a = tex[(y + r) * n + (x + r)] * e;
+            uint32_t px = rvb(a, a * 0.97f, a * 0.9f);
+            const float bord = (1 - std::sqrt(d2)) * r;
+            if (bord < 1) px = melange(fond, px, bord);
+            c.drawPixel(cx + x, cy + y, C(px));
+        }
+}
+
+void terreDessus(Canevas& c, int cx, int cy, int r, uint32_t fond) {
+    // Image de la Terre calculée une fois (elle ne change pas pendant l'animation)
+    static uint32_t* image = nullptr;
+    static int rImage = 0;
+    const int n = 2 * r + 1;
+    if (image && rImage == r) {
+        for (int y = 0; y < n; ++y)
+            for (int x = 0; x < n; ++x)
+                if (image[y * n + x] != 0xFF000000u) c.drawPixel(cx - r + x, cy - r + y, C(image[y * n + x]));
+        return;
+    }
+    delete[] image;
+    image = new uint32_t[n * n];
+    rImage = r;
+    for (int i = 0; i < n * n; ++i) image[i] = 0xFF000000u;  // hors du disque
+    for (int y = -r; y <= r; ++y)
+        for (int x = -r; x <= r; ++x) {
+            const float u = static_cast<float>(x) / r, v = static_cast<float>(y) / r, d2 = u * u + v * v;
+            if (d2 > 1) continue;
+            const float rr = std::sqrt(d2);
+            const float sol = fbm(u * 2.6f + 5, v * 2.6f + 9, 5) + 0.18f * std::cos(rr * 3);
+            float R = 24, G = 78, B = 168 + 30 * (1 - rr);
+            if (sol > 0.62f) { if (sol > 0.74f) { R = 138; G = 120; B = 82; } else { R = 58; G = 128; B = 66; } }
+            if (rr < 0.2f + 0.08f * fbm(u * 8, v * 8)) { R = 236; G = 242; B = 250; }  // banquise
+            const float nuage = 0.85f * lisse(0.55f, 0.75f, fbm(u * 4 + 30, v * 4 + 2));
+            R = R * (1 - nuage) + 240 * nuage; G = G * (1 - nuage) + 240 * nuage; B = B * (1 - nuage) + 240 * nuage;
+            const float e = std::max(0.05f, lisse(-0.08f, 0.12f, -u));  // Soleil à gauche
+            uint32_t px = rvb(R * e, G * e, B * e);
+            const float bord = (1 - rr) * r;
+            if (bord < 1) px = melange(fond, px, bord);
+            image[(y + r) * n + (x + r)] = px;
+        }
+    terreDessus(c, cx, cy, r, fond);
+}
+
+void soleilRealiste(Canevas& c, int cx, int cy, int r, uint32_t fond) {
+    for (int i = 10; i >= 1; --i)  // halo
+        c.fillSmoothCircle(cx, cy, r + i * 7, C(melange(fond, 0xFF9A3C, 0.045f * (11 - i))));
+    const int x0 = std::max(-r, -cx), x1 = std::min(r, 799 - cx);
+    for (int y = -r; y <= r; ++y)
+        for (int x = x0; x <= x1; ++x) {
+            const float u = static_cast<float>(x) / r, v = static_cast<float>(y) / r, d2 = u * u + v * v;
+            if (d2 > 1) continue;
+            const float m = 0.6f + 0.4f * std::sqrt(1 - d2);  // assombrissement centre-bord
+            const float g = 0.94f + 0.10f * (fbm(u * 18, v * 18, 3) - 0.5f);
+            const float t = (std::hypot(u - 0.82f, v + 0.25f) < 0.025f || std::hypot(u - 0.86f, v - 0.3f) < 0.018f) ? 0.5f : 1;
+            c.drawPixel(cx + x, cy + y, C(rvb(255 * m * g * t, 205 * m * m * g * t, 90 * m * m * g * t)));
+        }
+}

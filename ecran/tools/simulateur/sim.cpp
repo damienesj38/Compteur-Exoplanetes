@@ -163,6 +163,10 @@ int main() {
 
     EtatEcran e;
     e.wifiOk = true;
+    for (int i : {0, 14, 28}) {
+        ficheLuneSchema(c, m, maintenant, i);
+        enregistrer(c, ("lune_schema_" + std::to_string(i)).c_str());
+    }
     ficheLune(c, m, maintenant);
     enregistrer(c, "fiche_lune");
     ficheLancements(c, d, m, maintenant);

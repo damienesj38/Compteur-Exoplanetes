@@ -21,6 +21,7 @@ struct PhaseLune {
 };
 int phasesPrincipales(time_t debut, time_t fin, PhaseLune* sortie, int max);
 double ageLune(time_t utc);  // jours depuis la dernière nouvelle lune
+double elongation(time_t utc);  // angle Lune-Soleil vu de la Terre, en degrés (0 = nouvelle lune)
 std::string nomPhase(const Lune& l);
 
 // Date/heure locale décomposée (sans dépendre du fuseau du système).

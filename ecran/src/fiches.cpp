@@ -162,12 +162,16 @@ void ficheLune(Canevas& c, const Meteo& m, time_t maintenant) {
 
     // La Lune ce soir
     Lune l = calculerLune(maintenant, dec);
-    lune(c, 150, 160, 74, l.eclairement, l.croissante);
+    {
+        const double el = elongation(maintenant);
+        luneRealiste(c, 150, 160, 74, std::sin(el * M_PI / 180), 0, -std::cos(el * M_PI / 180), 0.07f, coul::FOND);
+    }
     texte(c, nomPhase(l), 150, 248, S21, coul::BLANC, CENTRE);
     char b[64];
     snprintf(b, sizeof b, "Éclairée à %d %% · âge %s jours", static_cast<int>(std::lround(l.eclairement * 100)),
              virgule(static_cast<float>(ageLune(maintenant))).c_str());
     texte(c, b, 150, 276, S16, coul::GRIS, CENTRE);
+    texte(c, "Touche la Lune pour comprendre sa phase", 150, 297, B12, coul::GRIS_FONCE, CENTRE);
 
     etiquette(c, "PROCHAINES PHASES", 24, 316, B15, coul::JAUNE, 2);
     texte(c, "calendrier : Lune à 21 h", 300, 317, B12, coul::GRIS_FONCE, DROITE);
@@ -434,5 +438,71 @@ void ficheYoutube(Canevas& c, const DonneesCompteur& d) {
         char b[64];
         snprintf(b, sizeof b, "Miniatures : %d/%d chargées%s", ok, std::min(d.nbVideos, 9), echecs ? " (nouvel essai)" : "");
         texte(c, b, 695, 452, B12, coul::GRIS_FONCE, CENTRE);
+    }
+}
+
+// ------------------------------------------------------------------ Pourquoi cette phase ?
+
+namespace {
+// Lune vue du dessus : la moitié tournée vers le Soleil (à gauche) est éclairée.
+void luneDessus(Canevas& c, int x, int y, int r) {
+    c.fillSmoothCircle(x, y, r, C(0x1F2638));
+    c.fillArc(x, y, 0, r, 90, 270, C(0xF2EAD2));
+}
+}  // namespace
+
+void ficheLuneSchema(Canevas& c, const Meteo& m, time_t maintenant, int image, bool complet) {
+    const double eNow = elongation(maintenant);
+    // Animation : la Lune part de la dernière nouvelle lune et rejoint sa place du jour
+    const double f = std::min(1.0, static_cast<double>(image) / IMAGES_SCHEMA_LUNE);
+    const double lisse = f < 0.5 ? 2 * f * f : 1 - std::pow(-2 * f + 2, 2) / 2;
+    const double e = eNow * lisse;
+    const double k = (1 - std::cos(e * M_PI / 180)) / 2;
+
+    if (complet) {  // cadre, texte, ciel étoilé et Soleil : dessinés une fois
+        enTete(c, "POURQUOI CETTE PHASE ?", coul::JAUNE);
+        ciel(c, 0, SCHEMA_Y0 + 4, 150, SCHEMA_Y1 - SCHEMA_Y0 - 8, 12, 11);
+        c.setClipRect(0, SCHEMA_Y0 + 1, 150, SCHEMA_Y1 - SCHEMA_Y0 - 1);  // le halo ne déborde pas sur le titre
+        soleilRealiste(c, -70, 197, 135, coul::FOND);
+        c.clearClipRect();
+        texte(c, "Soleil", 8, 306, B12, 0xFFD36B);
+        texteMultiligne(c, "Le Soleil éclaire toujours la moitié de la Lune qui lui fait face. Depuis la Terre, on ne "
+                           "voit que la moitié tournée vers nous (arc bleu) : la part éclairée qu'on aperçoit dépend de la "
+                           "place de la Lune sur son orbite.", 24, 340, 752, S17, coul::BLANC, 22, 4);
+        texte(c, "Vue au-dessus du pôle Nord. En réalité, le Soleil est environ 400 fois plus loin que la Lune. Touche pour rejouer.",
+              24, 452, B12, coul::GRIS_FONCE);
+    }
+    // Zone animée (à droite du Soleil)
+    c.fillRect(150, SCHEMA_Y0 + 1, 650, SCHEMA_Y1 - SCHEMA_Y0 - 1, C(coul::FOND));
+    ciel(c, 150, SCHEMA_Y0 + 4, 650, SCHEMA_Y1 - SCHEMA_Y0 - 8, 45, 23);  // étoiles fixes (même graine)
+    for (int i = 0; i < 5; ++i) {  // rayons du Soleil
+        const int y = 104 + i * 46;
+        c.drawFastHLine(150, y, 46, C(0x6B5A2A));
+        c.fillTriangle(196, y - 4, 196, y + 4, 203, y, C(0x6B5A2A));
+    }
+    const int cx = 330, cy = 197, R = 108, rl = 17;
+    for (int a = 0; a < 360; a += 4) c.drawPixel(cx + R * std::cos(a * M_PI / 180), cy + R * std::sin(a * M_PI / 180), C(0x3A4A68));
+    terreDessus(c, cx, cy, 27, coul::FOND);
+    texte(c, "Terre", cx, cy + 32, B12, coul::GRIS, CENTRE);
+    // Lune sur son orbite (sens inverse des aiguilles d'une montre, Soleil à gauche)
+    const int mx = cx - R * std::cos(e * M_PI / 180), my = cy + R * std::sin(e * M_PI / 180);
+    for (int i = 0; i < 20; i += 2)
+        c.drawLine(cx + (mx - cx) * i / 20, cy + (my - cy) * i / 20, cx + (mx - cx) * (i + 1) / 20,
+                   cy + (my - cy) * (i + 1) / 20, C(0x2E5A70));
+    luneRealiste(c, mx, my, rl, -1, 0, 0, 0.05f, coul::FOND);  // vue du dessus : éclairée par la gauche
+    const double vers = std::atan2(cy - my, cx - mx) * 180 / M_PI;  // direction Lune -> Terre
+    const float debutArc = static_cast<float>(std::fmod(vers - 90 + 720, 360));
+    c.fillArc(mx, my, rl + 3, rl + 6, debutArc, debutArc + 180, C(coul::CYAN));
+    texte(c, "Lune", mx, my - rl - 24, B12, 0xF2EAD2, CENTRE);
+    // Ce qu'on voit depuis la Terre
+    const float se = std::sin(e * M_PI / 180), ce = -std::cos(e * M_PI / 180);
+    luneRealiste(c, 650, 160, 62, se, 0, ce, 0.07f, coul::FOND);
+    texte(c, "Vue depuis la Terre", 650, 236, S16, coul::BLANC, CENTRE);
+    char b[16];
+    snprintf(b, sizeof b, "%d %%", static_cast<int>(std::lround(k * 100)));
+    texte(c, b, 650, 262, B24, coul::JAUNE, CENTRE);
+    if (f >= 1) {
+        const Lune l = calculerLune(maintenant, m.decalageUtc);
+        texte(c, "aujourd'hui · " + nomPhase(l), 650, 296, S14, coul::GRIS, CENTRE);
     }
 }

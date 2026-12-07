@@ -52,6 +52,9 @@
   /* Lune */
   .lune-ligne { display: flex; gap: 16px; align-items: center; }
   .phases { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; margin-top: 10px; }
+  /* Schéma Soleil-Terre-Lune */
+  .schema { width: 100%; height: auto; display: block; }
+  .curseur { width: 100%; accent-color: var(--jaune); }
   /* Astronautes */
   .station { margin-top: 10px; }
   .station h3 { margin: 0 0 4px; font-size: 14px; color: var(--cyan); font-weight: 700; }
@@ -113,11 +116,11 @@
     <div id="meteo"><button class="action" id="choisir-ville">Choisir ma ville</button></div>
   </section>
 
-  <section class="case" id="lune">
+  <section class="case cliquable" id="lune">
     <div class="etiquette" style="color:var(--jaune)">Lune</div>
     <div class="lune-ligne">
-      <svg id="lune-dessin" width="78" height="78" viewBox="-40 -40 80 80"></svg>
-      <div><div id="lune-nom" style="font-weight:700"></div><div class="gris petit" id="lune-info"></div></div>
+      <canvas id="lune-dessin" style="width:78px;height:78px"></canvas>
+      <div><div id="lune-nom" style="font-weight:700"></div><div class="gris petit" id="lune-info"></div><div class="tres-petit">Touche pour comprendre pourquoi</div></div>
     </div>
     <div class="phases" id="lune-phases"></div>
   </section>
@@ -320,11 +323,15 @@ function dessinerLune() {
             : e < 90 ? noms[1] : e < 180 ? noms[3] : e < 270 ? noms[5] : noms[7];
   $("lune-nom").textContent = nom;
   $("lune-info").textContent = `Éclairée à ${Math.round(k * 100)} %`;
-  // Partie éclairée : demi-disque + ellipse dont la largeur dépend de la phase
-  const r = 34, rx = Math.abs(1 - 2 * k) * r, cote = croissante ? 1 : 0;
-  const bord = k < 0.5 ? 0 : 1;
-  const chemin = `M0,${-r} A${r},${r} 0 0 ${cote} 0,${r} A${rx},${r} 0 0 ${cote ^ (bord ? 0 : 1)} 0,${-r}Z`;
-  $("lune-dessin").innerHTML = `<circle r="${r}" fill="#1f2638"/><path d="${chemin}" fill="#f2ead2"/>`;
+  // Lune réaliste éclairée selon la phase (même rendu que le schéma)
+  const cv = $("lune-dessin"), dpr = Math.min(2, window.devicePixelRatio || 1), n = Math.round(78 * dpr);
+  cv.width = cv.height = n;
+  const ctx = cv.getContext("2d"), img = ctx.createImageData(n, n);
+  for (let p = 3; p < img.data.length; p += 4) img.data[p] = 0;  // fond transparent
+  const se = Math.sin(e * RAD), ce = -Math.cos(e * RAD);
+  corpsTransparent(img, n, n / 2, n / 2, n / 2 - 1, (u, v) => { const a = texLune(u, v) * 255; return [a, a * 0.97, a * 0.9]; },
+                   (u, v, w) => lisse(-0.04, 0.06, u * se + w * ce), 0.07);
+  ctx.putImageData(img, 0, 0);
   const nomsP = ["Nouvelle lune", "Premier quartier", "Pleine lune", "Dernier quartier"];
   $("lune-phases").innerHTML = phases(now, 4).map((p) =>
     `<span>${nomsP[p.type]}</span><span class="gris">${dateCourte(p.t, false)}, vers ${new Date(p.t + 1800e3).getHours()} h</span>`).join("");
@@ -424,6 +431,159 @@ function ficheLancements() {
     ${i === 0 && x.description_en ? `<div class="tres-petit" style="margin-top:4px">EN · ${echap(x.description_en)}</div>` : ""}
     </div></div>`).join("") || `<p class="gris">Aucun lancement connu.</p>`);
 }
+// ------------------------------------------------------------------ Pourquoi la Lune est éclairée à X %
+// Rendu réaliste au pixel près (Lune avec mers et cratères, Terre avec continents, Soleil) sur un canvas.
+const MERS = [  // taches gaussiennes qui se fondent en mers (face visible, est à droite, sud en bas) : u, v, rayon, poids
+  [-0.60, 0.02, 0.34, 1], [-0.35, -0.38, 0.27, 1], [-0.62, -0.42, 0.18, 0.7], [-0.22, 0.40, 0.18, 0.9],
+  [-0.48, 0.42, 0.12, 0.8], [0.15, -0.38, 0.17, 1], [0.34, -0.05, 0.22, 1], [0.55, 0.18, 0.15, 0.9],
+  [0.33, 0.30, 0.10, 0.8], [0.70, -0.30, 0.11, 1.1], [0.02, -0.12, 0.10, 0.7], [-0.05, -0.70, 0.30, 0.45]];
+const CRATERES = [[-0.15, 0.72, 0.05], [-0.32, -0.10, 0.045], [0.62, 0.50, 0.05]];
+// Bruit de valeur lissé et fractal (fbm), pour des textures naturelles sans motif répétitif
+function bruit(x, y) { const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return n - Math.floor(n); }
+function bruitLisse(x, y) {
+  const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+  const a = bruit(xi, yi), b = bruit(xi + 1, yi), c = bruit(xi, yi + 1), d = bruit(xi + 1, yi + 1);
+  return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+}
+function fbm(x, y, oct = 4) { let s = 0, amp = 0.5, f = 1; for (let i = 0; i < oct; i++) { s += amp * bruitLisse(x * f, y * f); f *= 2.03; amp *= 0.5; } return s; }
+function texLune(u, v) {
+  // Hautes terres claires, mers sombres aux bords irréguliers, cratères discrets, rayons de Tycho
+  let a = 0.70 + 0.16 * (fbm(u * 6 + 11, v * 6 + 4) - 0.5);
+  let champ = 0;
+  for (const [mu, mv, mr, f] of MERS) {
+    const dx = (u - mu) / mr, dy = (v - mv) / (mr * 0.9);
+    champ += f * Math.exp(-(dx * dx + dy * dy));
+  }
+  const mer = lisse(0.42, 0.72, champ + 0.45 * (fbm(u * 4 + 3, v * 4 + 7) - 0.5));
+  a = a + 0.06 - 0.30 * mer * (0.85 + 0.3 * fbm(u * 9, v * 9));
+  for (const [cu, cv, cr] of CRATERES) {
+    const d = Math.hypot(u - cu, v - cv) / cr;
+    if (d < 1.3) a += d < 0.8 ? -0.03 : 0.05 * (1 - Math.abs(d - 1) / 0.3);
+  }
+  const t = Math.hypot(u + 0.15, v - 0.72);
+  if (t < 0.45) a += 0.10 * Math.pow(1 - t / 0.45, 2);
+  return Math.max(0.18, Math.min(1, a));
+}
+function texTerre(u, v) {
+  // Terre vue au-dessus du pôle Nord : banquise, continents autour, océans, nuages diffus
+  const r = Math.hypot(u, v);
+  const terre = fbm(u * 2.6 + 5, v * 2.6 + 9, 5) + 0.18 * (r < 0.95 ? Math.cos(r * 3) : 0);
+  let c = terre > 0.62 ? (terre > 0.74 ? [138, 120, 82] : [58, 128, 66]) : [24, 78, 168 + 30 * (1 - r)];
+  if (r < 0.2 + 0.08 * fbm(u * 8, v * 8)) c = [236, 242, 250];
+  const n = fbm(u * 4 + 30, v * 4 + 2, 4);
+  const nuage = lisse(0.55, 0.75, n);
+  return c.map((x) => x * (1 - nuage * 0.85) + 240 * nuage * 0.85);
+}
+function corps(img, l, cx, cy, r, tex, lumiere, ambiant = 0.04) {
+  // lumiere(u, v, w) : éclairement 0..1 du point de la sphère de normale (u, v, w)
+  for (let y = Math.max(0, Math.floor(cy - r)); y <= Math.min(img.height - 1, Math.ceil(cy + r)); y++)
+    for (let x = Math.max(0, Math.floor(cx - r)); x <= Math.min(l - 1, Math.ceil(cx + r)); x++) {
+      const u = (x - cx) / r, v = (y - cy) / r, d2 = u * u + v * v;
+      if (d2 > 1) continue;
+      const w = Math.sqrt(1 - d2), e = Math.max(ambiant, lumiere(u, v, w));
+      const c = tex(u, v), bord = Math.min(1, (1 - Math.sqrt(d2)) * r);  // bord adouci
+      const i = (y * l + x) * 4, k = Math.min(1, bord);
+      for (let j = 0; j < 3; j++) img.data[i + j] = img.data[i + j] * (1 - k) + Math.min(255, c[j] * e) * k;
+    }
+}
+function corpsTransparent(img, l, cx, cy, r, tex, lumiere, ambiant) {
+  // Variante de corps() pour un fond transparent : écrit aussi l'opacité
+  for (let y = 0; y < img.height; y++) for (let x = 0; x < l; x++) {
+    const u = (x - cx) / r, v = (y - cy) / r, d2 = u * u + v * v;
+    if (d2 > 1) continue;
+    const w = Math.sqrt(1 - d2), e = Math.max(ambiant, lumiere(u, v, w)), c = tex(u, v), i = (y * l + x) * 4;
+    for (let j = 0; j < 3; j++) img.data[i + j] = Math.min(255, c[j] * e);
+    img.data[i + 3] = 255 * Math.min(1, (1 - Math.sqrt(d2)) * r);
+  }
+}
+const lisse = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+let fondSchema = null;
+function dessinerSchema(cv, e) {
+  const L = 560, H = 300, dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = L * dpr; cv.height = H * dpr;
+  const ctx = cv.getContext("2d"); ctx.scale(dpr, dpr);
+  // Fond étoilé et Soleil (préparés une seule fois)
+  if (!fondSchema) {
+    fondSchema = document.createElement("canvas"); fondSchema.width = L; fondSchema.height = H;
+    const f = fondSchema.getContext("2d");
+    f.fillStyle = "#070b16"; f.fillRect(0, 0, L, H);
+    for (let i = 0; i < 90; i++) { f.fillStyle = `rgba(255,255,255,${0.15 + 0.5 * Math.abs(bruit(i, 3))})`; f.fillRect(Math.abs(bruit(i, 1)) * L, Math.abs(bruit(i, 2)) * H, 1.2, 1.2); }
+    const g = f.createRadialGradient(-70, 150, 120, -70, 150, 210);
+    g.addColorStop(0, "rgba(255,170,60,.45)"); g.addColorStop(1, "rgba(255,140,40,0)");
+    f.fillStyle = g; f.fillRect(0, 0, 200, H);
+    const img = f.getImageData(0, 0, L, H);
+    corps(img, L, -70, 150, 135, (u, v) => {
+      const assomb = 0.6 + 0.4 * Math.sqrt(Math.max(0, 1 - u * u - v * v));  // assombrissement centre-bord
+      const gr = 0.94 + 0.10 * (fbm(u * 18, v * 18, 3) - 0.5);
+      const tache = Math.hypot(u - 0.82, v + 0.25) < 0.025 || Math.hypot(u - 0.86, v - 0.3) < 0.018 ? 0.5 : 1;
+      return [255 * assomb * gr * tache, 205 * assomb * assomb * gr * tache, 90 * assomb * assomb * gr * tache];
+    }, () => 1, 1);
+    f.putImageData(img, 0, 0);
+    f.fillStyle = "#ffd36b"; f.font = "13px system-ui"; f.fillText("Soleil", 10, 290);
+    f.strokeStyle = "rgba(255,211,107,.35)"; f.fillStyle = "rgba(255,211,107,.35)"; f.lineWidth = 2;
+    for (let y = 40; y <= 260; y += 44) { f.beginPath(); f.moveTo(80, y); f.lineTo(130, y); f.stroke(); f.beginPath(); f.moveTo(136, y); f.lineTo(128, y - 4); f.lineTo(128, y + 4); f.fill(); }
+  }
+  ctx.drawImage(fondSchema, 0, 0);
+  const cx = 290, cy = 150, R = 100, rt = 26, rl = 15;
+  // Orbite
+  ctx.setLineDash([4, 5]); ctx.strokeStyle = "#3a4a68"; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 2 * Math.PI); ctx.stroke(); ctx.setLineDash([]);
+  const mx = cx - R * Math.cos(e * RAD), my = cy + R * Math.sin(e * RAD);
+  ctx.setLineDash([3, 4]); ctx.strokeStyle = "rgba(90,215,255,.45)"; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(mx, my); ctx.stroke(); ctx.setLineDash([]);
+  // Terre, Lune vue du dessus et Lune vue depuis la Terre, éclairées par le Soleil (à gauche)
+  const img = ctx.getImageData(0, 0, L * dpr, H * dpr), s = dpr;
+  const soleilGauche = (u, v, w) => lisse(-0.08, 0.12, -u);
+  corps(img, L * s, cx * s, cy * s, rt * s, texTerre, soleilGauche);
+  corps(img, L * s, mx * s, my * s, rl * s, (u, v) => { const a = texLune(u * 0.8, v * 0.8) * 255; return [a, a * 0.97, a * 0.9]; }, soleilGauche);
+  const k = (1 - Math.cos(e * RAD)) / 2, se = Math.sin(e * RAD), ce = -Math.cos(e * RAD);
+  corps(img, L * s, 470 * s, 118 * s, 58 * s, (u, v) => { const a = texLune(u, v) * 255; return [a, a * 0.97, a * 0.9]; },
+        (u, v, w) => lisse(-0.04, 0.06, u * se + w * ce), 0.07);
+  ctx.putImageData(img, 0, 0);
+  // Arc bleu : moitié de la Lune tournée vers la Terre
+  const a = Math.atan2(cy - my, cx - mx);
+  ctx.strokeStyle = "#5ad7ff"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(mx, my, rl + 5, a - Math.PI / 2, a + Math.PI / 2); ctx.stroke();
+  ctx.font = "13px system-ui"; ctx.textAlign = "center";
+  ctx.fillStyle = "#93a0b8"; ctx.fillText("Terre", cx, cy + rt + 16);
+  ctx.fillStyle = "#f2ead2"; ctx.fillText("Lune", mx, my - rl - 10);
+  ctx.fillStyle = "#e8edf6"; ctx.fillText("Vue depuis la Terre", 470, 196);
+  ctx.fillStyle = "#ffd36b"; ctx.font = "bold 22px system-ui"; ctx.fillText(`${Math.round(k * 100)} %`, 470, 222);
+}
+function ficheLune() {
+  const now = Date.now(), eNow = elongation(now);
+  // Âge de la Lune : temps écoulé depuis la dernière nouvelle lune, pour le curseur
+  const ageJ = eNow / 360 * 29.53;
+  ouvrirFiche("Pourquoi cette phase ?", `
+    <canvas id="schema" class="schema" style="aspect-ratio:560/300;width:100%"></canvas>
+    <input type="range" class="curseur" id="jours" min="0" max="29.5" step="0.05" value="0">
+    <div class="ligne petit"><span id="date-schema" style="flex:1"></span><button class="action" id="rejouer">Revoir l'animation</button></div>
+    <p class="petit">Le Soleil éclaire toujours <b>la moitié</b> de la Lune, celle qui lui fait face. Depuis la Terre, on ne voit que
+    la moitié tournée vers nous (soulignée en bleu). La part éclairée qu'on aperçoit dépend donc de la place de la Lune sur son orbite :
+    entre la Terre et le Soleil, on ne voit que sa face sombre (nouvelle lune) ; de l'autre côté, on voit toute sa face éclairée (pleine lune).</p>
+    <p class="tres-petit">Fais glisser le curseur pour suivre la Lune pendant un mois (29,5 jours). Schéma vu au-dessus du pôle Nord, sans respecter les distances ni les tailles :
+    en réalité, le Soleil est environ 400 fois plus loin que la Lune et 109 fois plus large que la Terre.</p>`);
+  const curseur = $("jours");
+  const majSchema = (j) => {
+    const t = now + (j - ageJ) * 86400e3;
+    dessinerSchema($("schema"), elongation(t));
+    $("date-schema").textContent = Math.abs(j - ageJ) < 0.05 ? "Aujourd'hui" : dateCourte(t, false);
+  };
+  let anim;
+  const jouer = () => {
+    cancelAnimationFrame(anim);
+    const debut = performance.now(), duree = 3500;
+    const pas = (h) => {
+      const f = Math.min(1, (h - debut) / duree), lisse = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+      curseur.value = lisse * ageJ; majSchema(lisse * ageJ);
+      if (f < 1) anim = requestAnimationFrame(pas);
+    };
+    anim = requestAnimationFrame(pas);
+  };
+  curseur.oninput = () => { cancelAnimationFrame(anim); majSchema(+curseur.value); };
+  $("rejouer").onclick = jouer;
+  $("fiche").addEventListener("close", () => cancelAnimationFrame(anim), {once: true});
+  majSchema(0); jouer();
+}
+$("lune").onclick = ficheLune;
 $("compteur").onclick = ficheExo;
 $("lancement").onclick = ficheLancements;
 $("chiffre").onclick = () => $("chiffre").classList.toggle("ouvert");

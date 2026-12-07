@@ -177,6 +177,16 @@ void pageAccueil(Canevas& c, const DonneesCompteur& d, const Meteo& m, const Reg
     if (total.size() > 4) { W = 46; H = 90; E = 11; }
     int lw = segments(c, total, 0, 0, W, H, E, 0, true, true, false);
     segments(c, total, 400 - lw / 2, 140 + (100 - H) / 2, W, H, E, coul::BLANC_BLEU);
+    if (d.nouvelles24h != VALEUR_ABSENTE) {  // variation depuis le relevé d'hier
+        const int n = d.nouvelles24h;
+        std::string t = (n > 0 ? "+" : n < 0 ? "-" : "") + std::to_string(std::abs(n)) + " / 24H";
+        const uint32_t col = n > 0 ? coul::VERT : coul::GRIS;
+        c.setFont(police(B15));
+        const int tw = c.textWidth(t.c_str()) + 24;
+        const int px = 400 + lw / 2 - tw + 11;  // aligné sur la droite des chiffres (lw compte l espace après le dernier)
+        c.fillSmoothRoundRect(px, 107, tw, 24, 12, C(melange(coul::FOND, col, 0.16f)));
+        texte(c, t, px + tw / 2, 111, B15, col, CENTRE);
+    }
     if (e.logo) logoEscale(c, 400 - LOGO_L / 2, 262, 0x8A94A8, coul::FOND);
 
     // --- Lune

@@ -7,13 +7,18 @@
 
 void ficheAurores(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t maintenant, int image);
 void ficheLune(Canevas& c, const Meteo& m, time_t maintenant);
+// Schéma Soleil-Terre-Lune expliquant la phase. image : 0 à IMAGES_SCHEMA_LUNE (fin de l'animation).
+constexpr int IMAGES_SCHEMA_LUNE = 28, SCHEMA_Y0 = 64, SCHEMA_Y1 = 330;
+void ficheLuneSchema(Canevas& c, const Meteo& m, time_t maintenant, int image, bool complet = true);
+inline bool toucheLuneDetail(int x, int y) { return x < 300 && y > 64 && y < 300; }
 void ficheLancements(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t maintenant);
 void ficheAstronautes(Canevas& c, const DonneesCompteur& d);
 void ficheExoplanetes(Canevas& c, const DonneesCompteur& d);
 void ficheChiffre(Canevas& c, const DonneesCompteur& d);
 void ficheYoutube(Canevas& c, const DonneesCompteur& d);
 
-// Fiches : 1 Lune, 2 lancements, 3 aurores, 4 astronautes, 5 exoplanètes, 6 chiffre du jour, 7 YouTube.
+// Fiches : 1 Lune, 2 lancements, 3 aurores, 4 astronautes, 5 exoplanètes, 6 chiffre du jour, 7 YouTube,
+// 8 schéma de la phase de la Lune (ouvert depuis la fiche Lune).
 
 // Redessine seulement le paysage animé de la fiche aurores (lignes AURORE_Y0 à AURORE_Y1).
 constexpr int AURORE_Y0 = 78, AURORE_Y1 = 301;

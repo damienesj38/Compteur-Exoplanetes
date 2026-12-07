@@ -15,3 +15,12 @@ void dessinTiangong(Canevas& c, int cx, int cy, int largeur);
 // Petite planète illustrant une famille d'exoplanètes : « terre », « super_terre », « brulante »,
 // « mini_neptune », « neptune », « geante », « jupiter_chaud » (autre : planète grise « ? »).
 void planeteType(Canevas& c, int cx, int cy, int r, const std::string& type, uint32_t fond);
+
+// Rendus réalistes pour le schéma de la phase de la Lune (mêmes textures que la version web).
+// Lune vue de face : lumière venant de la direction (lx, ly, lz) en repère écran (x droite, y bas,
+// z vers l'observateur). Les textures sont calculées une fois puis gardées en mémoire.
+void luneRealiste(Canevas& c, int cx, int cy, int r, float lx, float ly, float lz, float ambiant, uint32_t fond);
+// Terre vue au-dessus du pôle Nord, éclairée par la gauche.
+void terreDessus(Canevas& c, int cx, int cy, int r, uint32_t fond);
+// Soleil (granulation, assombrissement centre-bord, deux taches), avec halo.
+void soleilRealiste(Canevas& c, int cx, int cy, int r, uint32_t fond);
