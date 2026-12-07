@@ -57,24 +57,6 @@
    "description_en": "Details TBD."
   },
   {
-   "nom": "Long March 12 | SatNet LEO Group TBD?",
-   "fusee": "Long March 12",
-   "fusee_complete": "Long March 12",
-   "mission": "SatNet LEO Group TBD?",
-   "operateur": "China Aerospace Science and Technology Corporation",
-   "net": "2026-12-10T07:00:00Z",
-   "statut": "TBC",
-   "statut_fr": "À confirmer",
-   "pas_de_tir": "Commercial LC-2",
-   "lieu": "Wenchang Space Launch Site, People's Republic of China",
-   "lieu_court": "Wenchang",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "Télécommunications",
-   "orbite": "Orbite basse",
-   "description_en": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. The constellation will eventually consists of 13000 satellites."
-  },
-  {
    "nom": "Falcon 9 Block 5 | NROL-53",
    "fusee": "Falcon 9",
    "fusee_complete": "Falcon 9 Block 5",
@@ -109,6 +91,24 @@
    "type_mission": "",
    "orbite": "Unknown",
    "description_en": "Details TBD."
+  },
+  {
+   "nom": "Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "USSF-xxx (\"TH-4\")",
+   "operateur": "SpaceX",
+   "net": "2026-12-13T00:20:00Z",
+   "statut": "TBC",
+   "statut_fr": "À confirmer",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Orbite polaire",
+   "description_en": "Note: USSF official designation is TBD. A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program. The Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the…"
   }
  ],
  "chiffres_vus": {
@@ -155,7 +155,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 145
+      "jours": 146
      },
      {
       "nom": "Anil Menon",
@@ -163,7 +163,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 145
+      "jours": 146
      },
      {
       "nom": "Anna Kikina",
@@ -171,7 +171,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 145
+      "jours": 146
      },
      {
       "nom": "Joshua Kutryk",
@@ -179,7 +179,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 66
+      "jours": 67
      },
      {
       "nom": "Luke Delaney",
@@ -187,7 +187,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 66
+      "jours": 67
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -195,7 +195,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 66
+      "jours": 67
      },
      {
       "nom": "Jessica Watkins",
@@ -203,7 +203,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 66
+      "jours": 67
      }
     ],
     "equipage": 7
@@ -217,7 +217,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 196
+      "jours": 197
      },
      {
       "nom": "Tang Hongbo",
@@ -233,7 +233,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 196
+      "jours": 197
      },
      {
       "nom": "Zhang Zhiyuan",
@@ -241,7 +241,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 196
+      "jours": 197
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -263,11 +263,11 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-07T11:50:24Z"
+  "le": "2026-12-07T15:23:12Z"
  },
  "kp": {
-  "actuel": 1.67,
-  "le": "2026-12-07T09:00:00Z",
+  "actuel": 1.33,
+  "le": "2026-12-07T15:00:00Z",
   "max_24h": 2.67
  },
  "exo_recentes": [
@@ -416,7 +416,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 199,
+    "vues": 221,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -424,7 +424,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 411,
+    "vues": 412,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -487,5 +487,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-07T11:14:23Z"
+ "youtube_le": "2026-12-07T15:23:12Z"
 }
