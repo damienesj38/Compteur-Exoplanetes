@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-07T03:30:43Z",
+ "genere_le": "2026-12-07T11:14:23Z",
  "exoplanetes": {
   "total": 8753,
   "libelle": "Objets extrasolaires confirmés",
@@ -161,22 +161,22 @@
    "description_en": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit."
   },
   {
-   "nom": "Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "USSF-xxx (\"TH-4\")",
-   "operateur": "SpaceX",
-   "net": "2026-12-13T00:20:00Z",
-   "statut": "TBC",
-   "statut_fr": "À confirmer",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Mission gouvernementale",
-   "orbite": "Orbite polaire",
-   "description_en": "Note: USSF official designation is TBD. A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program. The Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the…"
+   "nom": "Long March 4B | Unknown Payload",
+   "fusee": "Long March 4B",
+   "fusee_complete": "Long March 4B",
+   "mission": "Charge non communiquée",
+   "operateur": "China Aerospace Science and Technology Corporation",
+   "net": "2026-12-11T03:10:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Launch Complex 9",
+   "lieu": "Taiyuan Satellite Launch Center, People's Republic of China",
+   "lieu_court": "Taiyuan",
+   "pays": "CHN",
+   "pays2": "CN",
+   "type_mission": "",
+   "orbite": "Unknown",
+   "description_en": "Details TBD."
   }
  ],
  "espace": {
@@ -275,12 +275,12 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-07T03:30:43Z",
+  "le": "2026-12-07T11:14:23Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 2.33,
-  "le": "2026-12-07T03:00:00Z",
+  "actuel": 1.67,
+  "le": "2026-12-07T09:00:00Z",
   "max_24h": 2.67
  },
  "youtube": {
@@ -291,7 +291,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 186,
+    "vues": 199,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -299,7 +299,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 410,
+    "vues": 411,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -315,7 +315,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1075,
+    "vues": 1076,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },
