@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-07T11:14:23Z",
+ "genere_le": "2026-12-07T11:50:24Z",
  "exoplanetes": {
   "total": 8753,
   "libelle": "Objets extrasolaires confirmés",
@@ -275,7 +275,7 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-07T11:14:23Z",
+  "le": "2026-12-07T11:50:24Z",
   "corrige": true
  },
  "kp": {
@@ -498,7 +498,7 @@
   ]
  },
  "firmware": {
-  "version": "1.4.5",
+  "version": "1.5.1",
   "url": "https://damienesj38.github.io/Compteur-Exoplanetes/firmware/compteur-{rev}.bin"
  },
  "alertes": []
