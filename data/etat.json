@@ -14,7 +14,8 @@
   "2026-12-04": 8751,
   "2026-12-05": 8753,
   "2026-12-06": 8753,
-  "2026-12-07": 8753
+  "2026-12-07": 8753,
+  "2026-12-08": 8753
  },
  "dernier_total": 8753,
  "date_catalogue": "2026-12-06",
@@ -75,14 +76,32 @@
    "description_en": "Details TBD."
   },
   {
-   "nom": "Falcon 9 Block 5 | USSF-xxx (\"TH-4\")",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "USSF-xxx (\"TH-4\")",
-   "operateur": "SpaceX",
-   "net": "2026-12-13T00:20:00Z",
+   "nom": "Electron | BlackSky Gen-3 6",
+   "fusee": "Electron",
+   "fusee_complete": "Electron",
+   "mission": "BlackSky Gen-3 6",
+   "operateur": "Rocket Lab",
+   "net": "2026-12-11T06:00:00Z",
    "statut": "TBC",
    "statut_fr": "À confirmer",
+   "pas_de_tir": "Unknown Pad",
+   "lieu": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "lieu_court": "Mahia (N.-Z.)",
+   "pays": "NZL",
+   "pays2": "NZ",
+   "type_mission": "Observation de la Terre",
+   "orbite": "Orbite basse",
+   "description_en": "Note: Payload and customer identities are uncertain. 6th of the BlackSky Gen-3 high resolution Earth-imaging satellites."
+  },
+  {
+   "nom": "Falcon 9 Block 5 | USSF-321",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "USSF-321",
+   "operateur": "SpaceX",
+   "net": "2026-12-13T00:20:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
    "lieu": "Vandenberg SFB, CA, USA",
    "lieu_court": "Vandenberg",
@@ -90,25 +109,7 @@
    "pays2": "US",
    "type_mission": "Mission gouvernementale",
    "orbite": "Orbite polaire",
-   "description_en": "Note: USSF official designation is TBD. A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program. The Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the…"
-  },
-  {
-   "nom": "Long March 12 | SatNet LEO Group TBD?",
-   "fusee": "Long March 12",
-   "fusee_complete": "Long March 12",
-   "mission": "SatNet LEO Group TBD?",
-   "operateur": "China Aerospace Science and Technology Corporation",
-   "net": "2026-12-14T07:25:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Commercial LC-2",
-   "lieu": "Wenchang Space Launch Site, People's Republic of China",
-   "lieu_court": "Wenchang",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "Télécommunications",
-   "orbite": "Orbite basse",
-   "description_en": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. The constellation will eventually consists of 13000 satellites."
+   "description_en": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program. The Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability…"
   }
  ],
  "chiffres_vus": {
@@ -126,16 +127,17 @@
   "orion": "2026-12-04",
   "asteroides_ceinture": "2026-12-05",
   "centre_galactique": "2026-12-06",
-  "uranus_lunes": "2026-12-07"
+  "uranus_lunes": "2026-12-07",
+  "fast": "2026-12-08"
  },
  "chiffre_courant": {
-  "date": "2026-12-07",
-  "id": "uranus_lunes",
-  "valeur": "29",
-  "unite": "lunes",
-  "legende": "Satellites connus d'Uranus",
-  "texte": "Uranus compte 29 lunes connues.",
-  "explication": "Les lunes d'Uranus portent des noms de personnages de Shakespeare et d'Alexander Pope, comme Titania, Obéron ou Miranda. Miranda possède l'une des plus hautes falaises connues, Verona Rupes, haute d'environ 20 km."
+  "date": "2026-12-08",
+  "id": "fast",
+  "valeur": "500",
+  "unite": "mètres",
+  "legende": "FAST, plus grande antenne radio à parabole unique",
+  "texte": "Le radiotélescope chinois FAST a une antenne de 500 m, la plus grande parabole unique au monde.",
+  "explication": "FAST est installé dans une cuvette naturelle de la province du Guizhou et a été achevé en 2016. Sa surface est faite de milliers de panneaux réglables. Il a déjà découvert plus d'un millier de pulsars. Le précédent record, le radiotélescope d'Arecibo (305 m), s'est effondré en 2020."
  },
  "derniere_variation": {
   "le": "2026-12-05T14:23:34Z",
@@ -225,7 +227,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 12
+      "jours": 13
      },
      {
       "nom": "Lai Ka-ying",
@@ -249,7 +251,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 12
+      "jours": 13
      },
      {
       "nom": "Wu Yi",
@@ -257,17 +259,17 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 12
+      "jours": 13
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-12-07T16:53:23Z"
+  "le": "2026-12-08T05:02:02Z"
  },
  "kp": {
-  "actuel": 1.33,
-  "le": "2026-12-07T15:00:00Z",
+  "actuel": 2.67,
+  "le": "2026-12-08T03:00:00Z",
   "max_24h": 2.67
  },
  "exo_recentes": [
@@ -403,7 +405,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-07T11:14:23Z",
+ "exo_recentes_le": "2026-12-08T05:02:02Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -416,7 +418,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 221,
+    "vues": 268,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -424,7 +426,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 412,
+    "vues": 413,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -456,7 +458,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4286,
+    "vues": 4287,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -472,7 +474,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3183,
+    "vues": 3191,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -487,5 +489,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-07T15:23:12Z"
+ "youtube_le": "2026-12-08T05:02:02Z"
 }
