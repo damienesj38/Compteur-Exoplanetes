@@ -159,7 +159,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 147
+      "jours": 148
      },
      {
       "nom": "Anil Menon",
@@ -167,7 +167,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 147
+      "jours": 148
      },
      {
       "nom": "Anna Kikina",
@@ -175,7 +175,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 147
+      "jours": 148
      },
      {
       "nom": "Joshua Kutryk",
@@ -183,7 +183,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 68
+      "jours": 69
      },
      {
       "nom": "Luke Delaney",
@@ -191,7 +191,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 68
+      "jours": 69
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -199,7 +199,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 68
+      "jours": 69
      },
      {
       "nom": "Jessica Watkins",
@@ -207,7 +207,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 68
+      "jours": 69
      }
     ],
     "equipage": 7
@@ -221,7 +221,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 198
+      "jours": 199
      },
      {
       "nom": "Tang Hongbo",
@@ -237,7 +237,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 198
+      "jours": 199
      },
      {
       "nom": "Zhang Zhiyuan",
@@ -245,7 +245,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 198
+      "jours": 199
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -267,11 +267,11 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-09T02:38:02Z"
+  "le": "2026-12-09T16:45:53Z"
  },
  "kp": {
   "actuel": 1.67,
-  "le": "2026-12-09T00:00:00Z",
+  "le": "2026-12-09T15:00:00Z",
   "max_24h": 3.67
  },
  "exo_recentes": [
@@ -407,7 +407,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-09T02:38:02Z",
+ "exo_recentes_le": "2026-12-09T16:45:53Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -420,7 +420,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 393,
+    "vues": 420,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -428,7 +428,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 416,
+    "vues": 417,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -444,7 +444,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1079,
+    "vues": 1080,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },
@@ -476,7 +476,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3200,
+    "vues": 3204,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -484,12 +484,12 @@
     "id": "mN6d7nnuJ8Q",
     "titre": "On prend la voie lactée en photo avec Aurélien Fontenoy - champion du monde de VTT Trial ✨",
     "date": "2025-06-05",
-    "vues": 1112,
+    "vues": 1113,
     "court": false,
     "miniature": "miniatures/mN6d7nnuJ8Q.jpg"
    }
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-09T02:38:02Z"
+ "youtube_le": "2026-12-09T16:45:53Z"
 }
