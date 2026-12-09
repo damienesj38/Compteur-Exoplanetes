@@ -1,13 +1,13 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-08T16:43:48Z",
+ "genere_le": "2026-12-09T02:38:02Z",
  "exoplanetes": {
   "total": 8753,
   "libelle": "Objets extrasolaires confirmés",
   "maj_catalogue": "2026-12-06",
   "source": "exoplanet.eu (Observatoire de Paris)",
   "nouvelles_24h": 0,
-  "nouvelles_7j": 10,
+  "nouvelles_7j": 2,
   "nouvelles_30j": null,
   "derniere_variation": {
    "le": "2026-12-05T14:23:34Z",
@@ -79,17 +79,21 @@
    {
     "date": "2026-12-08",
     "total": 8753
+   },
+   {
+    "date": "2026-12-09",
+    "total": 8753
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-08",
-  "id": "fast",
-  "valeur": "500",
-  "unite": "mètres",
-  "legende": "FAST, plus grande antenne radio à parabole unique",
-  "texte": "Le radiotélescope chinois FAST a une antenne de 500 m, la plus grande parabole unique au monde.",
-  "explication": "FAST est installé dans une cuvette naturelle de la province du Guizhou et a été achevé en 2016. Sa surface est faite de milliers de panneaux réglables. Il a déjà découvert plus d'un millier de pulsars. Le précédent record, le radiotélescope d'Arecibo (305 m), s'est effondré en 2020."
+  "date": "2026-12-09",
+  "id": "matiere_ordinaire",
+  "valeur": "5",
+  "unite": "%",
+  "legende": "Part de la matière ordinaire dans l'Univers",
+  "texte": "La matière ordinaire, celle des étoiles et de nous, ne représente qu'environ 5 % de l'Univers.",
+  "explication": "Tout ce que nous connaissons, atomes, étoiles, planètes et êtres vivants, ne fait qu'environ 5 % du contenu de l'Univers. Et la plus grande partie de cette matière ordinaire n'est même pas dans les étoiles, mais dans du gaz diffus entre les galaxies."
  },
  "lancements": [
   {
@@ -116,7 +120,7 @@
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "NROL-53",
    "operateur": "SpaceX",
-   "net": "2026-12-10T14:01:00Z",
+   "net": "2026-12-10T14:00:00Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
@@ -265,7 +269,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 13
+      "jours": 14
      },
      {
       "nom": "Wu Yi",
@@ -273,19 +277,19 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 13
+      "jours": 14
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-08T16:43:48Z",
+  "le": "2026-12-09T02:38:02Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 1.0,
-  "le": "2026-12-08T15:00:00Z",
-  "max_24h": 2.67
+  "actuel": 1.67,
+  "le": "2026-12-09T00:00:00Z",
+  "max_24h": 3.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -295,7 +299,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 303,
+    "vues": 393,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -303,7 +307,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 413,
+    "vues": 416,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -311,7 +315,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 731,
+    "vues": 742,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -319,7 +323,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1076,
+    "vues": 1079,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },
@@ -327,7 +331,7 @@
     "id": "ZR-UVnTj2No",
     "titre": "ECLIPSE 2026 : Les Mythes et Légendes avec l'astrophysicienne Yaël Nazé",
     "date": "2026-05-25",
-    "vues": 441,
+    "vues": 442,
     "court": false,
     "miniature": "miniatures/ZR-UVnTj2No.jpg"
    },
@@ -335,7 +339,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4287,
+    "vues": 4294,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -343,7 +347,7 @@
     "id": "-A9fYTqsLZc",
     "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
     "date": "2025-11-25",
-    "vues": 725,
+    "vues": 726,
     "court": false,
     "miniature": "miniatures/-A9fYTqsLZc.jpg"
    },
@@ -351,7 +355,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3194,
+    "vues": 3200,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
