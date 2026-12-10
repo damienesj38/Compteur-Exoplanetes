@@ -308,3 +308,24 @@ class CorrectionsEquipages(unittest.TestCase):
         self.assertEqual(r["total"], 3)
         self.assertEqual([a["nom"] for a in r["stations"][1]["astronautes"]], ["Zhu", "Lai"])
         self.assertEqual(u.corriger_equipages(esp, corr, dt.date(2026, 12, 20))["total"], 4)
+
+
+
+class Evenements(unittest.TestCase):
+    def test_a_venir(self):
+        liste = [
+            {"date": "2027-01-03", "titre": "B", "heure": "05:00", "source": "x"},
+            {"date": "2026-12-01", "titre": "Passé"},
+            {"date": "2027-01-03", "titre": "A"},
+            {"date": "2027-02-01", "titre": ""},
+        ]
+        r = u.evenements_a_venir(liste, "2026-12-10")
+        self.assertEqual([e["titre"] for e in r], ["A", "B"])
+        self.assertNotIn("source", r[1])
+
+    def test_fichier_valide(self):
+        ev = json.loads((Path(__file__).resolve().parent.parent / "config" / "evenements.json").read_text(encoding="utf-8"))
+        for e in ev["evenements"]:
+            dt.date.fromisoformat(e["date"])
+            self.assertIn(e["type"], ("eclipse", "meteores", "planete", "conjonction", "saison"))
+            self.assertTrue(e["titre"] and e["detail"])

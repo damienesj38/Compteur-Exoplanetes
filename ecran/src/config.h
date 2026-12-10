@@ -3,7 +3,7 @@
 
 #include "board_pins.h"
 
-#define FW_VERSION "1.5.4"
+#define FW_VERSION "1.6.0"
 
 // Fichier publié chaque heure par le dépôt GitHub (compteur, chiffre du jour, lancements).
 #define URL_SITE "https://damienesj38.github.io/Compteur-Exoplanetes/"
@@ -25,6 +25,7 @@
 #define NOUVEL_ESSAI (5UL * 60 * 1000)
 #define DUREE_ALERTE (60UL * 1000)
 #define RETOUR_ACCUEIL (3UL * 60 * 1000)
+#define DUREE_ECRAN (60UL * 1000)  // défilement : temps passé sur chaque écran
 
 // Heures calmes : pas d'alerte, luminosité réduite.
 #define HEURE_DEBUT_NUIT 22

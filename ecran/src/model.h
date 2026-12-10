@@ -52,6 +52,17 @@ struct Video {
     int vues = -1;
 };
 
+constexpr int NB_EVENEMENTS = 16;
+
+// Événement du ciel (config/evenements.json du dépôt), date et heure de Paris
+struct Evenement {
+    std::string date;      // AAAA-MM-JJ
+    std::string heure;     // HH:MM, vide si sans heure
+    std::string type;      // eclipse, meteores, planete, conjonction, saison
+    std::string titre, detail;
+    bool nuit = false;     // nuit d'observation qui commence ce jour-là
+};
+
 struct Station {
     std::string nom;
     int equipage = 0;
@@ -79,6 +90,8 @@ struct DonneesCompteur {
     int nbVideos = 0;
     Lancement lancements[NB_LANCEMENTS];
     int nbLancements = 0;
+    Evenement evenements[NB_EVENEMENTS];
+    int nbEvenements = 0;
     int espaceTotal = VALEUR_ABSENTE;   // humains dans l'espace (stations habitées)
     Station stations[3];
     int nbStations = 0;
@@ -133,10 +146,11 @@ struct PrefsUtilisateur {
     int affichage = 0;         // réglage du signal vidéo (voir ecran.cpp)
     bool logo = true;          // logo Escale sous les étoiles sur l'accueil
     bool rotation = false;     // écran retourné de 180° (câble à droite)
+    int ecran = 0;             // 0 : les écrans défilent ; 1 à NB_PAGES : écran fixe (page ecran - 1)
 };
 
 struct EtatEcran {
-    int page = 0;              // 0 accueil, 1 compteur, 2 météo
+    int page = 0;              // 0 accueil, 1 compteur, 2 météo, 3 Lune, 4 événements
     bool reglages = false;     // page Réglages ouverte
     int vue = 0;               // fiche ouverte depuis l'accueil (0 aucune, voir fiches.h)
     bool logo = true;          // logo Escale sous les étoiles sur l'accueil

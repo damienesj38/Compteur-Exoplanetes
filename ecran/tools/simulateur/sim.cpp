@@ -33,6 +33,8 @@ const Miniature* miniature(const std::string& id) {
 void etatMiniatures(int& ok, int& echecs) { ok = 9; echecs = 0; }
 #include "../../src/polices.h"
 
+#include "sim_evenements.h"
+
 static void enregistrer(lgfx::LGFX_Sprite& s, const char* nom) {
     std::string chemin = std::string("out/") + nom + ".rgb565";
     FILE* f = fopen(chemin.c_str(), "wb");
@@ -163,10 +165,13 @@ int main() {
 
     EtatEcran e;
     e.wifiOk = true;
-    for (int i : {0, 14, 28}) {
-        ficheLuneSchema(c, m, maintenant, i);
-        enregistrer(c, ("lune_schema_" + std::to_string(i)).c_str());
-    }
+    ficheLuneSchema(c, m, maintenant);
+    enregistrer(c, "lune_schema");
+    schemaLune(c, m, 1796893200, true);
+    enregistrer(c, "page4_lune");
+    remplirEvenements(d);
+    pageEvenements(c, d, m, 1796893200);  // 10/12/2026
+    enregistrer(c, "page5_evenements");
     ficheLune(c, m, maintenant);
     enregistrer(c, "fiche_lune");
     ficheLancements(c, d, m, maintenant);
@@ -226,7 +231,7 @@ int main() {
                       "Version 1.1.0 · carte V1.3 à V1.5 · Wi-Fi « Livebox-1234 » · Lyon",
                       "Données reçues il y a 4 min · mises à jour automatiques du programme activées");
         enregistrer(c, "reglages");
-        pu.lumNuit = 0; pu.alerte = false; pu.rotation = true; pu.nuitDebut = pu.nuitFin = 7;
+        pu.lumNuit = 0; pu.alerte = false; pu.rotation = true; pu.nuitDebut = pu.nuitFin = 7; pu.ecran = 5;
         ecranReglages(c, pu, "n°2 · 24 MHz", true, "Version 1.1.0", "Données pas encore reçues");
         enregistrer(c, "reglages2");
     }

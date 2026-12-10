@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <vector>
 
 #include "astro.h"
 #include "dessins.h"
@@ -154,42 +155,8 @@ void ficheAurores(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t m
           24, 452, B12, coul::GRIS_FONCE);
 }
 
-void miniSchemaLune(Canevas& c, time_t maintenant, int image) {
-    const int x0 = MINI_X0, y0 = MINI_Y0, w = MINI_X1 - MINI_X0, h = MINI_Y1 - MINI_Y0;
-    // La Lune part de la nouvelle lune et rejoint sa place du jour
-    const double f = std::min(1.0, static_cast<double>(image) / IMAGES_SCHEMA_LUNE);
-    const double lisse = f < 0.5 ? 2 * f * f : 1 - std::pow(-2 * f + 2, 2) / 2;
-    const double e = elongation(maintenant) * lisse;
-    const double k = (1 - std::cos(e * M_PI / 180)) / 2;
-    c.fillSmoothRoundRect(x0, y0, w, h, 12, C(coul::CASE));
-    c.setClipRect(x0 + 1, y0 + 1, w - 2, h - 2);
-    ciel(c, x0 + 6, y0 + 26, w - 12, h - 32, 26, 23);
-    soleilRealiste(c, x0 - 50, y0 + 116, 84, coul::CASE);
-    c.clearClipRect();
-    etiquette(c, "POURQUOI CETTE PHASE ?", x0 + 14, y0 + 8, B12, coul::JAUNE, 2);
-    texte(c, "touche pour agrandir", x0 + w - 12, y0 + 9, B12, coul::GRIS_FONCE, DROITE);
-    for (int i = 0; i < 3; ++i) {  // rayons du Soleil
-        const int y = y0 + 76 + i * 40;
-        c.drawFastHLine(x0 + 48, y, 34, C(0x6B5A2A));
-        c.fillTriangle(x0 + 82, y - 4, x0 + 82, y + 4, x0 + 88, y, C(0x6B5A2A));
-    }
-    const int cx = x0 + 190, cy = y0 + 116, R = 70, rl = 11;
-    for (int a = 0; a < 360; a += 6) c.drawPixel(cx + R * std::cos(a * M_PI / 180), cy + R * std::sin(a * M_PI / 180), C(0x3A4A68));
-    terreDessus(c, cx, cy, 17, coul::CASE);
-    const int mx = cx - R * std::cos(e * M_PI / 180), my = cy + R * std::sin(e * M_PI / 180);
-    luneRealiste(c, mx, my, rl, -1, 0, 0, 0.06f, coul::CASE);
-    const double vers = std::atan2(cy - my, cx - mx) * 180 / M_PI;
-    const float debutArc = static_cast<float>(std::fmod(vers - 90 + 720, 360));
-    c.fillArc(mx, my, rl + 2, rl + 4, debutArc, debutArc + 180, C(coul::CYAN));
-    // Ce qu'on voit depuis la Terre
-    luneRealiste(c, x0 + 330, cy - 10, 38, std::sin(e * M_PI / 180), 0, -std::cos(e * M_PI / 180), 0.08f, coul::CASE);
-    char b[12];
-    snprintf(b, sizeof b, "%d %%", static_cast<int>(std::lround(k * 100)));
-    texte(c, b, x0 + 330, cy + 36, B15, coul::JAUNE, CENTRE);
-    texte(c, "vue de la Terre", x0 + 330, cy + 58, B12, coul::GRIS, CENTRE);
-}
 
-void ficheLune(Canevas& c, const Meteo& m, time_t maintenant, int image) {
+void ficheLune(Canevas& c, const Meteo& m, time_t maintenant) {
     const int dec = m.decalageUtc;
     struct tm lt = heureLocale(maintenant, dec);
     enTete(c, "LUNE · " + majuscules(std::string(MOIS_LONGS[lt.tm_mon]) + " " + std::to_string(lt.tm_year + 1900)),
@@ -206,7 +173,26 @@ void ficheLune(Canevas& c, const Meteo& m, time_t maintenant, int image) {
     snprintf(b, sizeof b, "Éclairée à %d %% · âge %s jours", static_cast<int>(std::lround(l.eclairement * 100)),
              virgule(static_cast<float>(ageLune(maintenant))).c_str());
     texte(c, b, 200, 248, S16, coul::GRIS, CENTRE);
-    miniSchemaLune(c, maintenant, image);
+    {   // bouton vers le schéma « Pourquoi cette phase ? »
+        const char* t = "Pourquoi cette phase ?";
+        c.setFont(police(B15));
+        const int tw = c.textWidth(t) + 40, x0 = 200 - tw / 2;
+        c.fillSmoothRoundRect(x0, 272, tw, 28, 12, C(melange(coul::FOND, coul::JAUNE, 0.18f)));
+        c.fillTriangle(x0 + 14, 280, x0 + 14, 292, x0 + 24, 286, C(coul::JAUNE));
+        texte(c, t, x0 + 30, 278, B15, coul::JAUNE);
+    }
+    etiquette(c, "PROCHAINES PHASES", 24, 318, B15, coul::JAUNE, 2);
+    texte(c, "calendrier : Lune à 21 h", 390, 319, B12, coul::GRIS_FONCE, DROITE);
+    static const char* const NOMS[4] = {"Nouvelle lune", "Premier quartier", "Pleine lune", "Dernier quartier"};
+    PhaseLune p[6];
+    const int n = phasesPrincipales(maintenant, maintenant + 40L * 86400, p, 6);
+    for (int i = 0; i < std::min(n, 4); ++i) {
+        const int y = 342 + i * 32;
+        const double kk = p[i].type == 0 ? 0 : p[i].type == 2 ? 1 : 0.5;
+        lune(c, 36, y + 9, 9, kk, p[i].type == 1);
+        texte(c, NOMS[p[i].type], 54, y, S16, coul::BLANC);
+        texte(c, dateHeure(p[i].t, dec), 390, y + 1, S14, coul::GRIS, DROITE);
+    }
 
     // Calendrier du mois (semaines du lundi au dimanche)
     const int gx = 410, gy = 76, cw = 54;
@@ -473,58 +459,216 @@ void luneDessus(Canevas& c, int x, int y, int r) {
 }
 }  // namespace
 
-void ficheLuneSchema(Canevas& c, const Meteo& m, time_t maintenant, int image, bool complet) {
-    const double eNow = elongation(maintenant);
-    // Animation : la Lune part de la dernière nouvelle lune et rejoint sa place du jour
-    const double f = std::min(1.0, static_cast<double>(image) / IMAGES_SCHEMA_LUNE);
-    const double lisse = f < 0.5 ? 2 * f * f : 1 - std::pow(-2 * f + 2, 2) / 2;
-    const double e = eNow * lisse;
+void schemaLune(Canevas& c, const Meteo& m, time_t maintenant, bool page) {
+    const double e = elongation(maintenant);  // angle Soleil-Terre-Lune vu du pôle Nord, 0 à 360°
     const double k = (1 - std::cos(e * M_PI / 180)) / 2;
-
-    if (complet) {  // cadre, texte, ciel étoilé et Soleil : dessinés une fois
+    const Lune l = calculerLune(maintenant, m.decalageUtc);
+    if (page) {
+        c.fillScreen(C(coul::FOND));
+        etiquette(c, "LA LUNE AUJOURD'HUI · POURQUOI CETTE PHASE ?", 24, 20, B24, coul::JAUNE, 3);
+        c.drawFastHLine(0, 63, 800, C(coul::LIGNE));
+    } else {
         enTete(c, "POURQUOI CETTE PHASE ?", coul::JAUNE);
-        ciel(c, 0, SCHEMA_Y0 + 4, 150, SCHEMA_Y1 - SCHEMA_Y0 - 8, 12, 11);
-        c.setClipRect(0, SCHEMA_Y0 + 1, 150, SCHEMA_Y1 - SCHEMA_Y0 - 1);  // le halo ne déborde pas sur le titre
-        soleilRealiste(c, -70, 197, 135, coul::FOND);
-        c.clearClipRect();
-        texte(c, "Soleil", 8, 306, B12, 0xFFD36B);
-        texteMultiligne(c, "Le Soleil éclaire toujours la moitié de la Lune qui lui fait face. Depuis la Terre, on ne "
-                           "voit que la moitié tournée vers nous (arc bleu) : la part éclairée qu'on aperçoit dépend de la "
-                           "place de la Lune sur son orbite.", 24, 340, 752, S17, coul::BLANC, 22, 4);
-        texte(c, "Vue au-dessus du pôle Nord. En réalité, le Soleil est environ 400 fois plus loin que la Lune. Touche pour rejouer.",
-              24, 452, B12, coul::GRIS_FONCE);
     }
-    // Zone animée (à droite du Soleil)
-    c.fillRect(150, SCHEMA_Y0 + 1, 650, SCHEMA_Y1 - SCHEMA_Y0 - 1, C(coul::FOND));
-    ciel(c, 150, SCHEMA_Y0 + 4, 650, SCHEMA_Y1 - SCHEMA_Y0 - 8, 45, 23);  // étoiles fixes (même graine)
+    ciel(c, 0, SCHEMA_Y0 + 4, 800, SCHEMA_Y1 - SCHEMA_Y0 - 8, 60, 23);
+    c.setClipRect(0, SCHEMA_Y0 + 1, 150, SCHEMA_Y1 - SCHEMA_Y0 - 1);  // le halo ne déborde pas sur le titre
+    soleilRealiste(c, -70, 197, 135, coul::FOND);
+    c.clearClipRect();
+    texte(c, "Soleil", 8, 306, B12, 0xFFD36B);
     for (int i = 0; i < 5; ++i) {  // rayons du Soleil
-        const int y = 104 + i * 46;
-        c.drawFastHLine(150, y, 46, C(0x6B5A2A));
-        c.fillTriangle(196, y - 4, 196, y + 4, 203, y, C(0x6B5A2A));
+        const int y = 105 + i * 46;
+        c.drawFastHLine(152, y, 40, C(0x6B5A2A));
+        c.fillTriangle(192, y - 4, 192, y + 4, 199, y, C(0x6B5A2A));
     }
-    const int cx = 330, cy = 197, R = 108, rl = 17;
+    // Orbite vue au-dessus du pôle Nord : la Lune tourne dans le sens inverse des aiguilles d'une montre
+    const int cx = 360, cy = 197, R = 112, rl = 19;
     for (int a = 0; a < 360; a += 4) c.drawPixel(cx + R * std::cos(a * M_PI / 180), cy + R * std::sin(a * M_PI / 180), C(0x3A4A68));
-    terreDessus(c, cx, cy, 27, coul::FOND);
-    texte(c, "Terre", cx, cy + 32, B12, coul::GRIS, CENTRE);
-    // Lune sur son orbite (sens inverse des aiguilles d'une montre, Soleil à gauche)
+    c.fillTriangle(cx + R - 6, cy - 46, cx + R + 6, cy - 46, cx + R, cy - 58, C(0x3A4A68));  // sens de rotation
+    // Repères des quatre phases principales (à l'intérieur de l'orbite)
+    static const char* const REPERES[4] = {"Nouvelle lune", "Premier quartier", "Pleine lune", "Dernier quartier"};
+    for (int i = 0; i < 4; ++i) {
+        const double a = i * 90.0;
+        double d = std::fabs(std::fmod(e - a + 540, 360) - 180);
+        if (d < 28) continue;  // la Lune du jour est à cet endroit
+        const int px = cx - (R - 4) * std::cos(a * M_PI / 180), py = cy + (R - 4) * std::sin(a * M_PI / 180);
+        c.fillSmoothCircle(px, py, 4, C(0x55627A));
+        const int tx = i == 0 ? px + 10 : i == 2 ? px - 10 : px;
+        const int ty = i == 1 ? py - 22 : i == 3 ? py + 8 : py - 7;
+        texte(c, REPERES[i], tx, ty, B12, 0x7F8AA0, i == 0 ? GAUCHE : i == 2 ? DROITE : CENTRE);
+    }
+    terreDessus(c, cx, cy, 30, coul::FOND);
+    texte(c, "Terre", cx, cy + 36, B12, coul::GRIS, CENTRE);
     const int mx = cx - R * std::cos(e * M_PI / 180), my = cy + R * std::sin(e * M_PI / 180);
-    for (int i = 0; i < 20; i += 2)
+    for (int i = 0; i < 20; i += 2)  // ligne de visée Terre -> Lune
         c.drawLine(cx + (mx - cx) * i / 20, cy + (my - cy) * i / 20, cx + (mx - cx) * (i + 1) / 20,
                    cy + (my - cy) * (i + 1) / 20, C(0x2E5A70));
     luneRealiste(c, mx, my, rl, -1, 0, 0, 0.05f, coul::FOND);  // vue du dessus : éclairée par la gauche
     const double vers = std::atan2(cy - my, cx - mx) * 180 / M_PI;  // direction Lune -> Terre
     const float debutArc = static_cast<float>(std::fmod(vers - 90 + 720, 360));
     c.fillArc(mx, my, rl + 3, rl + 6, debutArc, debutArc + 180, C(coul::CYAN));
-    texte(c, "Lune", mx, my - rl - 24, B12, 0xF2EAD2, CENTRE);
+    // étiquette « Lune aujourd'hui » à l'extérieur de l'orbite
+    const int lx = cx - (R + rl + 26) * std::cos(e * M_PI / 180), ly = cy + (R + rl + 22) * std::sin(e * M_PI / 180);
+    texte(c, "Lune", lx, ly - 8, B15, 0xF2EAD2, CENTRE);
     // Ce qu'on voit depuis la Terre
-    const float se = std::sin(e * M_PI / 180), ce = -std::cos(e * M_PI / 180);
-    luneRealiste(c, 650, 160, 62, se, 0, ce, 0.07f, coul::FOND);
-    texte(c, "Vue depuis la Terre", 650, 236, S16, coul::BLANC, CENTRE);
+    luneRealiste(c, 668, 156, 68, std::sin(e * M_PI / 180), 0, -std::cos(e * M_PI / 180), 0.07f, coul::FOND);
+    texte(c, "Vue depuis la Terre", 668, 234, S16, coul::BLANC, CENTRE);
     char b[16];
     snprintf(b, sizeof b, "%d %%", static_cast<int>(std::lround(k * 100)));
-    texte(c, b, 650, 262, B24, coul::JAUNE, CENTRE);
-    if (f >= 1) {
-        const Lune l = calculerLune(maintenant, m.decalageUtc);
-        texte(c, "aujourd'hui · " + nomPhase(l), 650, 296, S14, coul::GRIS, CENTRE);
+    texte(c, b, 668, 258, B24, coul::JAUNE, CENTRE);
+    texte(c, nomPhase(l), 668, 292, S16, coul::GRIS, CENTRE);
+
+    texteMultiligne(c, "Le Soleil éclaire toujours la moitié de la Lune tournée vers lui. Depuis la Terre, on ne voit que "
+                       "la moitié tournée vers nous (arc bleu) : la part éclairée qu'on aperçoit dépend de la place de la "
+                       "Lune sur son orbite, qu'elle parcourt en 29,5 jours.", 24, 340, 752, S17, coul::BLANC, 22, 4);
+    texte(c, "Vue au-dessus du pôle Nord, distances pas à l'échelle : le Soleil est environ 400 fois plus loin que la Lune.",
+          24, 452, B12, coul::GRIS_FONCE);
+    if (page) pointsPage(c, 748, 464, 3);
+}
+
+void ficheLuneSchema(Canevas& c, const Meteo& m, time_t maintenant) { schemaLune(c, m, maintenant, false); }
+
+// ------------------------------------------------------------------ Événements du ciel
+
+namespace {
+long joursCivils(int a, int m, int j) {  // jours depuis le 1er janvier 1970 (calendrier grégorien)
+    a -= m <= 2;
+    const long ere = (a >= 0 ? a : a - 399) / 400;
+    const long ae = a - ere * 400;
+    const long aj = (153 * (m + (m > 2 ? -3 : 9)) + 2) / 5 + j - 1;
+    const long ee = ae * 365 + ae / 4 - ae / 100 + aj;
+    return ere * 146097 + ee - 719468;
+}
+
+struct LigneCiel {
+    long jour = 0;          // jours depuis 1970 (date locale)
+    int minutes = -1;       // heure locale en minutes, -1 si sans heure
+    std::string type, titre, detail;
+    bool nuit = false;
+    double k = 0;           // Lune : éclairement
+};
+
+uint32_t couleurType(const std::string& t) {
+    if (t == "eclipse") return 0xFF9F43;
+    if (t == "meteores") return 0x7FD3FF;
+    if (t == "planete") return 0xFFB86B;
+    if (t == "conjonction") return 0xC9A7FF;
+    if (t == "saison") return 0xFFD36B;
+    return 0xF2EAD2;  // Lune
+}
+
+void iconeType(Canevas& c, int x, int y, const LigneCiel& l) {
+    const uint32_t col = couleurType(l.type);
+    if (l.type == "lune") {
+        if (l.k > 0.5) c.fillSmoothCircle(x, y, 11, C(0xF4EDCF));
+        else { c.fillSmoothCircle(x, y, 11, C(0x151A24)); c.drawCircle(x, y, 11, C(0x55627A)); }
+    } else if (l.type == "eclipse") {
+        c.fillSmoothCircle(x, y, 12, C(col));
+        c.fillSmoothCircle(x + 3, y - 1, 11, C(0x151A24));
+    } else if (l.type == "meteores") {
+        for (int i = 0; i < 3; ++i) {
+            const int ox = x - 10 + i * 7, oy = y - 9 + i * 6;
+            c.drawLine(ox, oy, ox + 10, oy + 6, C(melange(coul::FOND, col, 0.5f)));
+            c.fillSmoothCircle(ox + 11, oy + 7, 2, C(col));
+        }
+    } else if (l.type == "planete") {
+        c.fillSmoothCircle(x, y, 10, C(col));
+        c.fillArc(x, y, 0, 10, 90, 270, C(melange(coul::CASE, col, 0.35f)));  // côté nuit
+    } else if (l.type == "conjonction") {
+        c.fillSmoothCircle(x - 5, y + 2, 6, C(col));
+        c.fillSmoothCircle(x + 7, y - 4, 4, C(0xF2EAD2));
+    } else {  // saison : petit soleil
+        c.fillSmoothCircle(x, y, 7, C(col));
+        for (int a = 0; a < 360; a += 45)
+            c.drawLine(x + 9 * std::cos(a * M_PI / 180), y + 9 * std::sin(a * M_PI / 180), x + 12 * std::cos(a * M_PI / 180),
+                       y + 12 * std::sin(a * M_PI / 180), C(col));
     }
+}
+}  // namespace
+
+void pageEvenements(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t maintenant) {
+    const int dec = m.decalageUtc;
+    c.fillScreen(C(coul::FOND));
+    etiquette(c, "ÉVÉNEMENTS DU CIEL À NE PAS RATER", 24, 20, B24, 0xC9A7FF, 3);
+    c.drawFastHLine(0, 63, 800, C(coul::LIGNE));
+    const struct tm auj = heureLocale(maintenant, dec);
+    const long aujourdhui = joursCivils(auj.tm_year + 1900, auj.tm_mon + 1, auj.tm_mday);
+
+    std::vector<LigneCiel> lignes;
+    for (int i = 0; i < d.nbEvenements; ++i) {
+        const Evenement& e = d.evenements[i];
+        int a = 0, mo = 0, j = 0, h = -1, mi = 0;
+        if (sscanf(e.date.c_str(), "%d-%d-%d", &a, &mo, &j) != 3) continue;
+        LigneCiel l;
+        l.jour = joursCivils(a, mo, j);
+        if (l.jour < aujourdhui) continue;
+        if (sscanf(e.heure.c_str(), "%d:%d", &h, &mi) == 2) l.minutes = h * 60 + mi;
+        l.type = e.type;
+        l.titre = e.titre;
+        l.detail = e.detail;
+        l.nuit = e.nuit;
+        lignes.push_back(l);
+    }
+    // Nouvelles et pleines lunes, calculées par l'écran
+    PhaseLune p[12];
+    const int n = phasesPrincipales(maintenant - 86400, maintenant + 120L * 86400, p, 12);
+    for (int i = 0; i < n; ++i) {
+        if (p[i].type != 0 && p[i].type != 2) continue;
+        const struct tm t = heureLocale(p[i].t, dec);
+        LigneCiel l;
+        l.jour = joursCivils(t.tm_year + 1900, t.tm_mon + 1, t.tm_mday);
+        if (l.jour < aujourdhui) continue;
+        l.minutes = t.tm_hour * 60 + t.tm_min;
+        l.type = "lune";
+        l.k = p[i].type == 2 ? 1 : 0;
+        l.titre = p[i].type == 2 ? "Pleine lune" : "Nouvelle lune";
+        l.detail = p[i].type == 2 ? "La Lune se lève vers le coucher du Soleil et éclaire le ciel toute la nuit."
+                                  : "Pas de Lune dans le ciel de la nuit : le moment idéal pour la Voie lactée et les galaxies.";
+        lignes.push_back(l);
+    }
+    std::stable_sort(lignes.begin(), lignes.end(), [](const LigneCiel& x, const LigneCiel& y) {
+        return x.jour != y.jour ? x.jour < y.jour : (x.minutes < 0 ? 1200 : x.minutes) < (y.minutes < 0 ? 1200 : y.minutes);
+    });
+
+    if (lignes.empty()) {
+        texte(c, d.ok ? "Aucun événement à venir pour le moment" : "Données pas encore reçues", 400, 220, S21, coul::GRIS, CENTRE);
+    }
+    const int y0 = 72, pas = 62;
+    for (size_t i = 0; i < lignes.size() && i < 6; ++i) {
+        const LigneCiel& l = lignes[i];
+        const int y = y0 + static_cast<int>(i) * pas;
+        const uint32_t col = couleurType(l.type);
+        c.fillSmoothRoundRect(16, y, 768, pas - 6, 10, C(coul::CASE));
+        c.fillSmoothRoundRect(16, y, 5, pas - 6, 2, C(col));
+        // date
+        const time_t midi = static_cast<time_t>(l.jour) * 86400 + 12 * 3600;  // jour civil, sans fuseau
+        struct tm dt;
+        gmtime_r(&midi, &dt);
+        texte(c, std::to_string(dt.tm_mday), 58, y + 8, B24, col, CENTRE);
+        texte(c, majuscules(MOIS_COURTS[dt.tm_mon]), 58, y + 34, B12, coul::GRIS, CENTRE);
+        iconeType(c, 118, y + (pas - 6) / 2, l);
+        // titre et détail
+        texteLimite(c, l.titre, 146, y + 4, 470, B18, coul::BLANC);
+        texteMultiligne(c, l.detail, 146, y + 25, 490, S14, coul::GRIS, 16, 2);
+        // quand
+        const long dj = l.jour - aujourdhui;
+        std::string quand = dj == 0 ? (l.nuit ? "cette nuit" : "aujourd'hui") : dj == 1 ? (l.nuit ? "demain soir" : "demain")
+                                                                                       : "dans " + std::to_string(dj) + " jours";
+        std::string precision;
+        if (l.nuit) {
+            const time_t lendemain = midi + 86400;
+            struct tm d2;
+            gmtime_r(&lendemain, &d2);
+            precision = "nuit du " + std::to_string(dt.tm_mday) + " au " + std::to_string(d2.tm_mday);
+        } else if (l.minutes >= 0) {
+            char b[16];
+            snprintf(b, sizeof b, "%s %d h %02d", JOURS_COURTS[dt.tm_wday], l.minutes / 60, l.minutes % 60);
+            precision = b;
+        } else {
+            precision = std::string(JOURS_COURTS[dt.tm_wday]) + " " + std::to_string(dt.tm_mday) + " " + MOIS_COURTS[dt.tm_mon];
+        }
+        texte(c, quand, 772, y + 8, B15, dj <= 7 ? coul::JAUNE : coul::CYAN, DROITE);
+        texte(c, precision, 772, y + 31, S14, coul::GRIS, DROITE);
+    }
+    texte(c, "Sources : IMO, IMCCE, NASA, NAOJ, go-astronomy · heures de Paris", 24, 456, B12, coul::GRIS_FONCE);
+    pointsPage(c, 748, 462, 4);
 }

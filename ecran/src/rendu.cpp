@@ -415,8 +415,8 @@ void fleche(Canevas& c, int cx, int cy, int L, float a, uint32_t col) {
 }
 
 void pointsPage(Canevas& c, int cx, int cy, int page) {
-    for (int i = 0; i < 3; ++i)
-        c.fillSmoothCircle(cx + (i - 1) * 16, cy, 4, C(i == page ? coul::BLANC : coul::GRIS_TRES_FONCE));
+    for (int i = 0; i < 5; ++i)  // 5 écrans dans le défilement
+        c.fillSmoothCircle(cx + (i - 2) * 16, cy, 4, C(i == page ? coul::BLANC : coul::GRIS_TRES_FONCE));
 }
 
 void iconeWifi(Canevas& c, int x, int y, uint32_t col) {

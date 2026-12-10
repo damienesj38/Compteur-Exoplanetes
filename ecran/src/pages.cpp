@@ -517,15 +517,25 @@ void ecranReglages(Canevas& c, const PrefsUtilisateur& p, const std::string& nom
         {"Affichage (si l'image saute)", nomAffichage},
         {"Logo Escale sous les étoiles", ""},
         {"Orientation de l'écran", ""},
+        {"Écran affiché", ""},
     };
     for (int i = 0; i < REG_LIGNES; ++i) {
         const int y = REG_Y0 + i * REG_PAS;
         c.fillSmoothRoundRect(24, y, 752, REG_H, 8, C(coul::CASE));
-        texte(c, lignes[i][0], 40, y + 7, S17, coul::BLANC);
+        texte(c, lignes[i][0], 40, y + 5, S17, coul::BLANC);
+        if (i == 8) {  // défilement ou écran fixe
+            static const char* const NOMS[NB_PAGES + 1] = {"Tous, 1 min chacun", "Accueil", "Compteur seul", "Météo",
+                                                            "Lune", "Événements"};
+            texte(c, p.ecran == 0 ? "les écrans défilent" : "écran fixe", 190, y + 8, S14, coul::GRIS);
+            texte(c, NOMS[p.ecran], REG_MOINS_X - 20, y + 5, S17, coul::CYAN, DROITE);
+            boutonReglage(c, REG_MOINS_X, y + 3, REG_BTN_L, REG_H - 6, "−", 0x1F3A5C);
+            boutonReglage(c, REG_PLUS_X, y + 3, REG_BTN_L, REG_H - 6, "+", 0x1F3A5C);
+            continue;
+        }
         if (i == 7) {  // deux choix neutres, pas de rouge
             boutonReglage(c, REG_MOINS_X, y + 3, REG_BASCULE_L, REG_H - 6, p.rotation ? "Retournée (180°)" : "Normale",
                           0x1F3A5C, S17);
-            texte(c, p.rotation ? "câble à droite" : "câble à gauche", REG_MOINS_X - 20, y + 9, S14, coul::GRIS, DROITE);
+            texte(c, p.rotation ? "câble à droite" : "câble à gauche", REG_MOINS_X - 20, y + 7, S14, coul::GRIS, DROITE);
             continue;
         }
         if (i == 4 || i == 6) {
@@ -535,7 +545,7 @@ void ecranReglages(Canevas& c, const PrefsUtilisateur& p, const std::string& nom
             boutonReglage(c, REG_MOINS_X, y + 3, REG_BASCULE_L, REG_H - 6, on ? oui : non, on ? 0x1E6B45 : 0x5A2A2A, S17);
             continue;
         }
-        texte(c, lignes[i][1], REG_MOINS_X - 20, y + 4, B24, coul::CYAN, DROITE);
+        texte(c, lignes[i][1], REG_MOINS_X - 20, y + 2, B24, coul::CYAN, DROITE);
         boutonReglage(c, REG_MOINS_X, y + 3, REG_BTN_L, REG_H - 6, "−", 0x1F3A5C);
         boutonReglage(c, REG_PLUS_X, y + 3, REG_BTN_L, REG_H - 6, "+", 0x1F3A5C);
     }

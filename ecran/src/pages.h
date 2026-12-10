@@ -24,7 +24,8 @@ void ecranReglages(Canevas& c, const PrefsUtilisateur& p, const std::string& nom
                    const std::string& infos1, const std::string& infos2);
 
 // Page Réglages : 6 lignes, boutons − et + (ou bascule), puis 2 boutons en bas.
-constexpr int REG_Y0 = 58, REG_PAS = 39, REG_H = 34, REG_LIGNES = 8;
+constexpr int NB_PAGES = 5;  // accueil, compteur, météo, Lune, événements
+constexpr int REG_Y0 = 56, REG_PAS = 34, REG_H = 30, REG_LIGNES = 9;
 constexpr int REG_MOINS_X = 560, REG_PLUS_X = 650, REG_BTN_L = 70, REG_BASCULE_L = 160;
 constexpr int REG_BAS_Y = 372, REG_BAS_H = 48, REG_WIFI_X = 40, REG_WIFI_L = 230, REG_VILLE_X = 290, REG_VILLE_L = 230,
               REG_RETOUR_X = 580, REG_RETOUR_L = 180;

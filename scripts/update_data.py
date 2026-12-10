@@ -171,6 +171,15 @@ def nombre_fr(x: float, decimales: int = 0) -> str:
     return s.replace(",", " ").replace(".", ",")
 
 
+def evenements_a_venir(liste: list, jour: str, nombre: int = 16) -> list:
+    """Prochains événements du ciel (config/evenements.json), à partir du jour donné (AAAA-MM-JJ)."""
+    garde = ("date", "heure", "nuit", "type", "titre", "detail")
+    a_venir = [{k: e[k] for k in garde if k in e} for e in liste
+               if isinstance(e, dict) and e.get("date", "") >= jour and e.get("titre")]
+    a_venir.sort(key=lambda e: (e["date"], e.get("heure", "")))
+    return a_venir[:nombre]
+
+
 def charger_json(chemin: Path, defaut):
     try:
         return json.loads(chemin.read_text(encoding="utf-8"))
@@ -916,6 +925,7 @@ def main() -> int:
         "kp": etat.get("kp"),
         "youtube": etat.get("youtube"),
         "exo_recentes": {"source": etat.get("exo_recentes_source"), "liste": etat.get("exo_recentes") or []},
+        "evenements": evenements_a_venir(charger_json(CONFIG / "evenements.json", {}).get("evenements", []), jour.isoformat()),
         "firmware": reglages.get("firmware", {"version": "0.0.0", "url": ""}),
         "alertes": alertes,
     }

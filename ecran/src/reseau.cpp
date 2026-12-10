@@ -111,6 +111,17 @@ bool lireDonneesCompteur(DonneesCompteur& d) {
         x.vues = v["vues"] | -1;
     }
 
+    for (JsonObjectConst e : doc["evenements"].as<JsonArrayConst>()) {
+        if (n.nbEvenements >= NB_EVENEMENTS) break;
+        Evenement& x = n.evenements[n.nbEvenements++];
+        x.date = chaine(e["date"]);
+        x.heure = chaine(e["heure"]);
+        x.type = chaine(e["type"]);
+        x.titre = chaine(e["titre"]);
+        x.detail = chaine(e["detail"]);
+        x.nuit = e["nuit"] | false;
+    }
+
     JsonObjectConst er = doc["exo_recentes"];
     n.exoSource = chaine(er["source"]);
     for (JsonObjectConst p : er["liste"].as<JsonArrayConst>()) {

@@ -41,7 +41,6 @@ EtatEcran etat;
 PrefsUtilisateur pu;
 int affichageAuDemarrage = 0;
 int imageAnim = 0;
-int imageLune = 0;  // animation du schéma de la phase de la Lune
 // Saisie de la ville au clavier
 bool saisieVille = false;
 std::string saisie, infoSaisie;
@@ -49,6 +48,7 @@ uint32_t couleurInfo = coul::GRIS;
 uint32_t tMiniature = 0;
 time_t derniereSeconde = 0;
 uint32_t tAnim = 0;
+uint32_t tPage = 0;  // dernier changement d'écran (défilement)
 uint32_t tReveil = 0;           // écran rallumé un instant la nuit (luminosité 0)
 bool reveilActif = false;
 
@@ -99,8 +99,8 @@ void dessiner() {
     if (menuReinit) ecranReinitialisation(canevas);
     else if (saisieVille) ecranSaisieVille(canevas, saisie, infoSaisie, couleurInfo);
     else if (etat.reglages) dessinerReglages();
-    else if (etat.vue == 1) ficheLune(canevas, meteo, maintenant, imageAnim);
-    else if (etat.vue == 8) ficheLuneSchema(canevas, meteo, maintenant, imageLune);
+    else if (etat.vue == 1) ficheLune(canevas, meteo, maintenant);
+    else if (etat.vue == 8) ficheLuneSchema(canevas, meteo, maintenant);
     else if (etat.vue == 2) ficheLancements(canevas, donnees, meteo, maintenant);
     else if (etat.vue == 3) ficheAurores(canevas, donnees, meteo, maintenant, imageAnim);
     else if (etat.vue == 4) ficheAstronautes(canevas, donnees);
@@ -109,6 +109,8 @@ void dessiner() {
     else if (etat.vue == 7) ficheYoutube(canevas, donnees);
     else if (etat.page == 0) pageAccueil(canevas, donnees, meteo, reglages, maintenant, etat);
     else if (etat.page == 1) pageCompteur(canevas, donnees, meteo, maintenant, etat);
+    else if (etat.page == 3) schemaLune(canevas, meteo, maintenant, true);
+    else if (etat.page == 4) pageEvenements(canevas, donnees, meteo, maintenant);
     else pageMeteo(canevas, meteo, reglages, maintenant);
     afficher();
     aRedessiner = false;
@@ -129,9 +131,13 @@ void demarrerAlerte() {
     aRedessiner = true;
 }
 
+// Écran affiché au repos : l'écran fixe choisi dans les réglages, sinon celui du défilement en cours.
+int pageRepos() { return pu.ecran > 0 ? pu.ecran - 1 : etat.page; }
+
 void finirAlerte() {
     etat.alerte = false;
-    etat.page = 0;
+    etat.page = pu.ecran > 0 ? pu.ecran - 1 : 0;
+    tPage = millis();
     aRedessiner = true;
 }
 
@@ -152,6 +158,8 @@ void chargerPrefs() {
     pu.alerte = prefs.getBool("alerte", true);
     pu.logo = prefs.getBool("logo", true);
     pu.rotation = prefs.getBool("rotation", false);
+    pu.ecran = std::min(NB_PAGES, std::max(0, static_cast<int>(prefs.getInt("ecran", 0))));
+    etat.page = pu.ecran > 0 ? pu.ecran - 1 : 0;
     etat.logo = pu.logo;
     pu.affichage = prefs.getInt("affichage4", 0) % nombreReglagesAffichage();
     affichageAuDemarrage = pu.affichage;
@@ -164,6 +172,8 @@ void ouvrirReglages() {
 
 void fermerReglages() {
     etat.reglages = false;
+    if (pu.ecran > 0) etat.page = pu.ecran - 1;  // écran fixe choisi : on y va directement
+    tPage = millis();
     derniereLuminosite = -1;
     reglerLuminosite();
     aRedessiner = true;
@@ -297,6 +307,10 @@ void toucherReglages(int x, int y) {
         case 5:
             pu.affichage = (pu.affichage + sens + nombreReglagesAffichage()) % nombreReglagesAffichage();
             prefs.putInt("affichage4", pu.affichage);
+            break;
+        case 8:
+            pu.ecran = (pu.ecran + sens + NB_PAGES + 1) % (NB_PAGES + 1);
+            prefs.putInt("ecran", pu.ecran);
             break;
     }
     aRedessiner = true;
@@ -544,18 +558,11 @@ void gestes() {
     }
     if (etat.vue == 1 && appuiCourt && toucheLuneDetail(xDernier, yDernier)) {  // « pourquoi cette phase ? »
         etat.vue = 8;
-        imageLune = 0;
-        aRedessiner = true;
-        return;
-    }
-    if (etat.vue == 8 && appuiCourt && !toucheRetour(xDernier, yDernier)) {  // rejouer l'animation
-        imageLune = 0;
         aRedessiner = true;
         return;
     }
     if (etat.vue == 8 && appuiCourt && toucheRetour(xDernier, yDernier)) {  // retour à la fiche Lune
         etat.vue = 1;
-        imageAnim = IMAGES_SCHEMA_LUNE;  // petite animation déjà vue : affichée à sa place du jour
         aRedessiner = true;
         return;
     }
@@ -580,7 +587,8 @@ void gestes() {
         }
     }
     if (abs(dx) > 90 && abs(dx) > abs(dy)) {
-        etat.page = dx < 0 ? (etat.page + 1) % 3 : (etat.page + 2) % 3;
+        etat.page = dx < 0 ? (etat.page + 1) % NB_PAGES : (etat.page + NB_PAGES - 1) % NB_PAGES;
+        tPage = millis();
         aRedessiner = true;
     }
 }
@@ -637,12 +645,19 @@ void loop() {
         if (t - tAlerte > DUREE_ALERTE) finirAlerte();
     } else if (alerteEnAttente && !heureCalme(maintenant)) {
         demarrerAlerte();
-    } else if ((etat.page != 0 || etat.reglages || etat.vue || saisieVille) && !menuReinit &&
+    } else if ((etat.page != pageRepos() || etat.reglages || etat.vue || saisieVille) && !menuReinit &&
                t - tInteraction > RETOUR_ACCUEIL) {
         saisieVille = false;
         if (etat.reglages) fermerReglages();
-        etat.page = 0;
+        etat.page = pageRepos();
         etat.vue = 0;
+        tPage = t;
+        aRedessiner = true;
+    } else if (pu.ecran == 0 && !etat.reglages && !etat.vue && !saisieVille && !menuReinit && !doigtPose &&
+               t - tPage > DUREE_ECRAN && t - tInteraction > DUREE_ECRAN) {
+        // Défilement : on passe à l'écran suivant toutes les minutes
+        etat.page = (etat.page + 1) % NB_PAGES;
+        tPage = t;
         aRedessiner = true;
     }
     if (reveilActif && t - tReveil > 60000) {
@@ -672,18 +687,6 @@ void loop() {
             blocLancement(canevas, donnees, meteo, maintenant);
             afficherZone(ZONE_LANCEMENT_X0, ZONE_LANCEMENT_Y0, ZONE_LANCEMENT_X1, ZONE_LANCEMENT_Y1);
         }
-    } else if (etat.vue == 8 && imageLune < IMAGES_SCHEMA_LUNE && !doigtPose && t - tAnim > 110) {
-        // Schéma de la Lune : seule la zone du dessin est recopiée
-        tAnim = t;
-        ++imageLune;
-        ficheLuneSchema(canevas, meteo, maintenant, imageLune, false);
-        afficherLignes(SCHEMA_Y0, SCHEMA_Y1);
-    } else if (etat.vue == 1 && imageAnim < IMAGES_SCHEMA_LUNE && !etat.reglages && !menuReinit && !doigtPose && t - tAnim > 110) {
-        // Petite animation Soleil-Terre-Lune de la fiche Lune : seule sa zone est recopiée
-        tAnim = t;
-        ++imageAnim;
-        miniSchemaLune(canevas, maintenant, imageAnim);
-        afficherZone(MINI_X0, MINI_Y0, MINI_X1, MINI_Y1);
     } else if (etat.vue == 3 && !etat.reglages && !menuReinit && !doigtPose && t - tAnim > 250) {
         // Aurore animée : seul le paysage est redessiné et recopié.
         tAnim = t;
