@@ -269,11 +269,11 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-10T06:53:14Z"
+  "le": "2026-12-10T10:22:33Z"
  },
  "kp": {
   "actuel": 2.0,
-  "le": "2026-12-10T06:00:00Z",
+  "le": "2026-12-10T09:00:00Z",
   "max_24h": 2.33
  },
  "exo_recentes": [
@@ -422,7 +422,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 443,
+    "vues": 444,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -438,7 +438,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 742,
+    "vues": 743,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -478,7 +478,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3211,
+    "vues": 3212,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -493,5 +493,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-10T06:53:14Z"
+ "youtube_le": "2026-12-10T10:22:33Z"
 }
