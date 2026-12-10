@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-09T16:45:53Z",
+ "genere_le": "2026-12-10T06:53:14Z",
  "exoplanetes": {
   "total": 8753,
   "libelle": "Objets extrasolaires confirmés",
@@ -83,37 +83,23 @@
    {
     "date": "2026-12-09",
     "total": 8753
+   },
+   {
+    "date": "2026-12-10",
+    "total": 8753
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-09",
-  "id": "matiere_ordinaire",
-  "valeur": "5",
-  "unite": "%",
-  "legende": "Part de la matière ordinaire dans l'Univers",
-  "texte": "La matière ordinaire, celle des étoiles et de nous, ne représente qu'environ 5 % de l'Univers.",
-  "explication": "Tout ce que nous connaissons, atomes, étoiles, planètes et êtres vivants, ne fait qu'environ 5 % du contenu de l'Univers. Et la plus grande partie de cette matière ordinaire n'est même pas dans les étoiles, mais dans du gaz diffus entre les galaxies."
+  "date": "2026-12-10",
+  "id": "troyens",
+  "valeur": "14 000",
+  "unite": "et plus",
+  "legende": "Astéroïdes troyens sur l'orbite de Jupiter",
+  "texte": "Plus de 14 000 astéroïdes troyens partagent l'orbite de Jupiter.",
+  "explication": "Les astéroïdes troyens se regroupent en deux essaims, 60° devant et 60° derrière Jupiter sur son orbite, aux points de Lagrange L4 et L5, où ils restent stables. Ils portent des noms de héros de la guerre de Troie. La sonde Lucy doit en survoler plusieurs à partir de 2027."
  },
  "lancements": [
-  {
-   "nom": "Long March 4B | Unknown Payload",
-   "fusee": "Long March 4B",
-   "fusee_complete": "Long March 4B",
-   "mission": "Charge non communiquée",
-   "operateur": "China Aerospace Science and Technology Corporation",
-   "net": "2026-12-09T23:25:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Launch Area 94 (SLS-2 / 603)",
-   "lieu": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "lieu_court": "Jiuquan",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "",
-   "orbite": "Unknown",
-   "description_en": "Details TBD."
-  },
   {
    "nom": "Falcon 9 Block 5 | NROL-53",
    "fusee": "Falcon 9",
@@ -156,9 +142,9 @@
    "fusee_complete": "Electron",
    "mission": "BlackSky Gen-3 6",
    "operateur": "Rocket Lab",
-   "net": "2026-12-11T06:00:00Z",
-   "statut": "TBC",
-   "statut_fr": "À confirmer",
+   "net": "2026-12-11T13:15:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
    "pas_de_tir": "Unknown Pad",
    "lieu": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "lieu_court": "Mahia (N.-Z.)",
@@ -185,6 +171,24 @@
    "type_mission": "Mission gouvernementale",
    "orbite": "Orbite polaire",
    "description_en": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program. The Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability…"
+  },
+  {
+   "nom": "Long March 12 | SatNet LEO Group TBD?",
+   "fusee": "Long March 12",
+   "fusee_complete": "Long March 12",
+   "mission": "SatNet LEO Group TBD?",
+   "operateur": "China Aerospace Science and Technology Corporation",
+   "net": "2026-12-14T07:25:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Commercial LC-2",
+   "lieu": "Wenchang Space Launch Site, People's Republic of China",
+   "lieu_court": "Wenchang",
+   "pays": "CHN",
+   "pays2": "CN",
+   "type_mission": "Télécommunications",
+   "orbite": "Orbite basse",
+   "description_en": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. The constellation will eventually consists of 13000 satellites."
   }
  ],
  "espace": {
@@ -269,7 +273,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 14
+      "jours": 15
      },
      {
       "nom": "Wu Yi",
@@ -277,19 +281,19 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 14
+      "jours": 15
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-09T16:45:53Z",
+  "le": "2026-12-10T06:53:14Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 1.67,
-  "le": "2026-12-09T15:00:00Z",
-  "max_24h": 3.67
+  "actuel": 2.0,
+  "le": "2026-12-10T06:00:00Z",
+  "max_24h": 2.33
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -299,7 +303,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 420,
+    "vues": 443,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -339,7 +343,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4294,
+    "vues": 4296,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -347,7 +351,7 @@
     "id": "-A9fYTqsLZc",
     "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
     "date": "2025-11-25",
-    "vues": 726,
+    "vues": 727,
     "court": false,
     "miniature": "miniatures/-A9fYTqsLZc.jpg"
    },
@@ -355,7 +359,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3204,
+    "vues": 3211,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
