@@ -1,19 +1,19 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-10T10:22:33Z",
+ "genere_le": "2026-12-11T00:12:36Z",
  "exoplanetes": {
-  "total": 8753,
+  "total": 8756,
   "libelle": "Objets extrasolaires confirmés",
-  "maj_catalogue": "2026-12-06",
+  "maj_catalogue": "2026-12-10",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 0,
-  "nouvelles_7j": 2,
+  "nouvelles_24h": 3,
+  "nouvelles_7j": 5,
   "nouvelles_30j": null,
   "derniere_variation": {
-   "le": "2026-12-05T14:23:34Z",
-   "de": 8751,
-   "a": 8753,
-   "nombre": 2
+   "le": "2026-12-11T00:12:36Z",
+   "de": 8753,
+   "a": 8756,
+   "nombre": 3
   },
   "historique_30j": [
    {
@@ -87,37 +87,23 @@
    {
     "date": "2026-12-10",
     "total": 8753
+   },
+   {
+    "date": "2026-12-11",
+    "total": 8756
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-10",
-  "id": "troyens",
-  "valeur": "14 000",
+  "date": "2026-12-11",
+  "id": "geocroiseurs",
+  "valeur": "42 000",
   "unite": "et plus",
-  "legende": "Astéroïdes troyens sur l'orbite de Jupiter",
-  "texte": "Plus de 14 000 astéroïdes troyens partagent l'orbite de Jupiter.",
-  "explication": "Les astéroïdes troyens se regroupent en deux essaims, 60° devant et 60° derrière Jupiter sur son orbite, aux points de Lagrange L4 et L5, où ils restent stables. Ils portent des noms de héros de la guerre de Troie. La sonde Lucy doit en survoler plusieurs à partir de 2027."
+  "legende": "Astéroïdes géocroiseurs connus",
+  "texte": "Près de 42 000 astéroïdes géocroiseurs étaient connus mi-2026 (ESA).",
+  "explication": "Un géocroiseur est un astéroïde dont l'orbite passe à moins de 1,3 fois la distance Terre-Soleil du Soleil, donc pas loin de l'orbite terrestre. Leur nombre connu augmente chaque année avec les télescopes de surveillance, comme l'observatoire Vera Rubin au Chili, entré en service en 2025."
  },
  "lancements": [
-  {
-   "nom": "Falcon 9 Block 5 | NROL-53",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "NROL-53",
-   "operateur": "SpaceX",
-   "net": "2026-12-10T14:00:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Mission gouvernementale",
-   "orbite": "Unknown",
-   "description_en": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit."
-  },
   {
    "nom": "Long March 4B | Unknown Payload",
    "fusee": "Long March 4B",
@@ -137,12 +123,48 @@
    "description_en": "Details TBD."
   },
   {
+   "nom": "Angara 1.2 | Kosmos (Unknown Payload)",
+   "fusee": "Angara 1.2",
+   "fusee_complete": "Angara 1.2",
+   "mission": "Kosmos (Unknown Payload)",
+   "operateur": "Russian Space Forces",
+   "net": "2026-12-11T06:00:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "35/1",
+   "lieu": "Plesetsk Cosmodrome, Russian Federation",
+   "lieu_court": "Plessetsk",
+   "pays": "RUS",
+   "pays2": "RU",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Orbite héliosynchrone",
+   "description_en": "Classified satellite(s) for the Russian military."
+  },
+  {
+   "nom": "Falcon 9 Block 5 | NROL-53",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "NROL-53",
+   "operateur": "SpaceX",
+   "net": "2026-12-11T14:00:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Unknown",
+   "description_en": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit."
+  },
+  {
    "nom": "Electron | BlackSky Gen-3 6",
    "fusee": "Electron",
    "fusee_complete": "Electron",
    "mission": "BlackSky Gen-3 6",
    "operateur": "Rocket Lab",
-   "net": "2026-12-11T13:15:00Z",
+   "net": "2026-12-12T12:45:00Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Unknown Pad",
@@ -160,7 +182,7 @@
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "USSF-321",
    "operateur": "SpaceX",
-   "net": "2026-12-13T00:20:00Z",
+   "net": "2026-12-14T00:11:00Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
@@ -171,24 +193,6 @@
    "type_mission": "Mission gouvernementale",
    "orbite": "Orbite polaire",
    "description_en": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program. The Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability…"
-  },
-  {
-   "nom": "Long March 12 | SatNet LEO Group TBD?",
-   "fusee": "Long March 12",
-   "fusee_complete": "Long March 12",
-   "mission": "SatNet LEO Group TBD?",
-   "operateur": "China Aerospace Science and Technology Corporation",
-   "net": "2026-12-14T07:25:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Commercial LC-2",
-   "lieu": "Wenchang Space Launch Site, People's Republic of China",
-   "lieu_court": "Wenchang",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "Télécommunications",
-   "orbite": "Orbite basse",
-   "description_en": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. The constellation will eventually consists of 13000 satellites."
   }
  ],
  "espace": {
@@ -203,7 +207,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 148
+      "jours": 149
      },
      {
       "nom": "Anil Menon",
@@ -211,7 +215,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 148
+      "jours": 149
      },
      {
       "nom": "Anna Kikina",
@@ -219,7 +223,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 148
+      "jours": 149
      },
      {
       "nom": "Joshua Kutryk",
@@ -227,7 +231,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 69
+      "jours": 70
      },
      {
       "nom": "Luke Delaney",
@@ -235,7 +239,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 69
+      "jours": 70
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -243,7 +247,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 69
+      "jours": 70
      },
      {
       "nom": "Jessica Watkins",
@@ -251,7 +255,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 69
+      "jours": 70
      }
     ],
     "equipage": 7
@@ -265,7 +269,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 199
+      "jours": 200
      },
      {
       "nom": "Tang Hongbo",
@@ -287,13 +291,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-10T10:22:33Z",
+  "le": "2026-12-11T00:12:36Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 2.0,
-  "le": "2026-12-10T09:00:00Z",
-  "max_24h": 2.33
+  "actuel": 1.67,
+  "le": "2026-12-11T00:00:00Z",
+  "max_24h": 1.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -303,7 +307,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 444,
+    "vues": 456,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -311,7 +315,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 417,
+    "vues": 418,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -319,7 +323,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 743,
+    "vues": 745,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -335,7 +339,7 @@
     "id": "ZR-UVnTj2No",
     "titre": "ECLIPSE 2026 : Les Mythes et Légendes avec l'astrophysicienne Yaël Nazé",
     "date": "2026-05-25",
-    "vues": 442,
+    "vues": 445,
     "court": false,
     "miniature": "miniatures/ZR-UVnTj2No.jpg"
    },
@@ -343,7 +347,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4296,
+    "vues": 4299,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -351,7 +355,7 @@
     "id": "-A9fYTqsLZc",
     "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
     "date": "2025-11-25",
-    "vues": 727,
+    "vues": 728,
     "court": false,
     "miniature": "miniatures/-A9fYTqsLZc.jpg"
    },
@@ -359,7 +363,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3212,
+    "vues": 3218,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -377,6 +381,45 @@
  "exo_recentes": {
   "source": "exoplanet.eu",
   "liste": [
+   {
+    "nom": "TOI-1701 A b",
+    "etoile": "TOI-1701 A",
+    "methode": "transit",
+    "annee": 2026,
+    "masse_mj": 0.123,
+    "rayon_rj": 0.4247,
+    "periode_j": 1.334,
+    "distance_al": null,
+    "ajoutee": "2026-12-10",
+    "description": "Planète de type Neptune (4,8 fois le rayon de la Terre), fait le tour de son étoile en 32 heures.",
+    "type": "neptune"
+   },
+   {
+    "nom": "TOI-1491 A b",
+    "etoile": "TOI-1491 A",
+    "methode": "transit",
+    "annee": 2026,
+    "masse_mj": 0.0654,
+    "rayon_rj": 0.58,
+    "periode_j": 4.49,
+    "distance_al": null,
+    "ajoutee": "2026-12-10",
+    "description": "Planète de type Neptune (6,5 fois le rayon de la Terre), fait le tour de son étoile en 4,5 jours.",
+    "type": "neptune"
+   },
+   {
+    "nom": "TOI-1264 A b",
+    "etoile": "TOI-1264 A",
+    "methode": "transit",
+    "annee": 2026,
+    "masse_mj": 0.1611,
+    "rayon_rj": 0.6299,
+    "periode_j": 2.744,
+    "distance_al": null,
+    "ajoutee": "2026-12-10",
+    "description": "Planète de type Neptune (7,1 fois le rayon de la Terre), fait le tour de son étoile en 2,7 jours.",
+    "type": "neptune"
+   },
    {
     "nom": "TOI-125 e",
     "etoile": "TOI-125",
@@ -466,45 +509,6 @@
     "distance_al": 179,
     "ajoutee": "2026-12-01",
     "description": "Géante gazeuse (62,7 fois la masse de Jupiter), fait le tour de son étoile en 183 jours.",
-    "type": "geante"
-   },
-   {
-    "nom": "2MASS J0844-4814 b",
-    "etoile": "2MASS J0844-4814",
-    "methode": "astrométrie",
-    "annee": 2026,
-    "masse_mj": 52.2,
-    "rayon_rj": null,
-    "periode_j": 490.71,
-    "distance_al": 433,
-    "ajoutee": "2026-12-01",
-    "description": "Géante gazeuse (52,2 fois la masse de Jupiter), fait le tour de son étoile en 491 jours.",
-    "type": "geante"
-   },
-   {
-    "nom": "2MASS J0323-4542 b",
-    "etoile": "2MASS J0323-4542",
-    "methode": "astrométrie",
-    "annee": 2026,
-    "masse_mj": 35.7,
-    "rayon_rj": null,
-    "periode_j": 623.1,
-    "distance_al": 501,
-    "ajoutee": "2026-12-01",
-    "description": "Géante gazeuse (35,7 fois la masse de Jupiter), fait le tour de son étoile en 623 jours.",
-    "type": "geante"
-   },
-   {
-    "nom": "2MASS J0933-5828 b",
-    "etoile": "2MASS J0933-5828",
-    "methode": "astrométrie",
-    "annee": 2026,
-    "masse_mj": 37.39,
-    "rayon_rj": null,
-    "periode_j": 524.0,
-    "distance_al": 554,
-    "ajoutee": "2026-12-01",
-    "description": "Géante gazeuse (37,4 fois la masse de Jupiter), fait le tour de son étoile en 524 jours.",
     "type": "geante"
    }
   ]
