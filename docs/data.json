@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-11T00:12:36Z",
+ "genere_le": "2026-12-11T15:08:55Z",
  "exoplanetes": {
   "total": 8756,
   "libelle": "Objets extrasolaires confirmés",
@@ -105,60 +105,6 @@
  },
  "lancements": [
   {
-   "nom": "Long March 4B | Unknown Payload",
-   "fusee": "Long March 4B",
-   "fusee_complete": "Long March 4B",
-   "mission": "Charge non communiquée",
-   "operateur": "China Aerospace Science and Technology Corporation",
-   "net": "2026-12-11T03:10:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Launch Complex 9",
-   "lieu": "Taiyuan Satellite Launch Center, People's Republic of China",
-   "lieu_court": "Taiyuan",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "",
-   "orbite": "Unknown",
-   "description_en": "Details TBD."
-  },
-  {
-   "nom": "Angara 1.2 | Kosmos (Unknown Payload)",
-   "fusee": "Angara 1.2",
-   "fusee_complete": "Angara 1.2",
-   "mission": "Kosmos (Unknown Payload)",
-   "operateur": "Russian Space Forces",
-   "net": "2026-12-11T06:00:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "35/1",
-   "lieu": "Plesetsk Cosmodrome, Russian Federation",
-   "lieu_court": "Plessetsk",
-   "pays": "RUS",
-   "pays2": "RU",
-   "type_mission": "Mission gouvernementale",
-   "orbite": "Orbite héliosynchrone",
-   "description_en": "Classified satellite(s) for the Russian military."
-  },
-  {
-   "nom": "Falcon 9 Block 5 | NROL-53",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "NROL-53",
-   "operateur": "SpaceX",
-   "net": "2026-12-11T14:00:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Mission gouvernementale",
-   "orbite": "Unknown",
-   "description_en": "Classified payload for the National Reconnaissance Office. It is suspected to be a next-generation radar imaging satellite based on the launch azimuth that shows it being launched to a retrograde orbit."
-  },
-  {
    "nom": "Electron | BlackSky Gen-3 6",
    "fusee": "Electron",
    "fusee_complete": "Electron",
@@ -193,6 +139,60 @@
    "type_mission": "Mission gouvernementale",
    "orbite": "Orbite polaire",
    "description_en": "A classified mission for the United States Space Force, possibly with a batch of Starshield satellites for the SB-AMTI program. The Space Based Airborne Target Indicator Program (SB-AMTI) aims to enhance the Space Force’s capabilities to the Joint Force through the establishment of a persistent, global capability…"
+  },
+  {
+   "nom": "Long March 12 | SatNet LEO Group TBD?",
+   "fusee": "Long March 12",
+   "fusee_complete": "Long March 12",
+   "mission": "SatNet LEO Group TBD?",
+   "operateur": "China Aerospace Science and Technology Corporation",
+   "net": "2026-12-14T07:25:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Commercial LC-2",
+   "lieu": "Wenchang Space Launch Site, People's Republic of China",
+   "lieu_court": "Wenchang",
+   "pays": "CHN",
+   "pays2": "CN",
+   "type_mission": "Télécommunications",
+   "orbite": "Orbite basse",
+   "description_en": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. The constellation will eventually consists of 13000 satellites."
+  },
+  {
+   "nom": "HASTE | Blizzard",
+   "fusee": "Electron",
+   "fusee_complete": "Electron",
+   "mission": "Blizzard",
+   "operateur": "Rocket Lab",
+   "net": "2026-12-14T17:30:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
+   "lieu": "Wallops Flight Facility, Virginia, USA",
+   "lieu_court": "Wallops",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Suborbital",
+   "description_en": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD."
+  },
+  {
+   "nom": "Kinetica 1 | Unknown Payload",
+   "fusee": "Kinetica 1",
+   "fusee_complete": "Kinetica 1",
+   "mission": "Charge non communiquée",
+   "operateur": "CAS Space",
+   "net": "2026-12-15T03:15:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Yellow Sea (launch location 6)",
+   "lieu": "Haiyang Oriental Spaceport",
+   "lieu_court": "Haiyang Oriental Spaceport",
+   "pays": "CHN",
+   "pays2": "CN",
+   "type_mission": "",
+   "orbite": "Unknown",
+   "description_en": "Details TBD."
   }
  ],
  "espace": {
@@ -207,7 +207,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 149
+      "jours": 150
      },
      {
       "nom": "Anil Menon",
@@ -215,7 +215,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 149
+      "jours": 150
      },
      {
       "nom": "Anna Kikina",
@@ -223,7 +223,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 149
+      "jours": 150
      },
      {
       "nom": "Joshua Kutryk",
@@ -269,7 +269,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 200
+      "jours": 201
      },
      {
       "nom": "Tang Hongbo",
@@ -277,7 +277,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 15
+      "jours": 16
      },
      {
       "nom": "Wu Yi",
@@ -285,18 +285,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 15
+      "jours": 16
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-11T00:12:36Z",
+  "le": "2026-12-11T15:08:55Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 1.67,
-  "le": "2026-12-11T00:00:00Z",
+  "actuel": 1.33,
+  "le": "2026-12-11T15:00:00Z",
   "max_24h": 1.67
  },
  "youtube": {
@@ -307,7 +307,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 456,
+    "vues": 459,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -315,7 +315,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 418,
+    "vues": 419,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -323,7 +323,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 745,
+    "vues": 747,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -339,7 +339,7 @@
     "id": "ZR-UVnTj2No",
     "titre": "ECLIPSE 2026 : Les Mythes et Légendes avec l'astrophysicienne Yaël Nazé",
     "date": "2026-05-25",
-    "vues": 445,
+    "vues": 446,
     "court": false,
     "miniature": "miniatures/ZR-UVnTj2No.jpg"
    },
@@ -347,7 +347,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4299,
+    "vues": 4300,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -363,7 +363,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3218,
+    "vues": 3219,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
