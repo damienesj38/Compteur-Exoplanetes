@@ -18,7 +18,8 @@
   "2026-12-08": 8753,
   "2026-12-09": 8753,
   "2026-12-10": 8753,
-  "2026-12-11": 8756
+  "2026-12-11": 8756,
+  "2026-12-12": 8756
  },
  "dernier_total": 8756,
  "date_catalogue": "2026-12-10",
@@ -30,7 +31,7 @@
    "fusee_complete": "Electron",
    "mission": "BlackSky Gen-3 6",
    "operateur": "Rocket Lab",
-   "net": "2026-12-12T12:45:00Z",
+   "net": "2026-12-13T12:15:00Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Unknown Pad",
@@ -134,16 +135,17 @@
   "fast": "2026-12-08",
   "matiere_ordinaire": "2026-12-09",
   "troyens": "2026-12-10",
-  "geocroiseurs": "2026-12-11"
+  "geocroiseurs": "2026-12-11",
+  "lune_distance_moy": "2026-12-12"
  },
  "chiffre_courant": {
-  "date": "2026-12-11",
-  "id": "geocroiseurs",
-  "valeur": "42 000",
-  "unite": "et plus",
-  "legende": "Astéroïdes géocroiseurs connus",
-  "texte": "Près de 42 000 astéroïdes géocroiseurs étaient connus mi-2026 (ESA).",
-  "explication": "Un géocroiseur est un astéroïde dont l'orbite passe à moins de 1,3 fois la distance Terre-Soleil du Soleil, donc pas loin de l'orbite terrestre. Leur nombre connu augmente chaque année avec les télescopes de surveillance, comme l'observatoire Vera Rubin au Chili, entré en service en 2025."
+  "date": "2026-12-12",
+  "id": "lune_distance_moy",
+  "valeur": "384 400",
+  "unite": "km",
+  "legende": "Distance moyenne Terre-Lune",
+  "texte": "La Lune est en moyenne à 384 400 km de la Terre.",
+  "explication": "384 400 km, c'est environ 30 fois le diamètre de la Terre, ou près de dix fois le tour de la Terre par l'équateur. Les astronautes d'Apollo mettaient environ trois jours pour faire le trajet."
  },
  "derniere_variation": {
   "le": "2026-12-11T00:12:36Z",
@@ -187,7 +189,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 70
+      "jours": 71
      },
      {
       "nom": "Luke Delaney",
@@ -195,7 +197,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 70
+      "jours": 71
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -203,7 +205,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 70
+      "jours": 71
      },
      {
       "nom": "Jessica Watkins",
@@ -211,7 +213,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 70
+      "jours": 71
      }
     ],
     "equipage": 7
@@ -233,7 +235,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 16
+      "jours": 17
      },
      {
       "nom": "Lai Ka-ying",
@@ -257,7 +259,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 16
+      "jours": 17
      },
      {
       "nom": "Wu Yi",
@@ -265,17 +267,17 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 16
+      "jours": 17
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-12-11T15:08:55Z"
+  "le": "2026-12-12T07:44:00Z"
  },
  "kp": {
   "actuel": 1.33,
-  "le": "2026-12-11T15:00:00Z",
+  "le": "2026-12-12T06:00:00Z",
   "max_24h": 1.67
  },
  "exo_recentes": [
@@ -411,7 +413,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-11T15:08:55Z",
+ "exo_recentes_le": "2026-12-12T07:44:00Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
