@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-12T07:44:00Z",
+ "genere_le": "2026-12-13T00:09:21Z",
  "exoplanetes": {
   "total": 8756,
   "libelle": "Objets extrasolaires confirmés",
@@ -95,17 +95,21 @@
    {
     "date": "2026-12-12",
     "total": 8756
+   },
+   {
+    "date": "2026-12-13",
+    "total": 8756
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-12",
-  "id": "lune_distance_moy",
-  "valeur": "384 400",
-  "unite": "km",
-  "legende": "Distance moyenne Terre-Lune",
-  "texte": "La Lune est en moyenne à 384 400 km de la Terre.",
-  "explication": "384 400 km, c'est environ 30 fois le diamètre de la Terre, ou près de dix fois le tour de la Terre par l'équateur. Les astronautes d'Apollo mettaient environ trois jours pour faire le trajet."
+  "date": "2026-12-13",
+  "id": "meteoroides_vitesse",
+  "valeur": "11",
+  "unite": "à 72 km/s",
+  "legende": "Vitesse d'entrée des météoroïdes",
+  "texte": "Les météoroïdes entrent dans l'atmosphère entre 11 et 72 km/s.",
+  "explication": "11 km/s, c'est la vitesse minimale qu'acquiert tout objet tombant sur la Terre, attiré par sa gravité. 72 km/s, c'est le maximum : un objet arrivant de face cumule la vitesse de la Terre sur son orbite (30 km/s) et la vitesse maximale d'un objet lié au Soleil à cette distance (42 km/s)."
  },
  "lancements": [
   {
@@ -211,7 +215,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 150
+      "jours": 151
      },
      {
       "nom": "Anil Menon",
@@ -219,7 +223,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 150
+      "jours": 151
      },
      {
       "nom": "Anna Kikina",
@@ -227,7 +231,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 150
+      "jours": 151
      },
      {
       "nom": "Joshua Kutryk",
@@ -235,7 +239,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 71
+      "jours": 72
      },
      {
       "nom": "Luke Delaney",
@@ -243,7 +247,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 71
+      "jours": 72
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -251,7 +255,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 71
+      "jours": 72
      },
      {
       "nom": "Jessica Watkins",
@@ -259,7 +263,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 71
+      "jours": 72
      }
     ],
     "equipage": 7
@@ -273,7 +277,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 201
+      "jours": 202
      },
      {
       "nom": "Tang Hongbo",
@@ -295,13 +299,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-12T07:44:00Z",
+  "le": "2026-12-13T00:09:21Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 1.33,
-  "le": "2026-12-12T06:00:00Z",
-  "max_24h": 1.67
+  "actuel": 1.67,
+  "le": "2026-12-13T00:00:00Z",
+  "max_24h": 3.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -311,7 +315,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 459,
+    "vues": 486,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -319,7 +323,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 419,
+    "vues": 432,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -327,7 +331,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 747,
+    "vues": 752,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -335,7 +339,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1080,
+    "vues": 1083,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },
@@ -351,7 +355,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4300,
+    "vues": 4309,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -367,7 +371,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3219,
+    "vues": 3221,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -627,8 +631,5 @@
   "version": "1.6.0",
   "url": "https://damienesj38.github.io/Compteur-Exoplanetes/firmware/compteur-{rev}.bin"
  },
- "alertes": [
-  "YouTube (vidéos longues) : https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYAvEsqVidlYJ80BLENCY0A : HTTP Error 503: Service Unavailable",
-  "YouTube : https://www.youtube.com/feeds/videos.xml?channel_id=UCYAvEsqVidlYJ80BLENCY0A : HTTP Error 503: Service Unavailable"
- ]
+ "alertes": []
 }
