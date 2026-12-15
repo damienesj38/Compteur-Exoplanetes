@@ -21,7 +21,8 @@
   "2026-12-11": 8756,
   "2026-12-12": 8756,
   "2026-12-13": 8756,
-  "2026-12-14": 8756
+  "2026-12-14": 8756,
+  "2026-12-15": 8756
  },
  "dernier_total": 8756,
  "date_catalogue": "2026-12-13",
@@ -140,16 +141,17 @@
   "geocroiseurs": "2026-12-11",
   "lune_distance_moy": "2026-12-12",
   "meteoroides_vitesse": "2026-12-13",
-  "jours_iss": "2026-12-14"
+  "jours_iss": "2026-12-14",
+  "mercure_jour": "2026-12-15"
  },
  "chiffre_courant": {
-  "date": "2026-12-14",
-  "id": "jours_iss",
-  "valeur": "9 538",
+  "date": "2026-12-15",
+  "id": "mercure_jour",
+  "valeur": "176",
   "unite": "jours",
-  "legende": "jours d'ISS habitée",
-  "texte": "La Station spatiale internationale est habitée sans interruption depuis 9 538 jours.",
-  "explication": "Depuis l'arrivée de l'Expédition 1 le 2 novembre 2000, il y a toujours eu des humains à bord de la Station spatiale internationale. Elle fait le tour de la Terre en environ 90 minutes, à quelque 400 km d'altitude, et son équipage voit donc seize levers de Soleil par jour."
+  "legende": "D'un lever de Soleil au suivant sur Mercure",
+  "texte": "Sur Mercure, il s'écoule 176 jours d'un lever de Soleil au suivant.",
+  "explication": "Mercure tourne sur elle-même trois fois pendant qu'elle fait deux fois le tour du Soleil. Résultat : une journée complète, d'un lever de Soleil au suivant, dure deux années mercuriennes. Le jour, le sol dépasse 400 °C ; la nuit, il descend vers -180 °C."
  },
  "derniere_variation": {
   "le": "2026-12-11T00:12:36Z",
@@ -169,7 +171,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 153
+      "jours": 154
      },
      {
       "nom": "Anil Menon",
@@ -177,7 +179,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 153
+      "jours": 154
      },
      {
       "nom": "Anna Kikina",
@@ -185,7 +187,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 153
+      "jours": 154
      },
      {
       "nom": "Joshua Kutryk",
@@ -193,7 +195,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 74
+      "jours": 75
      },
      {
       "nom": "Luke Delaney",
@@ -201,7 +203,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 74
+      "jours": 75
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -209,7 +211,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 74
+      "jours": 75
      },
      {
       "nom": "Jessica Watkins",
@@ -217,7 +219,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 74
+      "jours": 75
      }
     ],
     "equipage": 7
@@ -231,7 +233,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 204
+      "jours": 205
      },
      {
       "nom": "Tang Hongbo",
@@ -239,7 +241,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 19
+      "jours": 20
      },
      {
       "nom": "Lai Ka-ying",
@@ -247,7 +249,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 204
+      "jours": 205
      },
      {
       "nom": "Zhang Zhiyuan",
@@ -255,7 +257,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 204
+      "jours": 205
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -263,7 +265,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 19
+      "jours": 20
      },
      {
       "nom": "Wu Yi",
@@ -271,18 +273,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 19
+      "jours": 20
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-12-14T22:41:24Z"
+  "le": "2026-12-15T16:18:13Z"
  },
  "kp": {
-  "actuel": 3.67,
-  "le": "2026-12-14T21:00:00Z",
-  "max_24h": 3.67
+  "actuel": 2.33,
+  "le": "2026-12-15T15:00:00Z",
+  "max_24h": 2.67
  },
  "exo_recentes": [
   {
@@ -417,7 +419,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-14T22:41:24Z",
+ "exo_recentes_le": "2026-12-15T16:18:13Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -430,7 +432,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 499,
+    "vues": 506,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -438,7 +440,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 444,
+    "vues": 450,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -446,7 +448,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 760,
+    "vues": 762,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -470,7 +472,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4328,
+    "vues": 4330,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -486,7 +488,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3226,
+    "vues": 3228,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -501,5 +503,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-14T22:41:24Z"
+ "youtube_le": "2026-12-15T16:18:13Z"
 }

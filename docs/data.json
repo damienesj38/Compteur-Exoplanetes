@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-14T22:41:24Z",
+ "genere_le": "2026-12-15T16:18:13Z",
  "exoplanetes": {
   "total": 8756,
   "libelle": "Objets extrasolaires confirmés",
@@ -103,17 +103,21 @@
    {
     "date": "2026-12-14",
     "total": 8756
+   },
+   {
+    "date": "2026-12-15",
+    "total": 8756
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-14",
-  "id": "jours_iss",
-  "valeur": "9 538",
+  "date": "2026-12-15",
+  "id": "mercure_jour",
+  "valeur": "176",
   "unite": "jours",
-  "legende": "jours d'ISS habitée",
-  "texte": "La Station spatiale internationale est habitée sans interruption depuis 9 538 jours.",
-  "explication": "Depuis l'arrivée de l'Expédition 1 le 2 novembre 2000, il y a toujours eu des humains à bord de la Station spatiale internationale. Elle fait le tour de la Terre en environ 90 minutes, à quelque 400 km d'altitude, et son équipage voit donc seize levers de Soleil par jour."
+  "legende": "D'un lever de Soleil au suivant sur Mercure",
+  "texte": "Sur Mercure, il s'écoule 176 jours d'un lever de Soleil au suivant.",
+  "explication": "Mercure tourne sur elle-même trois fois pendant qu'elle fait deux fois le tour du Soleil. Résultat : une journée complète, d'un lever de Soleil au suivant, dure deux années mercuriennes. Le jour, le sol dépasse 400 °C ; la nuit, il descend vers -180 °C."
  },
  "lancements": [
   {
@@ -219,7 +223,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 153
+      "jours": 154
      },
      {
       "nom": "Anil Menon",
@@ -227,7 +231,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 153
+      "jours": 154
      },
      {
       "nom": "Anna Kikina",
@@ -235,7 +239,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 153
+      "jours": 154
      },
      {
       "nom": "Joshua Kutryk",
@@ -243,7 +247,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 74
+      "jours": 75
      },
      {
       "nom": "Luke Delaney",
@@ -251,7 +255,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 74
+      "jours": 75
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -259,7 +263,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 74
+      "jours": 75
      },
      {
       "nom": "Jessica Watkins",
@@ -267,7 +271,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 74
+      "jours": 75
      }
     ],
     "equipage": 7
@@ -281,7 +285,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 204
+      "jours": 205
      },
      {
       "nom": "Tang Hongbo",
@@ -289,7 +293,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 19
+      "jours": 20
      },
      {
       "nom": "Wu Yi",
@@ -297,19 +301,19 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 19
+      "jours": 20
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-14T22:41:24Z",
+  "le": "2026-12-15T16:18:13Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 3.67,
-  "le": "2026-12-14T21:00:00Z",
-  "max_24h": 3.67
+  "actuel": 2.33,
+  "le": "2026-12-15T15:00:00Z",
+  "max_24h": 2.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -319,7 +323,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 499,
+    "vues": 506,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -327,7 +331,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 444,
+    "vues": 450,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -335,7 +339,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 760,
+    "vues": 762,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -359,7 +363,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4328,
+    "vues": 4330,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -375,7 +379,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3226,
+    "vues": 3228,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -534,11 +538,31 @@
    "detail": "La nuit la plus longue de l'année commence."
   },
   {
+   "date": "2026-12-21",
+   "heure": "23:22",
+   "type": "conjonction",
+   "titre": "La Lune devant les Pléiades",
+   "detail": "La Lune passe à 0,6° du centre des Pléiades et cache l'étoile Taygète de 23 h 22 à 0 h 21. Aux jumelles."
+  },
+  {
    "date": "2026-12-22",
    "nuit": true,
    "type": "meteores",
    "titre": "Ursides",
    "detail": "Petit essaim, une dizaine de météores par heure. Lune presque pleine, gênante."
+  },
+  {
+   "date": "2026-12-24",
+   "heure": "02:28",
+   "type": "lune",
+   "titre": "Pleine lune au plus près de la Terre",
+   "detail": "Pleine lune quelques heures avant le périgée (356 650 km) : elle paraît un peu plus grosse et plus brillante."
+  },
+  {
+   "date": "2026-12-27",
+   "type": "conjonction",
+   "titre": "La Lune près de Jupiter et Régulus",
+   "detail": "La Lune passe à 2° de Jupiter puis à 1,6° de Régulus, l'étoile la plus brillante du Lion, en soirée."
   },
   {
    "date": "2027-01-03",
@@ -552,6 +576,12 @@
    "type": "meteores",
    "titre": "Quadrantides",
    "detail": "Jusqu'à 80 météores par heure, juste avant la nouvelle lune : très bonnes conditions."
+  },
+  {
+   "date": "2027-01-03",
+   "type": "saison",
+   "titre": "La Terre au plus près du Soleil",
+   "detail": "Périhélie : 147,1 millions de km. C'est bien en hiver que la Terre est au plus près du Soleil."
   },
   {
    "date": "2027-01-24",
@@ -585,6 +615,12 @@
    "detail": "Visible toute la nuit près de Régulus, dans le Lion."
   },
   {
+   "date": "2027-02-20",
+   "type": "conjonction",
+   "titre": "La Lune près de Jupiter",
+   "detail": "La pleine lune passe à 1,3° de Jupiter, le soir de l'éclipse par la pénombre."
+  },
+  {
    "date": "2027-02-21",
    "heure": "00:13",
    "type": "eclipse",
@@ -592,46 +628,14 @@
    "detail": "Visible en France mais discrète : la pleine lune s'assombrit à peine. Début vers 22 h 12 le 20."
   },
   {
-   "date": "2027-03-19",
-   "type": "conjonction",
-   "titre": "La Lune près de Jupiter",
-   "detail": "La Lune passe à 0,9° de Jupiter."
-  },
-  {
-   "date": "2027-03-20",
-   "heure": "21:24",
-   "type": "saison",
-   "titre": "Équinoxe de printemps",
-   "detail": "Le jour et la nuit durent à peu près autant."
-  },
-  {
-   "date": "2027-04-22",
-   "nuit": true,
-   "type": "meteores",
-   "titre": "Lyrides",
-   "detail": "Une vingtaine de météores par heure. Lune presque pleine, très gênante."
-  },
-  {
-   "date": "2027-05-06",
-   "type": "meteores",
-   "titre": "Êta Aquarides",
-   "detail": "Jusqu'à 50 météores par heure au petit matin, sans Lune. Radiant bas depuis la France."
-  },
-  {
-   "date": "2027-05-08",
-   "type": "conjonction",
-   "titre": "Vénus et Saturne",
-   "detail": "Les deux planètes à 0,7° l'une de l'autre, le matin avant l'aube."
-  },
-  {
-   "date": "2027-05-28",
+   "date": "2027-03-17",
    "type": "planete",
-   "titre": "Mercure visible le soir",
-   "detail": "Écartée de 23° du Soleil : la meilleure période de l'année pour la voir le soir."
+   "titre": "Mercure visible le matin",
+   "detail": "Écartée de 28° du Soleil : à chercher bas à l'est avant le lever du Soleil."
   }
  ],
  "firmware": {
-  "version": "1.6.0",
+  "version": "1.7.2",
   "url": "https://damienesj38.github.io/Compteur-Exoplanetes/firmware/compteur-{rev}.bin"
  },
  "alertes": []
