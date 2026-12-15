@@ -327,5 +327,5 @@ class Evenements(unittest.TestCase):
         ev = json.loads((Path(__file__).resolve().parent.parent / "config" / "evenements.json").read_text(encoding="utf-8"))
         for e in ev["evenements"]:
             dt.date.fromisoformat(e["date"])
-            self.assertIn(e["type"], ("eclipse", "meteores", "planete", "conjonction", "saison"))
+            self.assertIn(e["type"], ("eclipse", "meteores", "planete", "conjonction", "saison", "lune"))
             self.assertTrue(e["titre"] and e["detail"])

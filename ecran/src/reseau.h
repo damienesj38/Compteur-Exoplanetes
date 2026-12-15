@@ -6,6 +6,9 @@
 
 #include "model.h"
 
+// Verrou partagé entre la tâche réseau (cœur 0) et l'affichage : protège les données reçues et les miniatures.
+extern SemaphoreHandle_t verrouDonnees;
+
 // Prépare un client HTTPS qui vérifie les certificats (racines Mozilla intégrées).
 void preparerClient(NetworkClientSecure& client);
 

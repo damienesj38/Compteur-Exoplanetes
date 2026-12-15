@@ -1,3 +1,4 @@
+#include <chrono>
 // Simulateur : dessine les pages de l'écran sur ordinateur et les enregistre en
 // images brutes RGB565 (converties en PNG par sim.py). Sert à vérifier la mise en
 // page sans la carte.
@@ -169,9 +170,21 @@ int main() {
     enregistrer(c, "lune_schema");
     schemaLune(c, m, 1796893200, true);
     enregistrer(c, "page4_lune");
-    remplirEvenements(d);
-    pageEvenements(c, d, m, 1796893200);  // 10/12/2026
+    remplirEvenements(d, "2026-12-15");
+    pageEvenements(c, d, m, 1797350400);  // 15/12/2026
     enregistrer(c, "page5_evenements");
+    remplirEvenements(d, "2027-02-04");
+    pageEvenements(c, d, m, 1801731600);
+    enregistrer(c, "page5_evenements_fevrier");
+    remplirEvenements(d, "2027-10-15");
+    pageEvenements(c, d, m, 1823590800);
+    enregistrer(c, "page5_evenements_octobre");
+    remplirEvenements(d, "2027-11-20");
+    pageEvenements(c, d, m, 1826701200);
+    enregistrer(c, "page5_evenements_novembre");
+    remplirEvenements(d, "2027-06-05");
+    pageEvenements(c, d, m, 1812186000);
+    enregistrer(c, "page5_evenements_juin");
     ficheLune(c, m, maintenant);
     enregistrer(c, "fiche_lune");
     ficheLancements(c, d, m, maintenant);
@@ -265,5 +278,20 @@ int main() {
         }
     }
     puts("ok");
+    if (getenv("BANC")) {  // temps de rendu de chaque écran
+        auto mesure = [&](const char* nom, auto f) {
+            f();
+            const auto t0 = std::chrono::steady_clock::now();
+            for (int k = 0; k < 5; ++k) f();
+            const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - t0).count() / 5;
+            printf("%-14s %7.2f ms\n", nom, ms);
+        };
+        mesure("accueil", [&] { pageAccueil(c, d, m, r, maintenant, e); });
+        mesure("compteur", [&] { pageCompteur(c, d, m, maintenant, e); });
+        mesure("meteo", [&] { pageMeteo(c, m, r, maintenant); });
+        mesure("lune", [&] { schemaLune(c, m, maintenant, true); });
+        mesure("evenements", [&] { pageEvenements(c, d, m, maintenant); });
+        mesure("fiche_lune", [&] { ficheLune(c, m, maintenant); });
+    }
     return 0;
 }

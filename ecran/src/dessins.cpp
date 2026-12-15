@@ -344,9 +344,10 @@ void planeteType(Canevas& c, int cx, int cy, int r, const std::string& t, uint32
 // ------------------------------------------------------------------ Rendus réalistes (schéma de la Lune)
 
 namespace {
-float hasard(float x, float y) {  // en double : même résultat que la version web
-    const double n = std::sin(static_cast<double>(x) * 127.1 + static_cast<double>(y) * 311.7) * 43758.5453;
-    return static_cast<float>(n - std::floor(n));
+float hasard(float x, float y) {  // hachage entier : rapide sur l'ESP32 (pas de sinus en double précision)
+    uint32_t h = static_cast<uint32_t>(static_cast<int32_t>(x)) * 374761393u + static_cast<uint32_t>(static_cast<int32_t>(y)) * 668265263u;
+    h = (h ^ (h >> 13)) * 1274126177u;
+    return static_cast<float>(h ^ (h >> 16)) * (1.0f / 4294967296.0f);
 }
 float bruitLisse(float x, float y) {
     const float xi = std::floor(x), yi = std::floor(y), xf = x - xi, yf = y - yi;
@@ -477,14 +478,157 @@ void terreDessus(Canevas& c, int cx, int cy, int r, uint32_t fond) {
 void soleilRealiste(Canevas& c, int cx, int cy, int r, uint32_t fond) {
     for (int i = 10; i >= 1; --i)  // halo
         c.fillSmoothCircle(cx, cy, r + i * r / 19, C(melange(fond, 0xFF9A3C, 0.045f * (11 - i))));
+    // Surface calculée une fois par taille (granulation, assombrissement centre-bord, taches)
+    struct Cache { int r = 0; uint16_t* px = nullptr; };
+    static Cache caches[3];
+    Cache* k = nullptr;
+    for (auto& e : caches) if (e.r == r && e.px) k = &e;
+    const int n = 2 * r + 1;
+    if (!k) {
+        k = &caches[0];
+        for (auto& e : caches) if (!e.px) { k = &e; break; }
+        delete[] k->px;
+        k->px = new uint16_t[n * n];
+        k->r = r;
+        for (int y = -r; y <= r; ++y)
+            for (int x = -r; x <= r; ++x) {
+                const float u = static_cast<float>(x) / r, v = static_cast<float>(y) / r, d2 = u * u + v * v;
+                uint16_t p = 0;
+                if (d2 <= 1) {
+                    const float m = 0.6f + 0.4f * std::sqrt(1 - d2);
+                    const float g = 0.94f + 0.10f * (fbm(u * 18, v * 18, 3) - 0.5f);
+                    const float t = (std::hypot(u - 0.82f, v + 0.25f) < 0.025f || std::hypot(u - 0.86f, v - 0.3f) < 0.018f) ? 0.5f : 1;
+                    const uint32_t q = rvb(255 * m * g * t, 205 * m * m * g * t, 90 * m * m * g * t);
+                    p = static_cast<uint16_t>(((q >> 8) & 0xF800) | ((q >> 5) & 0x07E0) | ((q >> 3) & 0x1F));
+                    if (p == 0) p = 1;
+                }
+                k->px[(y + r) * n + x + r] = p;
+            }
+    }
     const int x0 = std::max(-r, -cx), x1 = std::min(r, 799 - cx);
     for (int y = -r; y <= r; ++y)
         for (int x = x0; x <= x1; ++x) {
+            const uint16_t p = k->px[(y + r) * n + x + r];
+            if (p) c.drawPixel(cx + x, cy + y, p);
+        }
+}
+
+// ------------------------------------------------------------------ Planètes pour les pictogrammes
+
+namespace {
+struct Rvb { float r, g, b; };
+Rvb melangeRvb(Rvb a, Rvb b, float t) { return {a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t}; }
+
+// Couleur de surface (avant éclairage) au point (u, v) du disque, v vers le bas.
+Rvb surface(Astre a, float u, float v) {
+    switch (a) {
+        case Astre::Mars: {
+            Rvb base{196, 92, 52};
+            const float tache = lisse(0.5f, 0.68f, fbm(u * 3 + 7, v * 3 + 2, 4));  // régions sombres
+            base = melangeRvb(base, {110, 52, 36}, 0.75f * tache);
+            if (v < -0.78f + 0.06f * fbm(u * 6, v * 6)) base = {245, 240, 235};  // calotte polaire
+            return base;
+        }
+        case Astre::Jupiter: {
+            const float t = v + 0.05f * (fbm(u * 5 + 3, v * 9 + 1, 3) - 0.5f);
+            const float bande = 0.5f + 0.5f * std::sin(t * 13.0f);
+            Rvb base = melangeRvb({236, 222, 196}, {176, 122, 84}, lisse(0.45f, 0.9f, bande) * (std::fabs(t) < 0.85f ? 1 : 0.4f));
+            const float dx = (u - 0.32f) / 0.2f, dy = (v - 0.32f) / 0.11f;  // Grande Tache rouge
+            if (dx * dx + dy * dy < 1) base = melangeRvb(base, {196, 96, 66}, 0.85f * (1 - (dx * dx + dy * dy) * 0.6f));
+            return base;
+        }
+        case Astre::Saturne: {
+            const float bande = 0.5f + 0.5f * std::sin(v * 10.0f + 0.6f);
+            return melangeRvb({236, 214, 160}, {200, 166, 110}, 0.6f * bande);
+        }
+        case Astre::Venus: {
+            const float n = fbm(u * 2.5f + 4, v * 2.5f + 1, 3);
+            return melangeRvb({250, 240, 205}, {226, 204, 150}, 0.6f * n);
+        }
+        default: {  // Mercure
+            const float n = fbm(u * 6 + 2, v * 6 + 5, 4);
+            return melangeRvb({170, 164, 158}, {96, 92, 90}, lisse(0.35f, 0.75f, n));
+        }
+    }
+}
+}  // namespace
+
+void planeteRealiste(Canevas& c, int cx, int cy, int r, Astre a, uint32_t fond) {
+    const float lx = -0.55f, ly = -0.35f, lz = 0.76f;  // lumière venant du haut à gauche
+    const bool anneaux = a == Astre::Saturne;
+    const float ca = std::cos(-0.32f), sa = std::sin(-0.32f);  // inclinaison des anneaux
+    const int ext = anneaux ? static_cast<int>(r * 2.25f) : r;
+    auto anneau = [&](float x, float y, float& t) {  // renvoie la densité des anneaux en (x, y) (repère disque)
+        const float xr = x * ca - y * sa, yr = x * sa + y * ca;
+        const float d = std::sqrt((xr / 2.2f) * (xr / 2.2f) + (yr / 0.5f) * (yr / 0.5f));
+        t = yr;
+        if (d < 0.58f || d > 1) return 0.0f;
+        if (d > 0.80f && d < 0.84f) return 0.08f;  // division de Cassini
+        return d < 0.66f ? 0.45f : 0.9f;
+    };
+    for (int y = -ext; y <= ext; ++y)
+        for (int x = -ext; x <= ext; ++x) {
+            const float u = static_cast<float>(x) / r, v = static_cast<float>(y) / r, d2 = u * u + v * v;
+            float yr = 0;
+            const float dens = anneaux ? anneau(u, v, yr) : 0;
+            const bool corps = d2 <= 1;
+            const bool devant = dens > 0 && (!corps || yr > 0);  // l'anneau passe devant la moitié basse
+            if (!corps && !devant) continue;
+            uint32_t px;
+            if (devant) {
+                const Rvb k = melangeRvb({120, 104, 80}, {226, 206, 160}, dens);
+                px = melange(corps ? 0 : fond, rvb(k.r, k.g, k.b), std::min(1.0f, dens + 0.1f));
+                if (corps) {  // anneau devant le disque : on voit un peu la planète à travers
+                    const float w = std::sqrt(1 - d2);
+                    const float e = std::max(0.08f, u * lx + v * ly + w * lz);
+                    const Rvb s = surface(a, u, v);
+                    px = melange(rvb(s.r * e, s.g * e, s.b * e), rvb(k.r, k.g, k.b), dens);
+                }
+            } else {
+                const float w = std::sqrt(1 - d2);
+                float e = std::max(0.06f, u * lx + v * ly + w * lz);
+                e = 0.25f + 0.85f * e;
+                if (anneaux && yr < 0 && yr > -0.18f) e *= 0.55f;  // ombre des anneaux sur le globe
+                const Rvb s = surface(a, u, v);
+                px = rvb(s.r * e, s.g * e, s.b * e);
+                const float bord = (1 - std::sqrt(d2)) * r;
+                if (bord < 1) px = melange(fond, px, bord);
+            }
+            c.drawPixel(cx + x, cy + y, C(px));
+        }
+}
+
+void eclipseSoleil(Canevas& c, int cx, int cy, int r, bool annulaire, uint32_t fond) {
+    for (int i = 8; i >= 1; --i)  // couronne lumineuse
+        c.fillSmoothCircle(cx, cy, r + i * r / 10, C(melange(fond, 0xFFB050, 0.06f * (9 - i))));
+    for (int y = -r; y <= r; ++y)
+        for (int x = -r; x <= r; ++x) {
             const float u = static_cast<float>(x) / r, v = static_cast<float>(y) / r, d2 = u * u + v * v;
             if (d2 > 1) continue;
-            const float m = 0.6f + 0.4f * std::sqrt(1 - d2);  // assombrissement centre-bord
-            const float g = 0.94f + 0.10f * (fbm(u * 18, v * 18, 3) - 0.5f);
-            const float t = (std::hypot(u - 0.82f, v + 0.25f) < 0.025f || std::hypot(u - 0.86f, v - 0.3f) < 0.018f) ? 0.5f : 1;
-            c.drawPixel(cx + x, cy + y, C(rvb(255 * m * g * t, 205 * m * m * g * t, 90 * m * m * g * t)));
+            const float m = 0.65f + 0.35f * std::sqrt(1 - d2);
+            uint32_t px = rvb(255 * m, 200 * m * m, 80 * m * m);
+            const float bord = (1 - std::sqrt(d2)) * r;
+            if (bord < 1) px = melange(fond, px, bord);
+            c.drawPixel(cx + x, cy + y, C(px));
+        }
+    if (annulaire) c.fillSmoothCircle(cx, cy, r * 82 / 100, C(0x05070C));
+    else c.fillSmoothCircle(cx + r * 45 / 100, cy - r * 30 / 100, r * 102 / 100, C(0x05070C));
+}
+
+void eclipseLune(Canevas& c, int cx, int cy, int r, uint32_t fond) {
+    const uint8_t* tex = texture(r);
+    const int n = 2 * r + 1;
+    for (int y = -r; y <= r; ++y)
+        for (int x = -r; x <= r; ++x) {
+            const float u = static_cast<float>(x) / r, v = static_cast<float>(y) / r, d2 = u * u + v * v;
+            if (d2 > 1) continue;
+            // Pénombre de la Terre : centre de l'ombre en haut à gauche, hors du disque
+            const float dOmbre = std::hypot(u + 1.1f, v + 0.5f);
+            const float ombre = 1 - 0.8f * lisse(1.75f, 0.85f, dOmbre);
+            const float a = tex[(y + r) * n + (x + r)] * ombre;
+            uint32_t px = rvb(a, a * (0.85f + 0.12f * ombre), a * (0.72f + 0.2f * ombre));
+            const float bord = (1 - std::sqrt(d2)) * r;
+            if (bord < 1) px = melange(fond, px, bord);
+            c.drawPixel(cx + x, cy + y, C(px));
         }
 }

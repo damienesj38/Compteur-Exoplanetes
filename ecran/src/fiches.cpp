@@ -556,40 +556,146 @@ uint32_t couleurType(const std::string& t) {
     return 0xF2EAD2;  // Lune
 }
 
-void iconeType(Canevas& c, int x, int y, const LigneCiel& l) {
-    const uint32_t col = couleurType(l.type);
-    if (l.type == "lune") {
-        if (l.k > 0.5) c.fillSmoothCircle(x, y, 11, C(0xF4EDCF));
-        else { c.fillSmoothCircle(x, y, 11, C(0x151A24)); c.drawCircle(x, y, 11, C(0x55627A)); }
-    } else if (l.type == "eclipse") {
-        c.fillSmoothCircle(x, y, 12, C(col));
-        c.fillSmoothCircle(x + 3, y - 1, 11, C(0x151A24));
-    } else if (l.type == "meteores") {
-        for (int i = 0; i < 3; ++i) {
-            const int ox = x - 10 + i * 7, oy = y - 9 + i * 6;
-            c.drawLine(ox, oy, ox + 10, oy + 6, C(melange(coul::FOND, col, 0.5f)));
-            c.fillSmoothCircle(ox + 11, oy + 7, 2, C(col));
-        }
-    } else if (l.type == "planete") {
-        c.fillSmoothCircle(x, y, 10, C(col));
-        c.fillArc(x, y, 0, 10, 90, 270, C(melange(coul::CASE, col, 0.35f)));  // côté nuit
-    } else if (l.type == "conjonction") {
-        c.fillSmoothCircle(x - 5, y + 2, 6, C(col));
-        c.fillSmoothCircle(x + 7, y - 4, 4, C(0xF2EAD2));
-    } else {  // saison : petit soleil
-        c.fillSmoothCircle(x, y, 7, C(col));
-        for (int a = 0; a < 360; a += 45)
-            c.drawLine(x + 9 * std::cos(a * M_PI / 180), y + 9 * std::sin(a * M_PI / 180), x + 12 * std::cos(a * M_PI / 180),
-                       y + 12 * std::sin(a * M_PI / 180), C(col));
+bool contient(const std::string& s, const char* m) { return s.find(m) != std::string::npos; }
+
+// Grand titre de la case, lisible de loin
+std::string categorie(const LigneCiel& l) {
+    if (l.type == "lune") return l.k > 0.5 ? "PLEINE LUNE" : "NOUVELLE LUNE";
+    if (l.type == "meteores") return "ÉTOILES FILANTES";
+    if (l.type == "eclipse") return contient(l.titre, "Lune") ? "ÉCLIPSE DE LUNE" : "ÉCLIPSE DE SOLEIL";
+    if (l.type == "conjonction") return "CONJONCTION";
+    if (l.type == "saison") {
+        if (contient(l.titre, "plus près")) return "PÉRIHÉLIE";
+        if (contient(l.titre, "plus loin")) return "APHÉLIE";
+        return contient(l.titre, "olstice") ? "SOLSTICE" : "ÉQUINOXE";
     }
+    if (contient(l.titre, "opposition")) return "OPPOSITION";
+    return "PLANÈTE VISIBLE";
+}
+
+// Planètes citées dans le titre, dans l'ordre où elles apparaissent
+int planetesCitees(const std::string& t, Astre* out, bool& lune) {
+    struct Nom { const char* n; Astre a; };
+    static const Nom NOMS[] = {{"Mercure", Astre::Mercure}, {"Vénus", Astre::Venus}, {"Mars", Astre::Mars},
+                               {"Jupiter", Astre::Jupiter}, {"Saturne", Astre::Saturne}};
+    lune = contient(t, "Lune");
+    size_t pos[5];
+    int n = 0;
+    for (const Nom& x : NOMS) {
+        const size_t p = t.find(x.n);
+        if (p == std::string::npos) continue;
+        int i = n++;
+        while (i > 0 && pos[i - 1] > p) { pos[i] = pos[i - 1]; out[i] = out[i - 1]; --i; }
+        pos[i] = p;
+        out[i] = x.a;
+    }
+    return n;
+}
+
+void etoilesFilantes(Canevas& c, int cx, int cy, uint32_t fond) {
+    static const int T[4][3] = {{-40, -36, 56}, {-8, -44, 66}, {-44, -2, 46}, {4, -10, 60}};  // départ et longueur
+    for (const auto& t : T) {
+        const int x0 = cx + t[0], y0 = cy + t[1], L = t[2];
+        for (int i = 0; i < L; ++i) {  // traînée qui s'éclaircit vers la tête
+            const float f = static_cast<float>(i) / L;
+            const int x = x0 + i * 7 / 10, y = y0 + i * 7 / 10;
+            c.drawPixel(x, y, C(melange(fond, 0xBFE8FF, f * f)));
+            c.drawPixel(x + 1, y, C(melange(fond, 0x7FD3FF, f * f * 0.6f)));
+            c.drawPixel(x, y + 1, C(melange(fond, 0x7FD3FF, f * f * 0.4f)));
+        }
+        const int hx = x0 + L * 7 / 10, hy = y0 + L * 7 / 10;
+        c.fillSmoothCircle(hx, hy, 4, C(0xE6F7FF));
+        c.fillSmoothCircle(hx, hy, 2, C(0xFFFFFF));
+    }
+}
+
+void saison(Canevas& c, int cx, int cy, int r, uint32_t fond) {
+    // Soleil posé sur l'horizon
+    c.setClipRect(cx - 2 * r, cy - 2 * r, 4 * r, 2 * r + 10);
+    soleilRealiste(c, cx, cy + 10, r, fond);
+    c.clearClipRect();
+    c.fillRect(cx - 2 * r, cy + 10, 4 * r, 3, C(0x5A6A88));
+}
+
+void pictoEvenement(Canevas& c, int cx, int cy, const LigneCiel& l, uint32_t fond) {
+    if (l.type == "lune") {
+        if (l.k > 0.5) luneRealiste(c, cx, cy, 38, 0, 0, 1, 0.1f, fond);
+        else luneRealiste(c, cx, cy, 38, 0, 0, -1, 0.14f, fond);  // nouvelle lune : à peine visible
+        return;
+    }
+    if (l.type == "meteores") { etoilesFilantes(c, cx, cy, fond); return; }
+    if (l.type == "eclipse") {
+        if (contient(l.titre, "Lune")) eclipseLune(c, cx, cy, 38, fond);
+        else eclipseSoleil(c, cx, cy, 30, contient(l.titre, "annulaire"), fond);
+        return;
+    }
+    if (l.type == "saison") {
+        const bool pres = contient(l.titre, "plus près"), loin = contient(l.titre, "plus loin");
+        if (pres || loin) {  // la Terre au plus près ou au plus loin du Soleil
+            soleilRealiste(c, cx - 50, cy, 26, fond);
+            const int tx = cx + (pres ? 20 : 58);
+            for (int x = cx - 14; x < tx - 14; x += 6) c.drawPixel(x, cy, C(0x55627A));
+            terreDessus(c, tx, cy, 13, fond);
+        } else {
+            saison(c, cx, cy, 30, fond);
+        }
+        return;
+    }
+    Astre p[5];
+    bool lune = false;
+    const int n = planetesCitees(l.titre, p, lune);
+    if (l.type == "planete" && n > 0) {
+        planeteRealiste(c, cx, cy, p[0] == Astre::Saturne ? 22 : 38, p[0], fond);
+        return;
+    }
+    // Conjonction : les astres rapprochés côte à côte
+    if (lune && contient(l.titre, "Pléiades")) {  // la Lune et l'amas des Pléiades
+        static const int8_t P[7][3] = {{20, -30, 3}, {34, -22, 4}, {28, -12, 3}, {44, -34, 3}, {48, -18, 2}, {38, -40, 2}, {54, -28, 2}};
+        for (const auto& e : P) {
+            c.fillSmoothCircle(cx + e[0], cy + e[1], e[2] + 3, C(melange(fond, 0x6FA8FF, 0.25f)));
+            c.fillSmoothCircle(cx + e[0], cy + e[1], e[2], C(0xDDEBFF));
+        }
+        luneRealiste(c, cx - 22, cy + 8, 30, -0.6f, -0.2f, 0.77f, 0.1f, fond);
+        return;
+    }
+    if (lune && n == 1) {
+        luneRealiste(c, cx - 18, cy + 6, 32, -0.6f, -0.2f, 0.77f, 0.1f, fond);
+        planeteRealiste(c, cx + 36, cy - 22, p[0] == Astre::Saturne ? 8 : 15, p[0], fond);
+    } else if (lune && n >= 2) {
+        luneRealiste(c, cx - 22, cy + 10, 28, 0.95f, 0, -0.3f, 0.12f, fond);  // fin croissant
+        planeteRealiste(c, cx + 18, cy - 22, 13, p[0], fond);
+        planeteRealiste(c, cx + 42, cy + 4, 11, p[1], fond);
+    } else if (n <= 1 && (lune || n == 1)) {  // un astre (Lune ou planète) près d'une étoile brillante
+        const bool rouge = contient(l.titre, "Antarès") || contient(l.titre, "Aldébaran");
+        const uint32_t ce = rouge ? 0xFF9A6A : 0xDDEBFF;
+        const int ex = cx + 34, ey = cy - 20;
+        for (int i = 4; i >= 1; --i) c.fillSmoothCircle(ex, ey, 3 + i * 3, C(melange(fond, ce, 0.08f * (5 - i))));
+        c.drawFastHLine(ex - 16, ey, 33, C(melange(fond, ce, 0.6f)));
+        c.drawFastVLine(ex, ey - 16, 33, C(melange(fond, ce, 0.6f)));
+        c.fillSmoothCircle(ex, ey, 4, C(0xFFFFFF));
+        if (lune) luneRealiste(c, cx - 18, cy + 8, 30, -0.6f, -0.2f, 0.77f, 0.1f, fond);
+        else planeteRealiste(c, cx - 16, cy + 8, p[0] == Astre::Saturne ? 13 : 24, p[0], fond);
+    } else if (n >= 2) {
+        planeteRealiste(c, cx - 18, cy + 8, p[0] == Astre::Saturne ? 12 : 26, p[0], fond);
+        planeteRealiste(c, cx + 26, cy - 16, p[1] == Astre::Saturne ? 10 : 18, p[1], fond);
+    } else {
+        etoile(c, cx, cy, 20, fond);
+    }
+}
+
+void texteCentreLimite(Canevas& c, const std::string& s, int cx, int y, int largeur, Police p, uint32_t col) {
+    c.setFont(police(p));
+    const int w = c.textWidth(s.c_str());
+    if (w <= largeur) texte(c, s, cx, y, p, col, CENTRE);
+    else texteLimite(c, s, cx - largeur / 2, y, largeur, p, col);
 }
 }  // namespace
 
 void pageEvenements(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t maintenant) {
     const int dec = m.decalageUtc;
     c.fillScreen(C(coul::FOND));
-    etiquette(c, "ÉVÉNEMENTS DU CIEL À NE PAS RATER", 24, 20, B24, 0xC9A7FF, 3);
-    c.drawFastHLine(0, 63, 800, C(coul::LIGNE));
+    etiquette(c, "ÉVÉNEMENTS DU CIEL À NE PAS RATER", 24, 18, B24, 0xC9A7FF, 3);
+    c.drawFastHLine(0, 58, 800, C(coul::LIGNE));
     const struct tm auj = heureLocale(maintenant, dec);
     const long aujourdhui = joursCivils(auj.tm_year + 1900, auj.tm_mon + 1, auj.tm_mday);
 
@@ -606,6 +712,7 @@ void pageEvenements(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t
         l.titre = e.titre;
         l.detail = e.detail;
         l.nuit = e.nuit;
+        if (l.type == "lune") l.k = contient(l.titre, "leine") ? 1 : 0;  // pleine ou nouvelle lune remarquable
         lignes.push_back(l);
     }
     // Nouvelles et pleines lunes, calculées par l'écran
@@ -617,6 +724,13 @@ void pageEvenements(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t
         LigneCiel l;
         l.jour = joursCivils(t.tm_year + 1900, t.tm_mon + 1, t.tm_mday);
         if (l.jour < aujourdhui) continue;
+        // Pas de doublon avec une éclipse le même jour ou la veille (pleine lune : éclipse de Lune ; nouvelle lune : de Soleil)
+        bool eclipse = false;
+        for (const LigneCiel& e : lignes)
+            if ((e.type == "eclipse" && std::labs(e.jour - l.jour) <= 1 && (contient(e.titre, "Lune") == (p[i].type == 2))) ||
+                (e.type == "lune" && e.jour == l.jour))  // déjà dans le calendrier, avec plus de détails
+                eclipse = true;
+        if (eclipse) continue;
         l.minutes = t.tm_hour * 60 + t.tm_min;
         l.type = "lune";
         l.k = p[i].type == 2 ? 1 : 0;
@@ -632,43 +746,48 @@ void pageEvenements(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t
     if (lignes.empty()) {
         texte(c, d.ok ? "Aucun événement à venir pour le moment" : "Données pas encore reçues", 400, 220, S21, coul::GRIS, CENTRE);
     }
-    const int y0 = 72, pas = 62;
+    // Six grandes cases (3 en haut, 3 en bas) : pictogramme, type en gros, nom et date
+    const int cw = 250, chh = 190, gx = 14, gy = 66, ecart = 11, ecartY = 7;
     for (size_t i = 0; i < lignes.size() && i < 6; ++i) {
         const LigneCiel& l = lignes[i];
-        const int y = y0 + static_cast<int>(i) * pas;
+        const int x = gx + static_cast<int>(i % 3) * (cw + ecart), y = gy + static_cast<int>(i / 3) * (chh + ecartY);
         const uint32_t col = couleurType(l.type);
-        c.fillSmoothRoundRect(16, y, 768, pas - 6, 10, C(coul::CASE));
-        c.fillSmoothRoundRect(16, y, 5, pas - 6, 2, C(col));
-        // date
-        const time_t midi = static_cast<time_t>(l.jour) * 86400 + 12 * 3600;  // jour civil, sans fuseau
+        const uint32_t fond = 0x0B111C;
+        c.fillSmoothRoundRect(x, y, cw, chh, 14, C(fond));
+        c.drawRoundRect(x, y, cw, chh, 14, C(melange(fond, col, 0.35f)));
+        const int cx = x + cw / 2;
+        pictoEvenement(c, cx, y + 52, l, fond);
+        // Type d'événement, en gros
+        const std::string cat = categorie(l);
+        c.setFont(police(B28));
+        const Police pc = c.textWidth(cat.c_str()) <= cw - 14 ? B28 : B24;
+        texte(c, cat, cx, y + 97, pc, col, CENTRE);
+        const bool phaseCalculee = l.type == "lune" && l.titre.size() < 16;  // « Pleine lune », « Nouvelle lune »
+        texteCentreLimite(c, phaseCalculee ? (l.k > 0.5 ? "La Lune éclaire toute la nuit" : "Nuit noire, idéale pour observer")
+                                           : l.titre,
+                          cx, y + 129, cw - 20, S16, coul::BLANC);
+        // Date et compte à rebours
+        const time_t midi = static_cast<time_t>(l.jour) * 86400 + 12 * 3600;
         struct tm dt;
         gmtime_r(&midi, &dt);
-        texte(c, std::to_string(dt.tm_mday), 58, y + 8, B24, col, CENTRE);
-        texte(c, majuscules(MOIS_COURTS[dt.tm_mon]), 58, y + 34, B12, coul::GRIS, CENTRE);
-        iconeType(c, 118, y + (pas - 6) / 2, l);
-        // titre et détail
-        texteLimite(c, l.titre, 146, y + 4, 470, B18, coul::BLANC);
-        texteMultiligne(c, l.detail, 146, y + 25, 490, S14, coul::GRIS, 16, 2);
-        // quand
-        const long dj = l.jour - aujourdhui;
-        std::string quand = dj == 0 ? (l.nuit ? "cette nuit" : "aujourd'hui") : dj == 1 ? (l.nuit ? "demain soir" : "demain")
-                                                                                       : "dans " + std::to_string(dj) + " jours";
-        std::string precision;
+        std::string date = std::string(JOURS_COURTS[dt.tm_wday]) + " " + std::to_string(dt.tm_mday) + " " + MOIS_COURTS[dt.tm_mon];
         if (l.nuit) {
             const time_t lendemain = midi + 86400;
             struct tm d2;
             gmtime_r(&lendemain, &d2);
-            precision = "nuit du " + std::to_string(dt.tm_mday) + " au " + std::to_string(d2.tm_mday);
+            date = "nuit du " + std::to_string(dt.tm_mday) + " au " + std::to_string(d2.tm_mday) + " " + MOIS_COURTS[d2.tm_mon];
         } else if (l.minutes >= 0) {
-            char b[16];
-            snprintf(b, sizeof b, "%s %d h %02d", JOURS_COURTS[dt.tm_wday], l.minutes / 60, l.minutes % 60);
-            precision = b;
-        } else {
-            precision = std::string(JOURS_COURTS[dt.tm_wday]) + " " + std::to_string(dt.tm_mday) + " " + MOIS_COURTS[dt.tm_mon];
+            date += " · " + std::to_string(l.minutes / 60) + " h " + (l.minutes % 60 < 10 ? "0" : "") + std::to_string(l.minutes % 60);
         }
-        texte(c, quand, 772, y + 8, B15, dj <= 7 ? coul::JAUNE : coul::CYAN, DROITE);
-        texte(c, precision, 772, y + 31, S14, coul::GRIS, DROITE);
+        const long dj = l.jour - aujourdhui;
+        const std::string quand = dj == 0 ? (l.nuit ? "CETTE NUIT" : "AUJOURD'HUI") : dj == 1 ? (l.nuit ? "DEMAIN SOIR" : "DEMAIN")
+                                                                                          : "J-" + std::to_string(dj);
+        c.fillSmoothRoundRect(x + 8, y + 153, cw - 16, 30, 10, C(melange(fond, col, 0.16f)));
+        c.setFont(police(B15));
+        const int qw = c.textWidth(quand.c_str());
+        texteLimite(c, date, x + 18, y + 159, cw - 46 - qw, B15, coul::BLANC);
+        texte(c, quand, x + cw - 18, y + 159, B15, dj <= 7 ? coul::JAUNE : col, DROITE);
     }
-    texte(c, "Sources : IMO, IMCCE, NASA, NAOJ, go-astronomy · heures de Paris", 24, 456, B12, coul::GRIS_FONCE);
-    pointsPage(c, 748, 462, 4);
+    texte(c, "Sources : astrofiles, IMO, IMCCE, NASA, NAOJ, go-astronomy · heures de Paris", 24, 462, B12, coul::GRIS_FONCE);
+    pointsPage(c, 748, 468, 4);
 }

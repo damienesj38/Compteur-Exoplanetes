@@ -10,6 +10,7 @@
 // dernières exoplanètes, Lune, chiffre du jour, lancements.
 
 #include <Arduino.h>
+#include <memory>
 #include <Preferences.h>
 #include <algorithm>
 #include <cmath>
@@ -45,15 +46,17 @@ int imageAnim = 0;
 bool saisieVille = false;
 std::string saisie, infoSaisie;
 uint32_t couleurInfo = coul::GRIS;
-uint32_t tMiniature = 0;
 time_t derniereSeconde = 0;
 uint32_t tAnim = 0;
 uint32_t tPage = 0;  // dernier changement d'écran (défilement)
 uint32_t tReveil = 0;           // écran rallumé un instant la nuit (luminosité 0)
 bool reveilActif = false;
 
-uint32_t tDonnees = 0, tMeteo = 0, tAstro = 0, tInteraction = 0, tAlerte = 0, tClignote = 0, tWifi = 0;
-bool premiereDonnees = true, premiereMeteo = true, premiereAstro = true;
+uint32_t tInteraction = 0, tAlerte = 0, tClignote = 0, tWifi = 0;
+// Échanges avec la tâche réseau, qui télécharge sur le cœur 0 sans jamais bloquer l'écran ni le tactile
+DonneesCompteur donneesRecues;
+Meteo meteoRecue;
+volatile bool nouvellesDonnees = false, nouvelleMeteo = false, nouvelleMiniature = false, relancerMeteo = false;
 bool aRedessiner = true, alerteEnAttente = false, menuReinit = false;
 int dernierTotalVu = VALEUR_ABSENTE;
 int derniereMinute = -1, derniereLuminosite = -1;
@@ -62,6 +65,7 @@ uint32_t tVersionEchouee = 0;
 
 // Geste en cours
 bool doigtPose = false;
+bool balayageFait = false;  // changement d'écran déjà fait pendant ce geste
 int16_t xDepart = 0, yDepart = 0, xDernier = 0, yDernier = 0;
 uint32_t tDepart = 0;
 
@@ -96,6 +100,7 @@ void dessinerReglages() {
 
 void dessiner() {
     const time_t maintenant = time(nullptr);
+    xSemaphoreTake(verrouDonnees, portMAX_DELAY);  // miniatures YouTube : pas d'échange pendant le dessin
     if (menuReinit) ecranReinitialisation(canevas);
     else if (saisieVille) ecranSaisieVille(canevas, saisie, infoSaisie, couleurInfo);
     else if (etat.reglages) dessinerReglages();
@@ -112,6 +117,7 @@ void dessiner() {
     else if (etat.page == 3) schemaLune(canevas, meteo, maintenant, true);
     else if (etat.page == 4) pageEvenements(canevas, donnees, meteo, maintenant);
     else pageMeteo(canevas, meteo, reglages, maintenant);
+    xSemaphoreGive(verrouDonnees);
     afficher();
     aRedessiner = false;
 }
@@ -223,10 +229,12 @@ void toucherClavier(int x, int y) {
             prefs.putDouble("lat", essai.lat);
             prefs.putDouble("lon", essai.lon);
             prefs.putString("nom", trouve);
+            xSemaphoreTake(verrouDonnees, portMAX_DELAY);  // la tâche réseau lit ces réglages
             reglages.lat = essai.lat;
             reglages.lon = essai.lon;
             reglages.ville = trouve.c_str();
-            premiereMeteo = premiereAstro = true;  // nouvelle météo dès que possible
+            xSemaphoreGive(verrouDonnees);
+            relancerMeteo = true;  // nouvelle météo dès que possible
             saisieVille = false;
             message("Ville enregistrée", {std::string("Météo et ciel pour ") + trouve.c_str() + "."}, coul::VERT);
             delay(1500);
@@ -417,8 +425,81 @@ void localiserVille() {
 
 // ------------------------------------------------------------------ données
 
-void majDonnees() {
-    if (!lireDonneesCompteur(donnees)) return;
+// Tâche réseau : tous les téléchargements, en parallèle de l'affichage. Les résultats sont déposés
+// dans donneesRecues / meteoRecue, puis repris par la boucle principale (recevoir()).
+void tacheReseau(void*) {
+    uint32_t tD = 0, tM = 0, tA = 0, tMin = 0;
+    bool premD = true, premM = true, premA = true, okD = false, okM = false, okA = false;
+    std::unique_ptr<DonneesCompteur> derniere(new DonneesCompteur());
+    std::unique_ptr<Meteo> mt(new Meteo());
+    xSemaphoreTake(verrouDonnees, portMAX_DELAY);
+    *mt = meteo;
+    xSemaphoreGive(verrouDonnees);
+    for (;;) {
+        vTaskDelay(pdMS_TO_TICKS(250));
+        if (WiFi.status() != WL_CONNECTED) continue;
+        const uint32_t t = millis();
+        if (relancerMeteo) {
+            relancerMeteo = false;
+            premM = premA = true;
+        }
+        if (premD || t - tD > (okD ? INTERVALLE_DONNEES : NOUVEL_ESSAI)) {
+            premD = false;
+            tD = t;
+            std::unique_ptr<DonneesCompteur> n(new DonneesCompteur());
+            if (lireDonneesCompteur(*n)) {
+                okD = true;
+                xSemaphoreTake(verrouDonnees, portMAX_DELAY);
+                donneesRecues = *n;
+                nouvellesDonnees = true;
+                xSemaphoreGive(verrouDonnees);
+                derniere = std::move(n);
+            }
+        }
+        // Miniatures YouTube : une à la fois
+        if (okD && t - tMin > 2000) {
+            tMin = t;
+            if (majUneMiniature(*derniere)) nouvelleMiniature = true;
+        }
+        xSemaphoreTake(verrouDonnees, portMAX_DELAY);
+        const Reglages r = reglages;
+        xSemaphoreGive(verrouDonnees);
+        if (std::isnan(r.lat)) continue;
+        bool change = false;
+        if (premM || t - tM > (okM ? INTERVALLE_METEO : NOUVEL_ESSAI)) {
+            premM = false;
+            tM = t;
+            if (lireMeteo(r, *mt)) okM = change = true;
+        }
+        if (premA || t - tA > (okA ? INTERVALLE_ASTRO : NOUVEL_ESSAI)) {
+            premA = false;
+            tA = t;
+            if (lireAstro(r, *mt)) okA = change = true;
+        }
+        if (change) {
+            xSemaphoreTake(verrouDonnees, portMAX_DELAY);
+            meteoRecue = *mt;
+            nouvelleMeteo = true;
+            xSemaphoreGive(verrouDonnees);
+        }
+    }
+}
+
+// Reprend ce que la tâche réseau a reçu, puis alerte et mise à jour du programme si besoin.
+void recevoir() {
+    if (!nouvellesDonnees && !nouvelleMeteo && !nouvelleMiniature) return;
+    xSemaphoreTake(verrouDonnees, portMAX_DELAY);
+    const bool d = nouvellesDonnees, me = nouvelleMeteo, mi = nouvelleMiniature;
+    if (d) donnees = donneesRecues;
+    if (me) meteo = meteoRecue;
+    nouvellesDonnees = nouvelleMeteo = nouvelleMiniature = false;
+    xSemaphoreGive(verrouDonnees);
+    if (me) {
+        prefs.putInt("decalage", meteo.decalageUtc);
+        aRedessiner = true;
+    }
+    if (mi && etat.vue == 7) aRedessiner = true;
+    if (!d) return;
     aRedessiner = true;
     const time_t maintenant = time(nullptr);
     if (donnees.total != VALEUR_ABSENTE) {
@@ -455,33 +536,7 @@ void taches() {
     }
     if (!etat.wifiOk) aRedessiner = true;
     etat.wifiOk = true;
-    if (doigtPose) return;  // ne pas bloquer l'écran pendant un geste
-
-    if (premiereDonnees || t - tDonnees > (donnees.ok ? INTERVALLE_DONNEES : NOUVEL_ESSAI)) {
-        premiereDonnees = false;
-        tDonnees = t;
-        majDonnees();
-    }
-    // Miniatures YouTube : une à la fois, pour ne jamais bloquer l'écran longtemps
-    if (t - tMiniature > 2000) {
-        tMiniature = t;
-        if (majUneMiniature(donnees) && etat.vue == 7) aRedessiner = true;
-    }
-    if (!std::isnan(reglages.lat)) {
-        if (premiereMeteo || t - tMeteo > (meteo.ok ? INTERVALLE_METEO : NOUVEL_ESSAI)) {
-            premiereMeteo = false;
-            tMeteo = t;
-            if (lireMeteo(reglages, meteo)) {
-                prefs.putInt("decalage", meteo.decalageUtc);
-                aRedessiner = true;
-            }
-        }
-        if (premiereAstro || t - tAstro > (meteo.astroOk ? INTERVALLE_ASTRO : NOUVEL_ESSAI)) {
-            premiereAstro = false;
-            tAstro = t;
-            if (lireAstro(reglages, meteo)) aRedessiner = true;
-        }
-    }
+    if (!doigtPose) recevoir();
 }
 
 // ------------------------------------------------------------------ gestes
@@ -500,6 +555,20 @@ void gestes() {
             xDernier = toucheX();
             yDernier = toucheY();
         }
+        // Balayage : on change d'écran dès que le doigt a assez glissé, sans attendre qu'il se lève.
+        const int bx = xDernier - xDepart, by = yDernier - yDepart;
+        const bool eteint = heureCalme(time(nullptr)) && pu.lumNuit == 0 && !reveilActif;
+        if (!balayageFait && !eteint && !menuReinit && !etat.reglages && !saisieVille && !etat.alerte && abs(bx) > 90 &&
+            abs(bx) > 2 * abs(by)) {
+            balayageFait = true;
+            tInteraction = t;
+            if (etat.vue != 0) etat.vue = 0;
+            else {
+                etat.page = bx < 0 ? (etat.page + 1) % NB_PAGES : (etat.page + NB_PAGES - 1) % NB_PAGES;
+                tPage = t;
+            }
+            aRedessiner = true;
+        }
         // Appui long immobile : menu de réinitialisation.
         if (!menuReinit && t - tDepart > 5000 && abs(xDernier - xDepart) < 30 && abs(yDernier - yDepart) < 30) {
             menuReinit = true;
@@ -510,6 +579,10 @@ void gestes() {
     if (!doigtPose) return;
     doigtPose = false;
     tInteraction = t;
+    if (balayageFait) {  // déjà traité pendant le geste
+        balayageFait = false;
+        return;
+    }
     const int dx = xDernier - xDepart, dy = yDernier - yDepart;
 
     if (menuReinit) {
@@ -598,6 +671,7 @@ void gestes() {
 // ------------------------------------------------------------------ Arduino
 
 void setup() {
+    verrouDonnees = xSemaphoreCreateMutex();
     Serial.begin(115200);
     Serial.printf("\nCompteur d'exoplanètes %s (carte %s)\n", FW_VERSION, VERSION_CARTE);
     Wire.begin(board::I2C_SDA, board::I2C_SCL, board::I2C_HZ);
@@ -628,6 +702,8 @@ void setup() {
     localiserVille();
     message("Chargement des données…", {"Compteur, chiffre du jour, lancements et météo."});
     tInteraction = millis();
+    // Téléchargements sur le cœur 0 : l'écran et le tactile restent réactifs pendant les échanges réseau
+    xTaskCreatePinnedToCore(tacheReseau, "reseau", 16384, nullptr, 1, nullptr, 0);
 }
 
 void loop() {
@@ -669,11 +745,14 @@ void loop() {
     const int minute = heureLocale(maintenant, meteo.decalageUtc).tm_min;
     if (minute != derniereMinute) {
         derniereMinute = minute;
-        aRedessiner = true;
+        // Les écrans sans horloge (météo, Lune, événements) ne sont redessinés qu'une fois par heure :
+        // moins de recopies complètes de l'image, donc moins d'occasions de petits sauts d'image.
+        const bool sansHorloge = etat.page >= 2 && !etat.vue && !etat.reglages && !saisieVille && !menuReinit && !etat.alerte;
+        if (!sansHorloge || minute == 0) aRedessiner = true;
         reglerLuminosite();
     }
     const bool ecranEteint = heureCalme(maintenant) && pu.lumNuit == 0 && !reveilActif;
-    if (aRedessiner && !doigtPose) {
+    if (aRedessiner && (!doigtPose || balayageFait)) {
         dessiner();
         derniereSeconde = maintenant;
     } else if (maintenant != derniereSeconde && !doigtPose && !menuReinit && !saisieVille && !etat.reglages && !etat.alerte &&

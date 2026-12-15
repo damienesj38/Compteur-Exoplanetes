@@ -24,3 +24,11 @@ void luneRealiste(Canevas& c, int cx, int cy, int r, float lx, float ly, float l
 void terreDessus(Canevas& c, int cx, int cy, int r, uint32_t fond);
 // Soleil (granulation, assombrissement centre-bord, deux taches), avec halo.
 void soleilRealiste(Canevas& c, int cx, int cy, int r, uint32_t fond);
+
+// Planètes dessinées pixel par pixel, ressemblantes (bandes de Jupiter, calotte de Mars, anneaux de Saturne…).
+enum class Astre { Mercure, Venus, Mars, Jupiter, Saturne };
+void planeteRealiste(Canevas& c, int cx, int cy, int r, Astre a, uint32_t fond);
+// Éclipse de Soleil : la Lune (disque noir) passe devant. annulaire : anneau de feu, sinon partielle.
+void eclipseSoleil(Canevas& c, int cx, int cy, int r, bool annulaire, uint32_t fond);
+// Pleine lune assombrie d'un côté (éclipse par la pénombre de la Terre).
+void eclipseLune(Canevas& c, int cx, int cy, int r, uint32_t fond);

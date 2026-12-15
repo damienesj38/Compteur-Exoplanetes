@@ -116,12 +116,14 @@ bool majUneMiniature(const DonneesCompteur& d) {
             noterEchec(id);  // on passera à la suivante au prochain appel
             return false;
         }
+        xSemaphoreTake(verrouDonnees, portMAX_DELAY);  // l'écran ne doit pas lire cette case pendant l'échange
         if (libre->jpg) free(libre->jpg);
         libre->id = id;
         libre->jpg = buf;
         libre->taille = taille;
         libre->illisible = false;
         libre->petite = petite;
+        xSemaphoreGive(verrouDonnees);
         return true;
     }
     return false;

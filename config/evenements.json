@@ -1,95 +1,398 @@
 {
-  "_lisez_moi": "Calendrier des événements du ciel affiché sur l'écran « Événements » et dans la version web. Dates et heures en heure de Paris. « nuit » : vrai pour une nuit d'observation (affichée « nuit du 13 au 14 »). Les nouvelles et pleines lunes sont calculées par l'écran, inutile de les ajouter. Types : eclipse, meteores, planete, conjonction, saison.",
-  "evenements": [
-    {"date": "2026-12-13", "nuit": true, "type": "meteores", "titre": "Géminides",
-     "detail": "Jusqu'à 150 météores par heure. Le fin croissant de Lune se couche tôt : bonnes conditions.",
-     "source": "IMO, Star Walk"},
-    {"date": "2026-12-21", "heure": "21:50", "type": "saison", "titre": "Solstice d'hiver",
-     "detail": "La nuit la plus longue de l'année commence.",
-     "source": "Star Walk (20 h 50 UTC)"},
-    {"date": "2026-12-22", "nuit": true, "type": "meteores", "titre": "Ursides",
-     "detail": "Petit essaim, une dizaine de météores par heure. Lune presque pleine, gênante.",
-     "source": "IMO, sterngucker.de"},
-    {"date": "2027-01-03", "type": "planete", "titre": "Vénus au plus loin du Soleil",
-     "detail": "Écartée de 47° du Soleil, Vénus brille le matin avant l'aube.",
-     "source": "go-astronomy.com"},
-    {"date": "2027-01-03", "nuit": true, "type": "meteores", "titre": "Quadrantides",
-     "detail": "Jusqu'à 80 météores par heure, juste avant la nouvelle lune : très bonnes conditions.",
-     "source": "IMO 2027 (max. le 4 à 3 h 25 UTC)"},
-    {"date": "2027-01-24", "type": "conjonction", "titre": "La Lune près de Jupiter",
-     "detail": "La Lune passe à 1,4° de Jupiter.",
-     "source": "go-astronomy.com"},
-    {"date": "2027-02-03", "type": "planete", "titre": "Mercure visible le soir",
-     "detail": "Écartée de 18° du Soleil : à chercher bas sur l'horizon ouest après le coucher du Soleil.",
-     "source": "go-astronomy.com"},
-    {"date": "2027-02-06", "heure": "17:00", "type": "eclipse", "titre": "Éclipse annulaire de Soleil",
-     "detail": "Anneau de feu en Amérique du Sud et en Afrique de l'Ouest. Invisible depuis la France.",
-     "source": "NASA, Wikipedia (max. 16 h 00 UTC)"},
-    {"date": "2027-02-11", "type": "planete", "titre": "Jupiter à l'opposition",
-     "detail": "Visible toute la nuit dans le Lion : le meilleur moment de l'année pour l'observer.",
-     "source": "NAOJ (11 févr. 1 h 29 UTC), Cambridge"},
-    {"date": "2027-02-19", "type": "planete", "titre": "Mars à l'opposition",
-     "detail": "Visible toute la nuit près de Régulus, dans le Lion.",
-     "source": "NAOJ, Cambridge"},
-    {"date": "2027-02-21", "heure": "00:13", "type": "eclipse", "titre": "Éclipse de Lune par la pénombre",
-     "detail": "Visible en France mais discrète : la pleine lune s'assombrit à peine. Début vers 22 h 12 le 20.",
-     "source": "IMCCE (max. 23 h 12 min 56 s UTC le 20)"},
-    {"date": "2027-03-19", "type": "conjonction", "titre": "La Lune près de Jupiter",
-     "detail": "La Lune passe à 0,9° de Jupiter.",
-     "source": "go-astronomy.com"},
-    {"date": "2027-03-20", "heure": "21:24", "type": "saison", "titre": "Équinoxe de printemps",
-     "detail": "Le jour et la nuit durent à peu près autant.",
-     "source": "go-astronomy.com (20 h 24 UTC)"},
-    {"date": "2027-04-22", "nuit": true, "type": "meteores", "titre": "Lyrides",
-     "detail": "Une vingtaine de météores par heure. Lune presque pleine, très gênante.",
-     "source": "IMO 2027 (max. le 23 à 1 h 40 UTC)"},
-    {"date": "2027-05-06", "type": "meteores", "titre": "Êta Aquarides",
-     "detail": "Jusqu'à 50 météores par heure au petit matin, sans Lune. Radiant bas depuis la France.",
-     "source": "IMO 2027"},
-    {"date": "2027-05-08", "type": "conjonction", "titre": "Vénus et Saturne",
-     "detail": "Les deux planètes à 0,7° l'une de l'autre, le matin avant l'aube.",
-     "source": "go-astronomy.com"},
-    {"date": "2027-05-28", "type": "planete", "titre": "Mercure visible le soir",
-     "detail": "Écartée de 23° du Soleil : la meilleure période de l'année pour la voir le soir.",
-     "source": "go-astronomy.com"},
-    {"date": "2027-06-21", "heure": "16:10", "type": "saison", "titre": "Solstice d'été",
-     "detail": "La journée la plus longue de l'année.",
-     "source": "go-astronomy.com (14 h 10 UTC)"},
-    {"date": "2027-08-02", "heure": "11:03", "type": "eclipse", "titre": "Éclipse partielle de Soleil",
-     "detail": "De 43 % (Dunkerque) à 77 % (Ajaccio) du Soleil caché, 65 % à Grenoble. Totale dans le sud de l'Espagne.",
-     "source": "astrobro.com, eclipse.previplus.fr, eclipse-solaire.fr"},
-    {"date": "2027-08-12", "nuit": true, "type": "meteores", "titre": "Perséides",
-     "detail": "Plus de 100 météores par heure. Lune aux trois quarts : mieux vaut observer après son coucher.",
-     "source": "IMO 2027"},
-    {"date": "2027-09-23", "heure": "08:01", "type": "saison", "titre": "Équinoxe d'automne",
-     "detail": "Le jour et la nuit durent à peu près autant.",
-     "source": "go-astronomy.com (6 h 01 UTC)"},
-    {"date": "2027-10-18", "type": "planete", "titre": "Saturne à l'opposition",
-     "detail": "Visible toute la nuit dans les Poissons, anneaux à observer au télescope.",
-     "source": "NAOJ (1 h 36 UTC), Cambridge"},
-    {"date": "2027-10-21", "nuit": true, "type": "meteores", "titre": "Orionides",
-     "detail": "Une vingtaine de météores par heure. La Lune éclaire le ciel une partie de la nuit.",
-     "source": "IMO 2027"},
-    {"date": "2027-11-17", "nuit": true, "type": "meteores", "titre": "Léonides",
-     "detail": "Une quinzaine de météores par heure, petits regains possibles jusqu'au 20.",
-     "source": "IMO 2027"},
-    {"date": "2027-11-25", "type": "conjonction", "titre": "Vénus et Mars",
-     "detail": "Les deux planètes à 0,3° l'une de l'autre, le soir : spectaculaire aux jumelles.",
-     "source": "go-astronomy.com"},
-    {"date": "2027-11-30", "type": "conjonction", "titre": "La Lune, Vénus et Mars",
-     "detail": "Un fin croissant de Lune rejoint Vénus et Mars, le soir.",
-     "source": "go-astronomy.com"},
-    {"date": "2027-12-13", "nuit": true, "type": "meteores", "titre": "Géminides",
-     "detail": "Jusqu'à 150 météores par heure, mais la pleine lune ne laissera voir que les plus brillants.",
-     "source": "IMO 2027"},
-    {"date": "2027-12-22", "heure": "03:42", "type": "saison", "titre": "Solstice d'hiver",
-     "detail": "La nuit la plus longue de l'année.",
-     "source": "go-astronomy.com (2 h 42 UTC)"},
-    {"date": "2027-12-22", "nuit": true, "type": "meteores", "titre": "Ursides",
-     "detail": "Une dizaine de météores par heure, sans gêne de la Lune.",
-     "source": "IMO 2027"},
-    {"date": "2027-12-29", "type": "conjonction", "titre": "La Lune près de Mars",
-     "detail": "La Lune passe à 0,5° de Mars.",
-     "source": "go-astronomy.com"}
-  ]
+ "_lisez_moi": "Calendrier des événements du ciel affiché sur l'écran « Événements » et dans la version web. Dates et heures en heure de Paris. « nuit » : vrai pour une nuit d'observation (affichée « nuit du 13 au 14 »). Les nouvelles et pleines lunes sont calculées par l'écran, inutile de les ajouter. Types : eclipse, meteores, planete, conjonction, saison, lune (une pleine ou nouvelle lune remarquable, qui remplace celle calculée ce jour-là).",
+ "evenements": [
+  {
+   "date": "2026-12-13",
+   "nuit": true,
+   "type": "meteores",
+   "titre": "Géminides",
+   "detail": "Jusqu'à 150 météores par heure. Le fin croissant de Lune se couche tôt : bonnes conditions.",
+   "source": "IMO, Star Walk"
+  },
+  {
+   "date": "2026-12-21",
+   "heure": "21:50",
+   "type": "saison",
+   "titre": "Solstice d'hiver",
+   "detail": "La nuit la plus longue de l'année commence.",
+   "source": "Star Walk (20 h 50 UTC)"
+  },
+  {
+   "date": "2026-12-21",
+   "heure": "23:22",
+   "type": "conjonction",
+   "titre": "La Lune devant les Pléiades",
+   "detail": "La Lune passe à 0,6° du centre des Pléiades et cache l'étoile Taygète de 23 h 22 à 0 h 21. Aux jumelles.",
+   "source": "astrofiles.net (22 h 22 à 23 h 21 UTC)"
+  },
+  {
+   "date": "2026-12-22",
+   "nuit": true,
+   "type": "meteores",
+   "titre": "Ursides",
+   "detail": "Petit essaim, une dizaine de météores par heure. Lune presque pleine, gênante.",
+   "source": "IMO, sterngucker.de"
+  },
+  {
+   "date": "2026-12-24",
+   "heure": "02:28",
+   "type": "lune",
+   "titre": "Pleine lune au plus près de la Terre",
+   "detail": "Pleine lune quelques heures avant le périgée (356 650 km) : elle paraît un peu plus grosse et plus brillante.",
+   "source": "astrofiles.net (pleine lune 1 h 28 UTC, périgée 8 h 29 UTC)"
+  },
+  {
+   "date": "2026-12-27",
+   "type": "conjonction",
+   "titre": "La Lune près de Jupiter et Régulus",
+   "detail": "La Lune passe à 2° de Jupiter puis à 1,6° de Régulus, l'étoile la plus brillante du Lion, en soirée.",
+   "source": "astrofiles.net (16 h 02 et 21 h 02 UTC)"
+  },
+  {
+   "date": "2027-01-03",
+   "type": "planete",
+   "titre": "Vénus au plus loin du Soleil",
+   "detail": "Écartée de 47° du Soleil, Vénus brille le matin avant l'aube.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-01-03",
+   "nuit": true,
+   "type": "meteores",
+   "titre": "Quadrantides",
+   "detail": "Jusqu'à 80 météores par heure, juste avant la nouvelle lune : très bonnes conditions.",
+   "source": "IMO 2027 (max. le 4 à 3 h 25 UTC)"
+  },
+  {
+   "date": "2027-01-03",
+   "type": "saison",
+   "titre": "La Terre au plus près du Soleil",
+   "detail": "Périhélie : 147,1 millions de km. C'est bien en hiver que la Terre est au plus près du Soleil.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-01-24",
+   "type": "conjonction",
+   "titre": "La Lune près de Jupiter",
+   "detail": "La Lune passe à 1,4° de Jupiter.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-02-03",
+   "type": "planete",
+   "titre": "Mercure visible le soir",
+   "detail": "Écartée de 18° du Soleil : à chercher bas sur l'horizon ouest après le coucher du Soleil.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-02-06",
+   "heure": "17:00",
+   "type": "eclipse",
+   "titre": "Éclipse annulaire de Soleil",
+   "detail": "Anneau de feu en Amérique du Sud et en Afrique de l'Ouest. Invisible depuis la France.",
+   "source": "NASA, Wikipedia (max. 16 h 00 UTC)"
+  },
+  {
+   "date": "2027-02-11",
+   "type": "planete",
+   "titre": "Jupiter à l'opposition",
+   "detail": "Visible toute la nuit dans le Lion : le meilleur moment de l'année pour l'observer.",
+   "source": "NAOJ (11 févr. 1 h 29 UTC), Cambridge"
+  },
+  {
+   "date": "2027-02-19",
+   "type": "planete",
+   "titre": "Mars à l'opposition",
+   "detail": "Visible toute la nuit près de Régulus, dans le Lion.",
+   "source": "NAOJ, Cambridge"
+  },
+  {
+   "date": "2027-02-20",
+   "type": "conjonction",
+   "titre": "La Lune près de Jupiter",
+   "detail": "La pleine lune passe à 1,3° de Jupiter, le soir de l'éclipse par la pénombre.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-02-21",
+   "heure": "00:13",
+   "type": "eclipse",
+   "titre": "Éclipse de Lune par la pénombre",
+   "detail": "Visible en France mais discrète : la pleine lune s'assombrit à peine. Début vers 22 h 12 le 20.",
+   "source": "IMCCE (max. 23 h 12 min 56 s UTC le 20)"
+  },
+  {
+   "date": "2027-03-17",
+   "type": "planete",
+   "titre": "Mercure visible le matin",
+   "detail": "Écartée de 28° du Soleil : à chercher bas à l'est avant le lever du Soleil.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-03-19",
+   "type": "conjonction",
+   "titre": "La Lune près de Jupiter, Mars et Régulus",
+   "detail": "Le soir, la Lune passe à 0,9° de Jupiter, avec Mars et Régulus tout près, dans le Lion.",
+   "source": "go-astronomy.com, Star Walk"
+  },
+  {
+   "date": "2027-03-20",
+   "heure": "21:24",
+   "type": "saison",
+   "titre": "Équinoxe de printemps",
+   "detail": "Le jour et la nuit durent à peu près autant.",
+   "source": "go-astronomy.com (20 h 24 UTC)"
+  },
+  {
+   "date": "2027-04-04",
+   "type": "conjonction",
+   "titre": "La Lune près de Vénus",
+   "detail": "Un fin croissant de Lune à côté de Vénus, le matin avant l'aube.",
+   "source": "Star Walk"
+  },
+  {
+   "date": "2027-04-10",
+   "type": "conjonction",
+   "titre": "La Lune près des Pléiades",
+   "detail": "La Lune passe près des Pléiades, d'Uranus et d'Aldébaran, dans le Taureau.",
+   "source": "Star Walk"
+  },
+  {
+   "date": "2027-04-15",
+   "type": "conjonction",
+   "titre": "La Lune près de Jupiter",
+   "detail": "La Lune passe à 1° de Jupiter.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-04-22",
+   "nuit": true,
+   "type": "meteores",
+   "titre": "Lyrides",
+   "detail": "Une vingtaine de météores par heure. Lune presque pleine, très gênante.",
+   "source": "IMO 2027 (max. le 23 à 1 h 40 UTC)"
+  },
+  {
+   "date": "2027-05-06",
+   "type": "meteores",
+   "titre": "Êta Aquarides",
+   "detail": "Jusqu'à 50 météores par heure au petit matin, sans Lune. Radiant bas depuis la France.",
+   "source": "IMO 2027"
+  },
+  {
+   "date": "2027-05-08",
+   "type": "conjonction",
+   "titre": "Vénus et Saturne",
+   "detail": "Les deux planètes à 0,7° l'une de l'autre, le matin avant l'aube.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-05-12",
+   "type": "conjonction",
+   "titre": "La Lune près de Jupiter",
+   "detail": "La Lune passe à 1,3° de Jupiter.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-05-28",
+   "type": "planete",
+   "titre": "Mercure visible le soir",
+   "detail": "Écartée de 23° du Soleil : la meilleure période de l'année pour la voir le soir.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-06-09",
+   "type": "conjonction",
+   "titre": "La Lune près de Jupiter et Mars",
+   "detail": "Le soir, la Lune rejoint Jupiter, Mars et Régulus, dans le Lion.",
+   "source": "Star Walk"
+  },
+  {
+   "date": "2027-06-17",
+   "type": "conjonction",
+   "titre": "La Lune près d'Antarès",
+   "detail": "La Lune passe près d'Antarès, l'étoile rouge du Scorpion.",
+   "source": "Star Walk"
+  },
+  {
+   "date": "2027-06-21",
+   "heure": "16:10",
+   "type": "saison",
+   "titre": "Solstice d'été",
+   "detail": "La journée la plus longue de l'année.",
+   "source": "go-astronomy.com (14 h 10 UTC)"
+  },
+  {
+   "date": "2027-07-05",
+   "type": "saison",
+   "titre": "La Terre au plus loin du Soleil",
+   "detail": "Aphélie : 152,1 millions de km, en plein été.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-07-15",
+   "type": "planete",
+   "titre": "Mercure visible le matin",
+   "detail": "Écartée de 21° du Soleil : à chercher bas à l'est avant le lever du Soleil.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-07-27",
+   "type": "conjonction",
+   "titre": "Jupiter près de Régulus",
+   "detail": "Jupiter passe tout près de Régulus, l'étoile la plus brillante du Lion.",
+   "source": "Star Walk"
+  },
+  {
+   "date": "2027-07-30",
+   "nuit": true,
+   "type": "meteores",
+   "titre": "Delta Aquarides du Sud",
+   "detail": "Environ 25 météores par heure, sans gêne de la Lune. Radiant bas depuis la France.",
+   "source": "go-astronomy.com (max. le 31)"
+  },
+  {
+   "date": "2027-08-02",
+   "heure": "11:03",
+   "type": "eclipse",
+   "titre": "Éclipse partielle de Soleil",
+   "detail": "De 43 % (Dunkerque) à 77 % (Ajaccio) du Soleil caché, 65 % à Grenoble. Totale dans le sud de l'Espagne.",
+   "source": "astrobro.com, eclipse.previplus.fr, eclipse-solaire.fr"
+  },
+  {
+   "date": "2027-08-12",
+   "nuit": true,
+   "type": "meteores",
+   "titre": "Perséides",
+   "detail": "Plus de 100 météores par heure. Lune aux trois quarts : mieux vaut observer après son coucher.",
+   "source": "IMO 2027"
+  },
+  {
+   "date": "2027-08-31",
+   "nuit": true,
+   "type": "meteores",
+   "titre": "Aurigides",
+   "detail": "Petit essaim de fin d'été, maximum le 1er septembre.",
+   "source": "Star Walk"
+  },
+  {
+   "date": "2027-09-23",
+   "heure": "08:01",
+   "type": "saison",
+   "titre": "Équinoxe d'automne",
+   "detail": "Le jour et la nuit durent à peu près autant.",
+   "source": "go-astronomy.com (6 h 01 UTC), Star Walk"
+  },
+  {
+   "date": "2027-09-24",
+   "type": "planete",
+   "titre": "Mercure visible le soir",
+   "detail": "Écartée de 26° du Soleil, mais très basse sur l'horizon ouest depuis la France.",
+   "source": "go-astronomy.com, Star Walk"
+  },
+  {
+   "date": "2027-09-28",
+   "type": "planete",
+   "titre": "Neptune à l'opposition",
+   "detail": "La planète la plus lointaine, visible toute la nuit, mais seulement au télescope.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-10-08",
+   "nuit": true,
+   "type": "meteores",
+   "titre": "Draconides",
+   "detail": "Une dizaine de météores par heure en début de soirée. Lune aux deux tiers.",
+   "source": "go-astronomy.com, IMO"
+  },
+  {
+   "date": "2027-10-18",
+   "type": "planete",
+   "titre": "Saturne à l'opposition",
+   "detail": "Visible toute la nuit dans les Poissons, anneaux à observer au télescope.",
+   "source": "NAOJ (1 h 36 UTC), Cambridge"
+  },
+  {
+   "date": "2027-10-21",
+   "nuit": true,
+   "type": "meteores",
+   "titre": "Orionides",
+   "detail": "Une vingtaine de météores par heure. La Lune éclaire le ciel une partie de la nuit.",
+   "source": "IMO 2027"
+  },
+  {
+   "date": "2027-10-30",
+   "type": "conjonction",
+   "titre": "Mars près d'Antarès",
+   "detail": "Les deux astres rouges côte à côte : Mars et Antarès, « l'anti-Mars ».",
+   "source": "Star Walk"
+  },
+  {
+   "date": "2027-11-04",
+   "type": "planete",
+   "titre": "Mercure visible le matin",
+   "detail": "Écartée de 19° du Soleil : à chercher bas à l'est avant le lever du Soleil.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-11-17",
+   "nuit": true,
+   "type": "meteores",
+   "titre": "Léonides",
+   "detail": "Une quinzaine de météores par heure, petits regains possibles jusqu'au 20.",
+   "source": "IMO 2027"
+  },
+  {
+   "date": "2027-11-25",
+   "type": "conjonction",
+   "titre": "Vénus et Mars",
+   "detail": "Les deux planètes à 0,3° l'une de l'autre, le soir : spectaculaire aux jumelles.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-11-30",
+   "type": "conjonction",
+   "titre": "La Lune, Vénus et Mars",
+   "detail": "Un fin croissant de Lune passe à 1,1° de Vénus et 1,6° de Mars, le soir.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-11-30",
+   "type": "planete",
+   "titre": "Uranus à l'opposition",
+   "detail": "Visible toute la nuit aux jumelles, ou à l'œil nu sous un ciel très noir.",
+   "source": "go-astronomy.com"
+  },
+  {
+   "date": "2027-12-13",
+   "nuit": true,
+   "type": "meteores",
+   "titre": "Géminides",
+   "detail": "Jusqu'à 150 météores par heure, mais la pleine lune ne laissera voir que les plus brillants.",
+   "source": "IMO 2027"
+  },
+  {
+   "date": "2027-12-22",
+   "nuit": true,
+   "type": "meteores",
+   "titre": "Ursides",
+   "detail": "Une dizaine de météores par heure, sans gêne de la Lune.",
+   "source": "IMO 2027"
+  },
+  {
+   "date": "2027-12-22",
+   "heure": "03:42",
+   "type": "saison",
+   "titre": "Solstice d'hiver",
+   "detail": "La nuit la plus longue de l'année.",
+   "source": "go-astronomy.com (2 h 42 UTC)"
+  },
+  {
+   "date": "2027-12-29",
+   "type": "conjonction",
+   "titre": "La Lune près de Mars",
+   "detail": "La Lune passe à 0,5° de Mars.",
+   "source": "go-astronomy.com"
+  }
+ ]
 }

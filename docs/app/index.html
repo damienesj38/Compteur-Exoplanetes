@@ -144,7 +144,7 @@
   <section class="case large" id="evenements">
     <div class="etiquette" style="color:#C9A7FF">Événements du ciel à ne pas rater</div>
     <div id="liste-evenements" class="evts"></div>
-    <div class="tres-petit">Sources : IMO, IMCCE, NASA, NAOJ, go-astronomy. Heures de Paris.</div>
+    <div class="tres-petit">Sources : astrofiles, IMO, IMCCE, NASA, NAOJ, go-astronomy. Heures de Paris.</div>
   </section>
 
   <section class="case" id="aurores">
@@ -293,7 +293,7 @@ function afficher() {
   for (const p of phases(Date.now() - 86400e3, 8)) {
     if (p.type !== 0 && p.type !== 2) continue;
     const dt = new Date(p.t), date = jourParis(dt);
-    if (date < auj) continue;
+    if (date < auj || evts.some((e) => e.type === "lune" && e.date === date)) continue;
     evts.push({date, heure: dt.toLocaleTimeString("fr-FR", {timeZone: "Europe/Paris", hour: "2-digit", minute: "2-digit"}),
       type: "lune", titre: p.type === 2 ? "Pleine lune" : "Nouvelle lune",
       detail: p.type === 2 ? "La Lune se lève vers le coucher du Soleil et éclaire le ciel toute la nuit."

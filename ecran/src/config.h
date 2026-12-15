@@ -3,7 +3,7 @@
 
 #include "board_pins.h"
 
-#define FW_VERSION "1.6.0"
+#define FW_VERSION "1.7.2"
 
 // Fichier publié chaque heure par le dépôt GitHub (compteur, chiffre du jour, lancements).
 #define URL_SITE "https://damienesj38.github.io/Compteur-Exoplanetes/"

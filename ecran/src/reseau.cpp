@@ -74,6 +74,8 @@ bool telecharger(const String& url, String& corps) {
     return corps.length() > 0;
 }
 
+SemaphoreHandle_t verrouDonnees = nullptr;  // créé au démarrage (setup)
+
 bool lireDonneesCompteur(DonneesCompteur& d) {
     String corps;
     if (!telecharger(URL_DONNEES, corps)) return false;

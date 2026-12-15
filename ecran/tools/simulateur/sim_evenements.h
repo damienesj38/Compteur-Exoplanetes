@@ -1,19 +1,61 @@
 // Généré depuis config/evenements.json pour le simulateur
-static void remplirEvenements(DonneesCompteur& d) {
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2026-12-13"; x.heure = ""; x.type = "meteores"; x.titre = "Géminides"; x.detail = "Jusqu'à 150 météores par heure. Le fin croissant de Lune se couche tôt : bonnes conditions."; x.nuit = true; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2026-12-21"; x.heure = "21:50"; x.type = "saison"; x.titre = "Solstice d'hiver"; x.detail = "La nuit la plus longue de l'année commence."; x.nuit = false; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2026-12-22"; x.heure = ""; x.type = "meteores"; x.titre = "Ursides"; x.detail = "Petit essaim, une dizaine de météores par heure. Lune presque pleine, gênante."; x.nuit = true; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2027-01-03"; x.heure = ""; x.type = "planete"; x.titre = "Vénus au plus loin du Soleil"; x.detail = "Écartée de 47° du Soleil, Vénus brille le matin avant l'aube."; x.nuit = false; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2027-01-03"; x.heure = ""; x.type = "meteores"; x.titre = "Quadrantides"; x.detail = "Jusqu'à 80 météores par heure, juste avant la nouvelle lune : très bonnes conditions."; x.nuit = true; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2027-01-24"; x.heure = ""; x.type = "conjonction"; x.titre = "La Lune près de Jupiter"; x.detail = "La Lune passe à 1,4° de Jupiter."; x.nuit = false; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2027-02-03"; x.heure = ""; x.type = "planete"; x.titre = "Mercure visible le soir"; x.detail = "Écartée de 18° du Soleil : à chercher bas sur l'horizon ouest après le coucher du Soleil."; x.nuit = false; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2027-02-06"; x.heure = "17:00"; x.type = "eclipse"; x.titre = "Éclipse annulaire de Soleil"; x.detail = "Anneau de feu en Amérique du Sud et en Afrique de l'Ouest. Invisible depuis la France."; x.nuit = false; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2027-02-11"; x.heure = ""; x.type = "planete"; x.titre = "Jupiter à l'opposition"; x.detail = "Visible toute la nuit dans le Lion : le meilleur moment de l'année pour l'observer."; x.nuit = false; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2027-02-19"; x.heure = ""; x.type = "planete"; x.titre = "Mars à l'opposition"; x.detail = "Visible toute la nuit près de Régulus, dans le Lion."; x.nuit = false; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2027-02-21"; x.heure = "00:13"; x.type = "eclipse"; x.titre = "Éclipse de Lune par la pénombre"; x.detail = "Visible en France mais discrète : la pleine lune s'assombrit à peine. Début vers 22 h 12 le 20."; x.nuit = false; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2027-03-19"; x.heure = ""; x.type = "conjonction"; x.titre = "La Lune près de Jupiter"; x.detail = "La Lune passe à 0,9° de Jupiter."; x.nuit = false; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2027-03-20"; x.heure = "21:24"; x.type = "saison"; x.titre = "Équinoxe de printemps"; x.detail = "Le jour et la nuit durent à peu près autant."; x.nuit = false; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2027-04-22"; x.heure = ""; x.type = "meteores"; x.titre = "Lyrides"; x.detail = "Une vingtaine de météores par heure. Lune presque pleine, très gênante."; x.nuit = true; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2027-05-06"; x.heure = ""; x.type = "meteores"; x.titre = "Êta Aquarides"; x.detail = "Jusqu'à 50 météores par heure au petit matin, sans Lune. Radiant bas depuis la France."; x.nuit = false; }
-    { Evenement& x = d.evenements[d.nbEvenements++]; x.date = "2027-05-08"; x.heure = ""; x.type = "conjonction"; x.titre = "Vénus et Saturne"; x.detail = "Les deux planètes à 0,7° l'une de l'autre, le matin avant l'aube."; x.nuit = false; }
+static void remplirEvenements(DonneesCompteur& d, const char* depuis) {
+    d.nbEvenements = 0;
+    struct E { const char *date, *heure, *type, *titre, *detail; bool nuit; };
+    static const E T[] = {
+        {"2026-12-13", "", "meteores", "Géminides", "Jusqu'à 150 météores par heure. Le fin croissant de Lune se couche tôt : bonnes conditions.", true},
+        {"2026-12-21", "21:50", "saison", "Solstice d'hiver", "La nuit la plus longue de l'année commence.", false},
+        {"2026-12-21", "23:22", "conjonction", "La Lune devant les Pléiades", "La Lune passe à 0,6° du centre des Pléiades et cache l'étoile Taygète de 23 h 22 à 0 h 21. Aux jumelles.", false},
+        {"2026-12-22", "", "meteores", "Ursides", "Petit essaim, une dizaine de météores par heure. Lune presque pleine, gênante.", true},
+        {"2026-12-24", "02:28", "lune", "Pleine lune au plus près de la Terre", "Pleine lune quelques heures avant le périgée (356 650 km) : elle paraît un peu plus grosse et plus brillante.", false},
+        {"2026-12-27", "", "conjonction", "La Lune près de Jupiter et Régulus", "La Lune passe à 2° de Jupiter puis à 1,6° de Régulus, l'étoile la plus brillante du Lion, en soirée.", false},
+        {"2027-01-03", "", "planete", "Vénus au plus loin du Soleil", "Écartée de 47° du Soleil, Vénus brille le matin avant l'aube.", false},
+        {"2027-01-03", "", "meteores", "Quadrantides", "Jusqu'à 80 météores par heure, juste avant la nouvelle lune : très bonnes conditions.", true},
+        {"2027-01-03", "", "saison", "La Terre au plus près du Soleil", "Périhélie : 147,1 millions de km. C'est bien en hiver que la Terre est au plus près du Soleil.", false},
+        {"2027-01-24", "", "conjonction", "La Lune près de Jupiter", "La Lune passe à 1,4° de Jupiter.", false},
+        {"2027-02-03", "", "planete", "Mercure visible le soir", "Écartée de 18° du Soleil : à chercher bas sur l'horizon ouest après le coucher du Soleil.", false},
+        {"2027-02-06", "17:00", "eclipse", "Éclipse annulaire de Soleil", "Anneau de feu en Amérique du Sud et en Afrique de l'Ouest. Invisible depuis la France.", false},
+        {"2027-02-11", "", "planete", "Jupiter à l'opposition", "Visible toute la nuit dans le Lion : le meilleur moment de l'année pour l'observer.", false},
+        {"2027-02-19", "", "planete", "Mars à l'opposition", "Visible toute la nuit près de Régulus, dans le Lion.", false},
+        {"2027-02-20", "", "conjonction", "La Lune près de Jupiter", "La pleine lune passe à 1,3° de Jupiter, le soir de l'éclipse par la pénombre.", false},
+        {"2027-02-21", "00:13", "eclipse", "Éclipse de Lune par la pénombre", "Visible en France mais discrète : la pleine lune s'assombrit à peine. Début vers 22 h 12 le 20.", false},
+        {"2027-03-17", "", "planete", "Mercure visible le matin", "Écartée de 28° du Soleil : à chercher bas à l'est avant le lever du Soleil.", false},
+        {"2027-03-19", "", "conjonction", "La Lune près de Jupiter, Mars et Régulus", "Le soir, la Lune passe à 0,9° de Jupiter, avec Mars et Régulus tout près, dans le Lion.", false},
+        {"2027-03-20", "21:24", "saison", "Équinoxe de printemps", "Le jour et la nuit durent à peu près autant.", false},
+        {"2027-04-04", "", "conjonction", "La Lune près de Vénus", "Un fin croissant de Lune à côté de Vénus, le matin avant l'aube.", false},
+        {"2027-04-10", "", "conjonction", "La Lune près des Pléiades", "La Lune passe près des Pléiades, d'Uranus et d'Aldébaran, dans le Taureau.", false},
+        {"2027-04-15", "", "conjonction", "La Lune près de Jupiter", "La Lune passe à 1° de Jupiter.", false},
+        {"2027-04-22", "", "meteores", "Lyrides", "Une vingtaine de météores par heure. Lune presque pleine, très gênante.", true},
+        {"2027-05-06", "", "meteores", "Êta Aquarides", "Jusqu'à 50 météores par heure au petit matin, sans Lune. Radiant bas depuis la France.", false},
+        {"2027-05-08", "", "conjonction", "Vénus et Saturne", "Les deux planètes à 0,7° l'une de l'autre, le matin avant l'aube.", false},
+        {"2027-05-12", "", "conjonction", "La Lune près de Jupiter", "La Lune passe à 1,3° de Jupiter.", false},
+        {"2027-05-28", "", "planete", "Mercure visible le soir", "Écartée de 23° du Soleil : la meilleure période de l'année pour la voir le soir.", false},
+        {"2027-06-09", "", "conjonction", "La Lune près de Jupiter et Mars", "Le soir, la Lune rejoint Jupiter, Mars et Régulus, dans le Lion.", false},
+        {"2027-06-17", "", "conjonction", "La Lune près d'Antarès", "La Lune passe près d'Antarès, l'étoile rouge du Scorpion.", false},
+        {"2027-06-21", "16:10", "saison", "Solstice d'été", "La journée la plus longue de l'année.", false},
+        {"2027-07-05", "", "saison", "La Terre au plus loin du Soleil", "Aphélie : 152,1 millions de km, en plein été.", false},
+        {"2027-07-15", "", "planete", "Mercure visible le matin", "Écartée de 21° du Soleil : à chercher bas à l'est avant le lever du Soleil.", false},
+        {"2027-07-27", "", "conjonction", "Jupiter près de Régulus", "Jupiter passe tout près de Régulus, l'étoile la plus brillante du Lion.", false},
+        {"2027-07-30", "", "meteores", "Delta Aquarides du Sud", "Environ 25 météores par heure, sans gêne de la Lune. Radiant bas depuis la France.", true},
+        {"2027-08-02", "11:03", "eclipse", "Éclipse partielle de Soleil", "De 43 % (Dunkerque) à 77 % (Ajaccio) du Soleil caché, 65 % à Grenoble. Totale dans le sud de l'Espagne.", false},
+        {"2027-08-12", "", "meteores", "Perséides", "Plus de 100 météores par heure. Lune aux trois quarts : mieux vaut observer après son coucher.", true},
+        {"2027-08-31", "", "meteores", "Aurigides", "Petit essaim de fin d'été, maximum le 1er septembre.", true},
+        {"2027-09-23", "08:01", "saison", "Équinoxe d'automne", "Le jour et la nuit durent à peu près autant.", false},
+        {"2027-09-24", "", "planete", "Mercure visible le soir", "Écartée de 26° du Soleil, mais très basse sur l'horizon ouest depuis la France.", false},
+        {"2027-09-28", "", "planete", "Neptune à l'opposition", "La planète la plus lointaine, visible toute la nuit, mais seulement au télescope.", false},
+        {"2027-10-08", "", "meteores", "Draconides", "Une dizaine de météores par heure en début de soirée. Lune aux deux tiers.", true},
+        {"2027-10-18", "", "planete", "Saturne à l'opposition", "Visible toute la nuit dans les Poissons, anneaux à observer au télescope.", false},
+        {"2027-10-21", "", "meteores", "Orionides", "Une vingtaine de météores par heure. La Lune éclaire le ciel une partie de la nuit.", true},
+        {"2027-10-30", "", "conjonction", "Mars près d'Antarès", "Les deux astres rouges côte à côte : Mars et Antarès, « l'anti-Mars ».", false},
+        {"2027-11-04", "", "planete", "Mercure visible le matin", "Écartée de 19° du Soleil : à chercher bas à l'est avant le lever du Soleil.", false},
+        {"2027-11-17", "", "meteores", "Léonides", "Une quinzaine de météores par heure, petits regains possibles jusqu'au 20.", true},
+        {"2027-11-25", "", "conjonction", "Vénus et Mars", "Les deux planètes à 0,3° l'une de l'autre, le soir : spectaculaire aux jumelles.", false},
+        {"2027-11-30", "", "conjonction", "La Lune, Vénus et Mars", "Un fin croissant de Lune passe à 1,1° de Vénus et 1,6° de Mars, le soir.", false},
+        {"2027-11-30", "", "planete", "Uranus à l'opposition", "Visible toute la nuit aux jumelles, ou à l'œil nu sous un ciel très noir.", false},
+        {"2027-12-13", "", "meteores", "Géminides", "Jusqu'à 150 météores par heure, mais la pleine lune ne laissera voir que les plus brillants.", true},
+        {"2027-12-22", "", "meteores", "Ursides", "Une dizaine de météores par heure, sans gêne de la Lune.", true},
+        {"2027-12-22", "03:42", "saison", "Solstice d'hiver", "La nuit la plus longue de l'année.", false},
+        {"2027-12-29", "", "conjonction", "La Lune près de Mars", "La Lune passe à 0,5° de Mars.", false},
+    };
+    for (const E& e : T) { if (std::string(e.date) < depuis || d.nbEvenements >= NB_EVENEMENTS) continue; Evenement& x = d.evenements[d.nbEvenements++]; x.date = e.date; x.heure = e.heure; x.type = e.type; x.titre = e.titre; x.detail = e.detail; x.nuit = e.nuit; }
 }

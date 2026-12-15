@@ -332,103 +332,89 @@ void pageCompteur(Canevas& c, const DonneesCompteur& d, const Meteo& m, time_t m
 void pageMeteo(Canevas& c, const Meteo& m, const Reglages& r, time_t maintenant) {
     c.fillScreen(C(coul::FOND));
     c.drawFastHLine(0, 53, 800, C(coul::LIGNE));
-    c.drawFastHLine(0, 423, 800, C(coul::LIGNE));
     soleil(c, 30, 22, 6);
     nuage(c, 38, 30, 24, coul::NUAGE);
-    std::string titre = "MÉTÉO · " + majuscules(r.ville);
-    etiquette(c, titre, 58, 15, B24, coul::BLEU, 2);
-    pointsPage(c, 748, 440, 2);
-    texte(c, "Météo-France (AROME) via Open-Meteo · seeing 7Timer!", 782, 456, B12, coul::GRIS_FONCE, DROITE);
+    etiquette(c, "MÉTÉO · " + majuscules(r.ville), 58, 15, B24, coul::BLEU, 2);
+    pointsPage(c, 748, 466, 2);
 
     int idx[8];
-    int nb = m.ok ? choisirColonnes(m, maintenant, idx) : 0;
+    const int nb = m.ok ? choisirColonnes(m, maintenant, idx) : 0;
     if (nb == 0) {
         texte(c, "Météo indisponible pour le moment", 400, 200, S21, coul::GRIS, CENTRE);
         texte(c, "Nouvel essai dans quelques minutes.", 400, 232, S16, coul::GRIS_FONCE, CENTRE);
         return;
     }
     const int dec = m.decalageUtc;
+    texte(c, "Météo-France (AROME) via Open-Meteo · seeing 7Timer!", 782, 19, B12, coul::GRIS_FONCE, DROITE);
 
-    // Dates couvertes
-    struct tm a = heureLocale(m.h[idx[0]].t, dec), b = heureLocale(m.h[idx[nb - 1]].t, dec);
-    char per[96];
-    if (a.tm_mday == b.tm_mday)
-        snprintf(per, sizeof per, "%s %d %s", JOURS_COURTS[a.tm_wday], a.tm_mday, MOIS_LONGS[a.tm_mon]);
-    else
-        snprintf(per, sizeof per, "du %s %d au %s %d %s", JOURS_COURTS[a.tm_wday], a.tm_mday, JOURS_COURTS[b.tm_wday],
-                 b.tm_mday, MOIS_LONGS[b.tm_mon]);
-    std::string ps = per;
-    ps[0] = static_cast<char>(ps[0] - 32);
-    texte(c, ps, 782, 17, S16, coul::GRIS, DROITE);
+    // ---- MAINTENANT : grand pictogramme et grande température
+    int ix = 0;
+    for (int i = 0; i < m.n; ++i)
+        if (std::llabs(static_cast<long long>(m.h[i].t) - maintenant) < std::llabs(static_cast<long long>(m.h[ix].t) - maintenant)) ix = i;
+    const Heure& h0 = m.h[ix];
+    c.fillSmoothRoundRect(14, 62, 380, 196, 14, C(coul::CASE));
+    etiquette(c, "MAINTENANT", 30, 74, B15, coul::CYAN, 2);
+    picto(c, 104, 148, 112, h0.code, h0.nuages, h0.jour);
+    const std::string ts = std::to_string(static_cast<int>(std::lround(h0.temp)));
+    const int tw = segments(c, ts, 0, 0, 44, 86, 10, 0, true, false, false);
+    const int tx = 300 - (tw + 46) / 2;
+    segments(c, ts, tx, 104, 44, 86, 10, coul::BLANC, false, true);
+    texte(c, "°C", tx + tw + 6, 106, B28, coul::BLANC);
+    texteLimite(c, descriptionMeteo(h0.code, h0.nuages), 30, 214, 350, S21, coul::NUAGE);
+    texte(c, "Vent " + std::to_string(static_cast<int>(std::lround(h0.vent))) + " km/h " + directionVent(h0.ventDir) +
+                 " · nuages " + std::to_string(h0.nuages) + " %",
+          30, 238, S14, coul::GRIS);
 
-    // Grille
-    const float x0 = 18 + 104 + 6, gap = 6, cw = (782 - x0 - 7 * gap) / 8.0f;
-    const int rowsY[6] = {90, 144, 201, 258, 315, 372};
-    const int rh = 51;
-    const char* lib[6] = {"Ciel", "Température", "Nuages", "Vent", "Seeing", "Transparence"};
-    const char* sous[6] = {"", "", "couverture", "direction", "la nuit", "la nuit"};
-    for (int i = 0; i < 6; ++i) {
-        int h = i == 0 ? 48 : rh;
-        bool deux = sous[i][0] != 0;
-        texte(c, lib[i], 18, rowsY[i] + h / 2 - (deux ? 17 : 9), S16, coul::NUAGE);
-        if (deux) texte(c, sous[i], 18, rowsY[i] + h / 2 + 2, B12, coul::GRIS_FONCE);
+    // ---- CETTE NUIT : le verdict pour observer
+    const ResumeNuit rn = resumerNuit(m, maintenant);
+    c.fillSmoothRoundRect(406, 62, 380, 196, 14, C(coul::CASE));
+    etiquette(c, "CETTE NUIT", 422, 74, B15, coul::JAUNE, 2);
+    if (rn.ok) {
+        const uint32_t cv = rn.nuages < 30 ? coul::VERT : rn.nuages < 70 ? coul::JAUNE : coul::ORANGE;
+        picto(c, 468, 140, 76, rn.code, rn.nuages, false);
+        texteLimite(c, rn.description, 520, 112, 256, B28, cv);
+        texteLimite(c, rn.detail, 520, 148, 256, S17, coul::BLANC);
+        // Trois pastilles : seeing, transparence, minimum
+        struct Pastille { const char* nom; std::string val; uint32_t fond; };
+        const Pastille p[3] = {
+            {"SEEING", rn.seeing ? arcsecSeeing(rn.seeing) : "–", rn.seeing ? couleurSeeing(rn.seeing) : 0x2A3344},
+            {"TRANSPARENCE", rn.transparence ? transparenceCourte(rn.transparence) : "–",
+             rn.transparence ? couleurTransparence(rn.transparence) : 0x2A3344},
+            {"MINIMUM", temperature(rn.tempMin), 0x1F3A5C}};
+        for (int i = 0; i < 3; ++i) {
+            const int x = 420 + i * 120;
+            c.fillSmoothRoundRect(x, 186, 112, 60, 10, C(p[i].fond));
+            texte(c, p[i].nom, x + 56, 192, B12, coul::BLANC, CENTRE);
+            texte(c, p[i].val, x + 56, 212, B24, coul::BLANC, CENTRE);
+        }
+    } else {
+        texte(c, "Prévisions de la nuit indisponibles", 596, 150, S17, coul::GRIS, CENTRE);
     }
 
+    // ---- Les prochaines heures, en grand
+    const float gap = 8, cw = (772 - 7 * gap) / 8.0f;
     for (int j = 0; j < nb; ++j) {
         const Heure& h = m.h[idx[j]];
-        const int x = static_cast<int>(x0 + j * (cw + gap)), w = static_cast<int>(cw), cx = x + w / 2;
-        struct tm t = heureLocale(h.t, dec);
-        // En-tête : soleil ou lune + heure
-        std::string hs = fmt("%02d h", t.tm_hour);
-        c.setFont(police(B15));
-        int tw = 14 + 4 + c.textWidth(hs.c_str());
-        if (h.jour) soleil(c, cx - tw / 2 + 6, 73, 3);
-        else petiteLune(c, cx - tw / 2 + 7, 73, 6, coul::JAUNE, coul::FOND);
-        texte(c, hs, cx - tw / 2 + 18, 65, B15, coul::GRIS);
-
-        const uint32_t fondCase = h.jour ? coul::CASE_JOUR : coul::CASE_NUIT;
-        // Ciel
-        if (h.jour) c.fillSmoothRoundRect(x, rowsY[0], w, 48, 6, C(coul::CASE_JOUR));
-        picto(c, cx, rowsY[0] + 24, 40, h.code, h.nuages, h.jour);
-        // Température
-        c.fillSmoothRoundRect(x, rowsY[1], w, rh, 6, C(fondCase));
-        texte(c, temperature(h.temp), cx, rowsY[1] + 16, B18, coul::BLANC, CENTRE);
-        // Nuages
-        uint32_t fn = melange(0x15305A, coul::NUAGE, h.nuages / 100.0f);
-        c.fillSmoothRoundRect(x, rowsY[2], w, rh, 6, C(fn));
-        texte(c, fmt("%d %%", h.nuages), cx, rowsY[2] + 16, B18, h.nuages >= 55 ? coul::FOND : coul::BLANC, CENTRE);
-        // Vent
-        c.fillSmoothRoundRect(x, rowsY[3], w, rh, 6, C(fondCase));
-        const char* dir = directionVent(h.ventDir);
-        c.setFont(police(B15));
-        int dw = 12 + 4 + c.textWidth(dir);
-        fleche(c, cx - dw / 2 + 6, rowsY[3] + 16, 12, h.ventDir + 180.0f, coul::VERT);
-        texte(c, dir, cx - dw / 2 + 16, rowsY[3] + 7, B15, coul::NUAGE);
-        texte(c, fmt("%d km/h", static_cast<int>(std::lround(h.vent))), cx, rowsY[3] + 29, B12, coul::GRIS, CENTRE);
-        // Seeing et transparence (la nuit seulement)
-        if (h.jour) {
-            for (int k : {4, 5}) {
-                c.fillSmoothRoundRect(x, rowsY[k], w, rh, 6, C(coul::CASE_JOUR));
-                texte(c, "–", cx, rowsY[k] + 16, B18, 0x4A5566, CENTRE);
-            }
-        } else {
-            int s = seeingA(m, h.t), tr = transparenceA(m, h.t);
-            c.fillSmoothRoundRect(x, rowsY[4], w, rh, 6, C(couleurSeeing(s)));
-            texte(c, arcsecSeeing(s), cx, rowsY[4] + 16, B18, coul::BLANC, CENTRE);
-            c.fillSmoothRoundRect(x, rowsY[5], w, rh, 6, C(couleurTransparence(tr)));
-            texte(c, transparenceCourte(tr), cx, rowsY[5] + 17, B15, coul::BLANC, CENTRE);
-        }
+        const int x = static_cast<int>(14 + j * (cw + gap)), w = static_cast<int>(cw), cx = x + w / 2;
+        const struct tm t = heureLocale(h.t, dec);
+        c.fillSmoothRoundRect(x, 268, w, 152, 10, C(h.jour ? coul::CASE_JOUR : coul::CASE_NUIT));
+        texte(c, fmt("%d h", t.tm_hour), cx, 276, B18, h.jour ? coul::JAUNE : 0xB8C4FF, CENTRE);
+        picto(c, cx, 332, 56, h.code, h.nuages, h.jour);
+        texte(c, temperature(h.temp), cx, 366, B24, coul::BLANC, CENTRE);
+        // Barre de nuages : plus elle est claire, plus le ciel est couvert
+        const uint32_t fn = melange(0x15305A, coul::NUAGE, h.nuages / 100.0f);
+        c.fillSmoothRoundRect(x + 6, 396, w - 12, 18, 6, C(fn));
+        texte(c, fmt("%d %%", h.nuages), cx, 397, B12, h.nuages >= 55 ? coul::FOND : coul::BLANC, CENTRE);
     }
 
-    // Pied de page : meilleur créneau et Lune
-    ResumeNuit rn = resumerNuit(m, maintenant);
+    // ---- Pied de page : meilleur créneau et Lune
     if (rn.ok && rn.meilleureHeure >= 0)
-        etiquette(c, fmt("MEILLEUR CRÉNEAU : VERS %d H", rn.meilleureHeure), 22, 436, B15, coul::VERT, 1);
+        etiquette(c, fmt("MEILLEUR CRÉNEAU : VERS %d H", rn.meilleureHeure), 22, 434, B18, coul::VERT, 1);
     else
-        etiquette(c, "PAS DE CRÉNEAU DÉGAGÉ CETTE NUIT", 22, 436, B15, coul::ORANGE, 1);
-    Lune l = calculerLune(maintenant, dec);
-    std::string lc = "Lune " + std::to_string(static_cast<int>(std::lround(l.eclairement * 100))) + " % · " + texteLuneMinuscules(l);
-    texte(c, lc, 22, 457, S14, coul::GRIS);
+        etiquette(c, "PAS DE CRÉNEAU DÉGAGÉ CETTE NUIT", 22, 434, B18, coul::ORANGE, 1);
+    const Lune l = calculerLune(maintenant, dec);
+    texte(c, "Lune " + std::to_string(static_cast<int>(std::lround(l.eclairement * 100))) + " % · " + texteLuneMinuscules(l),
+          22, 458, S14, coul::GRIS);
 }
 
 // ============================================================== écrans de service
