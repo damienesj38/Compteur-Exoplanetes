@@ -1,10 +1,10 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-15T16:49:38Z",
+ "genere_le": "2026-12-16T08:04:04Z",
  "exoplanetes": {
   "total": 8756,
   "libelle": "Objets extrasolaires confirmés",
-  "maj_catalogue": "2026-12-13",
+  "maj_catalogue": "2026-12-16",
   "source": "exoplanet.eu (Observatoire de Paris)",
   "nouvelles_24h": 0,
   "nouvelles_7j": 3,
@@ -107,37 +107,23 @@
    {
     "date": "2026-12-15",
     "total": 8756
+   },
+   {
+    "date": "2026-12-16",
+    "total": 8756
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-15",
-  "id": "mercure_jour",
-  "valeur": "176",
+  "date": "2026-12-16",
+  "id": "soleil_rotation",
+  "valeur": "25,4",
   "unite": "jours",
-  "legende": "D'un lever de Soleil au suivant sur Mercure",
-  "texte": "Sur Mercure, il s'écoule 176 jours d'un lever de Soleil au suivant.",
-  "explication": "Mercure tourne sur elle-même trois fois pendant qu'elle fait deux fois le tour du Soleil. Résultat : une journée complète, d'un lever de Soleil au suivant, dure deux années mercuriennes. Le jour, le sol dépasse 400 °C ; la nuit, il descend vers -180 °C."
+  "legende": "Rotation du Soleil à l'équateur (35 j aux pôles)",
+  "texte": "Le Soleil tourne sur lui-même en 25,4 jours à l'équateur, mais en 35 jours près des pôles.",
+  "explication": "Le Soleil n'est pas solide : c'est une boule de gaz, ou plus exactement de plasma, qui ne tourne pas d'un bloc. Cette rotation différentielle tord les lignes du champ magnétique, ce qui alimente les taches solaires et le cycle d'activité. Galilée avait déjà suivi la rotation du Soleil grâce aux taches."
  },
  "lancements": [
-  {
-   "nom": "Kinetica 1 | Unknown Payload",
-   "fusee": "Kinetica 1",
-   "fusee_complete": "Kinetica 1",
-   "mission": "Charge non communiquée",
-   "operateur": "CAS Space",
-   "net": "2026-12-16T03:15:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Yellow Sea (launch location 6)",
-   "lieu": "Haiyang Oriental Spaceport",
-   "lieu_court": "Haiyang Oriental Spaceport",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "",
-   "orbite": "Unknown",
-   "description_en": "Details TBD."
-  },
   {
    "nom": "HASTE | Blizzard",
    "fusee": "Electron",
@@ -209,6 +195,24 @@
    "type_mission": "",
    "orbite": "Unknown",
    "description_en": "Details TBD."
+  },
+  {
+   "nom": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "Amazon Leo (LF-04)",
+   "operateur": "SpaceX",
+   "net": "2026-12-19T08:53:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 40",
+   "lieu": "Cape Canaveral SFS, FL, USA",
+   "lieu_court": "Cap Canaveral",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Télécommunications",
+   "orbite": "Orbite basse",
+   "description_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98…"
   }
  ],
  "espace": {
@@ -293,7 +297,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 20
+      "jours": 21
      },
      {
       "nom": "Wu Yi",
@@ -301,19 +305,19 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 20
+      "jours": 21
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-15T16:49:38Z",
+  "le": "2026-12-16T08:04:04Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 2.33,
-  "le": "2026-12-15T15:00:00Z",
-  "max_24h": 2.67
+  "actuel": 2.0,
+  "le": "2026-12-16T06:00:00Z",
+  "max_24h": 4.0
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -331,7 +335,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 450,
+    "vues": 452,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -339,7 +343,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 762,
+    "vues": 764,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -363,7 +367,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4330,
+    "vues": 4334,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -379,7 +383,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3228,
+    "vues": 3229,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
