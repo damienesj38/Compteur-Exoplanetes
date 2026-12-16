@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-16T08:04:04Z",
+ "genere_le": "2026-12-16T18:56:59Z",
  "exoplanetes": {
   "total": 8756,
   "libelle": "Objets extrasolaires confirmés",
@@ -125,30 +125,12 @@
  },
  "lancements": [
   {
-   "nom": "HASTE | Blizzard",
-   "fusee": "Electron",
-   "fusee_complete": "Electron",
-   "mission": "Blizzard",
-   "operateur": "Rocket Lab",
-   "net": "2026-12-16T17:30:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Rocket Lab Launch Complex 2 (Launch Area 0 C)",
-   "lieu": "Wallops Flight Facility, Virginia, USA",
-   "lieu_court": "Wallops",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Mission gouvernementale",
-   "orbite": "Suborbital",
-   "description_en": "Sub-orbital launch under Rocket Lab’s Hypersonic Accelerator Suborbital Test Electron (HASTE) program, details TBD."
-  },
-  {
    "nom": "Falcon 9 Block 5 | USSF-491",
    "fusee": "Falcon 9",
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "USSF-491",
    "operateur": "SpaceX",
-   "net": "2026-12-17T02:21:00Z",
+   "net": "2026-12-17T02:25:37Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
@@ -213,6 +195,24 @@
    "type_mission": "Télécommunications",
    "orbite": "Orbite basse",
    "description_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98…"
+  },
+  {
+   "nom": "Falcon 9 Block 5 | Starlink Group 15-21",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "Starlink Group 15-21",
+   "operateur": "SpaceX",
+   "net": "2026-12-19T16:35:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Télécommunications",
+   "orbite": "Orbite basse",
+   "description_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
   }
  ],
  "espace": {
@@ -227,7 +227,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 154
+      "jours": 155
      },
      {
       "nom": "Anil Menon",
@@ -235,7 +235,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 154
+      "jours": 155
      },
      {
       "nom": "Anna Kikina",
@@ -243,7 +243,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 154
+      "jours": 155
      },
      {
       "nom": "Joshua Kutryk",
@@ -251,7 +251,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 75
+      "jours": 76
      },
      {
       "nom": "Luke Delaney",
@@ -259,7 +259,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 75
+      "jours": 76
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -267,7 +267,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 75
+      "jours": 76
      },
      {
       "nom": "Jessica Watkins",
@@ -275,7 +275,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 75
+      "jours": 76
      }
     ],
     "equipage": 7
@@ -289,7 +289,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 205
+      "jours": 206
      },
      {
       "nom": "Tang Hongbo",
@@ -311,13 +311,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-16T08:04:04Z",
+  "le": "2026-12-16T18:56:59Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 2.0,
-  "le": "2026-12-16T06:00:00Z",
-  "max_24h": 4.0
+  "actuel": 2.33,
+  "le": "2026-12-16T18:00:00Z",
+  "max_24h": 3.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -327,7 +327,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 506,
+    "vues": 507,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -335,7 +335,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 452,
+    "vues": 453,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -343,7 +343,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 764,
+    "vues": 765,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -351,7 +351,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1086,
+    "vues": 1087,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },
@@ -375,7 +375,7 @@
     "id": "-A9fYTqsLZc",
     "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
     "date": "2025-11-25",
-    "vues": 730,
+    "vues": 731,
     "court": false,
     "miniature": "miniatures/-A9fYTqsLZc.jpg"
    },
@@ -383,7 +383,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3229,
+    "vues": 3230,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
