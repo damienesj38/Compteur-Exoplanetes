@@ -1,19 +1,19 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-17T07:19:09Z",
+ "genere_le": "2026-12-17T15:05:55Z",
  "exoplanetes": {
-  "total": 8756,
+  "total": 8764,
   "libelle": "Objets extrasolaires confirmés",
-  "maj_catalogue": "2026-12-16",
+  "maj_catalogue": "2026-12-17",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 0,
-  "nouvelles_7j": 3,
+  "nouvelles_24h": 8,
+  "nouvelles_7j": 11,
   "nouvelles_30j": null,
   "derniere_variation": {
-   "le": "2026-12-11T00:12:36Z",
-   "de": 8753,
-   "a": 8756,
-   "nombre": 3
+   "le": "2026-12-17T15:05:55Z",
+   "de": 8756,
+   "a": 8764,
+   "nombre": 8
   },
   "historique_30j": [
    {
@@ -114,7 +114,7 @@
    },
    {
     "date": "2026-12-17",
-    "total": 8756
+    "total": 8764
    }
   ]
  },
@@ -231,7 +231,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 155
+      "jours": 156
      },
      {
       "nom": "Anil Menon",
@@ -239,7 +239,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 155
+      "jours": 156
      },
      {
       "nom": "Anna Kikina",
@@ -247,7 +247,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 155
+      "jours": 156
      },
      {
       "nom": "Joshua Kutryk",
@@ -315,13 +315,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-17T07:19:09Z",
+  "le": "2026-12-17T15:05:55Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 2.67,
-  "le": "2026-12-17T06:00:00Z",
-  "max_24h": 3.67
+  "actuel": 2.0,
+  "le": "2026-12-17T15:00:00Z",
+  "max_24h": 3.0
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -371,7 +371,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4335,
+    "vues": 4336,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -387,7 +387,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3237,
+    "vues": 3241,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -646,5 +646,7 @@
   "version": "1.7.2",
   "url": "https://damienesj38.github.io/Compteur-Exoplanetes/firmware/compteur-{rev}.bin"
  },
- "alertes": []
+ "alertes": [
+  "exoplanet.eu (compteur) : https://exoplanet.eu/scholar_api/counter/simple/ : <urlopen error timed out>"
+ ]
 }

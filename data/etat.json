@@ -24,11 +24,11 @@
   "2026-12-14": 8756,
   "2026-12-15": 8756,
   "2026-12-16": 8756,
-  "2026-12-17": 8756
+  "2026-12-17": 8764
  },
- "dernier_total": 8756,
- "date_catalogue": "2026-12-16",
- "source_compteur": "compteur",
+ "dernier_total": 8764,
+ "date_catalogue": "2026-12-17",
+ "source_compteur": "accueil",
  "lancements_cache": [
   {
    "nom": "Ariane 62 | Metop-SG B1",
@@ -158,10 +158,10 @@
   "explication": "Une comète est une boule de glace et de poussière de quelques kilomètres. En approchant du Soleil, la glace se sublime et forme une chevelure et des queues. La sonde européenne Rosetta a accompagné la comète Tchouri de 2014 à 2016, une première."
  },
  "derniere_variation": {
-  "le": "2026-12-11T00:12:36Z",
-  "de": 8753,
-  "a": 8756,
-  "nombre": 3
+  "le": "2026-12-17T15:05:55Z",
+  "de": 8756,
+  "a": 8764,
+  "nombre": 8
  },
  "espace": {
   "total": 13,
@@ -175,7 +175,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 155
+      "jours": 156
      },
      {
       "nom": "Anil Menon",
@@ -183,7 +183,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 155
+      "jours": 156
      },
      {
       "nom": "Anna Kikina",
@@ -191,7 +191,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 155
+      "jours": 156
      },
      {
       "nom": "Joshua Kutryk",
@@ -283,12 +283,12 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-17T07:19:09Z"
+  "le": "2026-12-17T15:05:55Z"
  },
  "kp": {
-  "actuel": 2.67,
-  "le": "2026-12-17T06:00:00Z",
-  "max_24h": 3.67
+  "actuel": 2.0,
+  "le": "2026-12-17T15:00:00Z",
+  "max_24h": 3.0
  },
  "exo_recentes": [
   {
@@ -423,7 +423,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-17T07:19:09Z",
+ "exo_recentes_le": "2026-12-17T15:05:55Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -476,7 +476,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4335,
+    "vues": 4336,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -492,7 +492,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3237,
+    "vues": 3241,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -507,5 +507,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-17T07:19:09Z"
+ "youtube_le": "2026-12-17T15:05:55Z"
 }
