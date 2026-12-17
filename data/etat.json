@@ -31,24 +31,6 @@
  "source_compteur": "compteur",
  "lancements_cache": [
   {
-   "nom": "Falcon 9 Block 5 | USSF-491",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "USSF-491",
-   "operateur": "SpaceX",
-   "net": "2026-12-17T04:16:56Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Mission gouvernementale",
-   "orbite": "Orbite basse",
-   "description_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity,…"
-  },
-  {
    "nom": "Ariane 62 | Metop-SG B1",
    "fusee": "Ariane 62",
    "fusee_complete": "Ariane 62",
@@ -119,6 +101,24 @@
    "type_mission": "Télécommunications",
    "orbite": "Orbite basse",
    "description_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
+  },
+  {
+   "nom": "Starship | Starlink Group 31-3 (Starship Flight 16)",
+   "fusee": "Starship",
+   "fusee_complete": "Starship V3",
+   "mission": "Starlink Group 31-3 (Starship Flight 16)",
+   "operateur": "SpaceX",
+   "net": "2026-12-20T21:00:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Orbital Launch Pad 2",
+   "lieu": "SpaceX Starbase, TX, USA",
+   "lieu_court": "Starbase",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Télécommunications",
+   "orbite": "Orbite basse",
+   "description_en": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching. The ship is expected…"
   }
  ],
  "chiffres_vus": {
@@ -283,11 +283,11 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-17T00:57:06Z"
+  "le": "2026-12-17T07:19:09Z"
  },
  "kp": {
-  "actuel": 2.33,
-  "le": "2026-12-17T00:00:00Z",
+  "actuel": 2.67,
+  "le": "2026-12-17T06:00:00Z",
   "max_24h": 3.67
  },
  "exo_recentes": [
@@ -423,7 +423,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-17T00:57:06Z",
+ "exo_recentes_le": "2026-12-17T07:19:09Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -492,7 +492,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3235,
+    "vues": 3237,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -507,5 +507,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-17T00:57:06Z"
+ "youtube_le": "2026-12-17T07:19:09Z"
 }
