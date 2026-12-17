@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-17T15:05:55Z",
+ "genere_le": "2026-12-17T19:45:17Z",
  "exoplanetes": {
   "total": 8764,
   "libelle": "Objets extrasolaires confirmés",
@@ -255,7 +255,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 76
+      "jours": 77
      },
      {
       "nom": "Luke Delaney",
@@ -263,7 +263,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 76
+      "jours": 77
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -271,7 +271,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 76
+      "jours": 77
      },
      {
       "nom": "Jessica Watkins",
@@ -279,7 +279,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 76
+      "jours": 77
      }
     ],
     "equipage": 7
@@ -293,7 +293,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 206
+      "jours": 207
      },
      {
       "nom": "Tang Hongbo",
@@ -315,13 +315,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-17T15:05:55Z",
+  "le": "2026-12-17T19:45:17Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 2.0,
-  "le": "2026-12-17T15:00:00Z",
-  "max_24h": 3.0
+  "actuel": 1.33,
+  "le": "2026-12-17T18:00:00Z",
+  "max_24h": 2.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -331,7 +331,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 507,
+    "vues": 509,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -339,7 +339,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 455,
+    "vues": 456,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -371,7 +371,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4336,
+    "vues": 4338,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -646,7 +646,5 @@
   "version": "1.7.2",
   "url": "https://damienesj38.github.io/Compteur-Exoplanetes/firmware/compteur-{rev}.bin"
  },
- "alertes": [
-  "exoplanet.eu (compteur) : https://exoplanet.eu/scholar_api/counter/simple/ : <urlopen error timed out>"
- ]
+ "alertes": []
 }
