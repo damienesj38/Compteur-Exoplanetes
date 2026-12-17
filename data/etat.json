@@ -24,9 +24,10 @@
   "2026-12-14": 8756,
   "2026-12-15": 8756,
   "2026-12-16": 8756,
-  "2026-12-17": 8764
+  "2026-12-17": 8764,
+  "2026-12-18": 8771
  },
- "dernier_total": 8764,
+ "dernier_total": 8771,
  "date_catalogue": "2026-12-17",
  "source_compteur": "compteur",
  "lancements_cache": [
@@ -146,22 +147,23 @@
   "jours_iss": "2026-12-14",
   "mercure_jour": "2026-12-15",
   "soleil_rotation": "2026-12-16",
-  "cometes": "2026-12-17"
+  "cometes": "2026-12-17",
+  "juice_distance": "2026-12-18"
  },
  "chiffre_courant": {
-  "date": "2026-12-17",
-  "id": "cometes",
-  "valeur": "4 000",
-  "unite": "et plus",
-  "legende": "Comètes connues dans le Système solaire",
-  "texte": "Plus de 4 000 comètes sont répertoriées.",
-  "explication": "Une comète est une boule de glace et de poussière de quelques kilomètres. En approchant du Soleil, la glace se sublime et forme une chevelure et des queues. La sonde européenne Rosetta a accompagné la comète Tchouri de 2014 à 2016, une première."
+  "date": "2026-12-18",
+  "id": "juice_distance",
+  "valeur": "76,3",
+  "unite": "millions de km",
+  "legende": "Juice · distance",
+  "texte": "La sonde européenne Juice, en route vers Jupiter, est à 76,3 millions de km de la Terre.",
+  "explication": "Juice (JUpiter ICy moons Explorer) a décollé de Kourou sur une Ariane 5 en avril 2023. Elle doit arriver près de Jupiter en 2031, puis se placer en orbite autour de Ganymède : ce sera la première sonde en orbite autour d'une lune autre que la nôtre. Ganymède, Europe et Callisto pourraient abriter des océans souterrains."
  },
  "derniere_variation": {
-  "le": "2026-12-17T15:05:55Z",
-  "de": 8756,
-  "a": 8764,
-  "nombre": 8
+  "le": "2026-12-17T23:38:30Z",
+  "de": 8764,
+  "a": 8771,
+  "nombre": 7
  },
  "espace": {
   "total": 13,
@@ -283,11 +285,11 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-17T19:45:17Z"
+  "le": "2026-12-17T23:38:30Z"
  },
  "kp": {
-  "actuel": 1.33,
-  "le": "2026-12-17T18:00:00Z",
+  "actuel": 2.0,
+  "le": "2026-12-17T21:00:00Z",
   "max_24h": 2.67
  },
  "exo_recentes": [
@@ -423,7 +425,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-17T15:05:55Z",
+ "exo_recentes_le": "2026-12-17T23:38:30Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -476,7 +478,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4338,
+    "vues": 4340,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -492,7 +494,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3241,
+    "vues": 3245,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -507,5 +509,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-17T19:45:17Z"
+ "youtube_le": "2026-12-17T23:38:30Z"
 }
