@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-16T18:56:59Z",
+ "genere_le": "2026-12-17T00:57:06Z",
  "exoplanetes": {
   "total": 8756,
   "libelle": "Objets extrasolaires confirmés",
@@ -111,17 +111,21 @@
    {
     "date": "2026-12-16",
     "total": 8756
+   },
+   {
+    "date": "2026-12-17",
+    "total": 8756
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-16",
-  "id": "soleil_rotation",
-  "valeur": "25,4",
-  "unite": "jours",
-  "legende": "Rotation du Soleil à l'équateur (35 j aux pôles)",
-  "texte": "Le Soleil tourne sur lui-même en 25,4 jours à l'équateur, mais en 35 jours près des pôles.",
-  "explication": "Le Soleil n'est pas solide : c'est une boule de gaz, ou plus exactement de plasma, qui ne tourne pas d'un bloc. Cette rotation différentielle tord les lignes du champ magnétique, ce qui alimente les taches solaires et le cycle d'activité. Galilée avait déjà suivi la rotation du Soleil grâce aux taches."
+  "date": "2026-12-17",
+  "id": "cometes",
+  "valeur": "4 000",
+  "unite": "et plus",
+  "legende": "Comètes connues dans le Système solaire",
+  "texte": "Plus de 4 000 comètes sont répertoriées.",
+  "explication": "Une comète est une boule de glace et de poussière de quelques kilomètres. En approchant du Soleil, la glace se sublime et forme une chevelure et des queues. La sonde européenne Rosetta a accompagné la comète Tchouri de 2014 à 2016, une première."
  },
  "lancements": [
   {
@@ -130,7 +134,7 @@
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "USSF-491",
    "operateur": "SpaceX",
-   "net": "2026-12-17T02:25:37Z",
+   "net": "2026-12-17T04:16:56Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
@@ -297,7 +301,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 21
+      "jours": 22
      },
      {
       "nom": "Wu Yi",
@@ -305,18 +309,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 21
+      "jours": 22
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-16T18:56:59Z",
+  "le": "2026-12-17T00:57:06Z",
   "corrige": true
  },
  "kp": {
   "actuel": 2.33,
-  "le": "2026-12-16T18:00:00Z",
+  "le": "2026-12-17T00:00:00Z",
   "max_24h": 3.67
  },
  "youtube": {
@@ -335,7 +339,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 453,
+    "vues": 455,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -351,7 +355,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1087,
+    "vues": 1088,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },
@@ -367,7 +371,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4334,
+    "vues": 4335,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -383,7 +387,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3230,
+    "vues": 3235,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
