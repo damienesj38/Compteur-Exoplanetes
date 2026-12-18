@@ -32,24 +32,6 @@
  "source_compteur": "compteur",
  "lancements_cache": [
   {
-   "nom": "Ariane 62 | Metop-SG B1",
-   "fusee": "Ariane 62",
-   "fusee_complete": "Ariane 62",
-   "mission": "Metop-SG B1",
-   "operateur": "Arianespace",
-   "net": "2026-12-18T00:36:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Ariane Launch Area 4",
-   "lieu": "Guiana Space Centre, French Guiana",
-   "lieu_court": "Kourou",
-   "pays": "GUF",
-   "pays2": "FR",
-   "type_mission": "Observation de la Terre",
-   "orbite": "Orbite héliosynchrone",
-   "description_en": "Second of EUMETSAT's second generation of Metop weather satellites."
-  },
-  {
    "nom": "Long March 6A | Unknown Payload",
    "fusee": "Long March 6A",
    "fusee_complete": "Long March 6A",
@@ -66,6 +48,24 @@
    "type_mission": "",
    "orbite": "Unknown",
    "description_en": "Details TBD."
+  },
+  {
+   "nom": "Ariane 62 | Metop-SG B1",
+   "fusee": "Ariane 62",
+   "fusee_complete": "Ariane 62",
+   "mission": "Metop-SG B1",
+   "operateur": "Arianespace",
+   "net": "2026-12-19T00:37:05Z",
+   "statut": "TBC",
+   "statut_fr": "À confirmer",
+   "pas_de_tir": "Ariane Launch Area 4",
+   "lieu": "Guiana Space Centre, French Guiana",
+   "lieu_court": "Kourou",
+   "pays": "GUF",
+   "pays2": "FR",
+   "type_mission": "Observation de la Terre",
+   "orbite": "Orbite héliosynchrone",
+   "description_en": "Second of EUMETSAT's second generation of Metop weather satellites."
   },
   {
    "nom": "Falcon 9 Block 5 | Amazon Leo (LF-04)",
@@ -91,7 +91,7 @@
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "Starlink Group 15-21",
    "operateur": "SpaceX",
-   "net": "2026-12-19T16:35:00Z",
+   "net": "2026-12-20T20:45:00Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
@@ -247,7 +247,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 22
+      "jours": 23
      },
      {
       "nom": "Lai Ka-ying",
@@ -271,7 +271,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 22
+      "jours": 23
      },
      {
       "nom": "Wu Yi",
@@ -279,17 +279,17 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 22
+      "jours": 23
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-12-17T23:38:30Z"
+  "le": "2026-12-18T05:24:43Z"
  },
  "kp": {
-  "actuel": 2.0,
-  "le": "2026-12-17T21:00:00Z",
+  "actuel": 2.67,
+  "le": "2026-12-18T03:00:00Z",
   "max_24h": 2.67
  },
  "exo_recentes": [
@@ -494,7 +494,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3245,
+    "vues": 3249,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -509,5 +509,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-17T23:38:30Z"
+ "youtube_le": "2026-12-18T05:24:43Z"
 }
