@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-18T18:07:53Z",
+ "genere_le": "2026-12-18T21:59:56Z",
  "exoplanetes": {
   "total": 8771,
   "libelle": "Objets extrasolaires confirmés",
@@ -319,13 +319,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-18T18:07:53Z",
+  "le": "2026-12-18T21:59:56Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 1.67,
-  "le": "2026-12-18T18:00:00Z",
-  "max_24h": 2.67
+  "actuel": 2.33,
+  "le": "2026-12-18T21:00:00Z",
+  "max_24h": 3.33
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -359,7 +359,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1088,
+    "vues": 1090,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },
@@ -375,7 +375,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4345,
+    "vues": 4347,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -391,7 +391,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3251,
+    "vues": 3252,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -399,7 +399,7 @@
     "id": "mN6d7nnuJ8Q",
     "titre": "On prend la voie lactée en photo avec Aurélien Fontenoy - champion du monde de VTT Trial ✨",
     "date": "2025-06-05",
-    "vues": 1113,
+    "vues": 1114,
     "court": false,
     "miniature": "miniatures/mN6d7nnuJ8Q.jpg"
    }
