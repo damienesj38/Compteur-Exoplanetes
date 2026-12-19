@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-19T14:12:07Z",
+ "genere_le": "2026-12-19T18:26:55Z",
  "exoplanetes": {
   "total": 8771,
   "libelle": "Objets extrasolaires confirmés",
@@ -239,7 +239,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 157
+      "jours": 158
      },
      {
       "nom": "Anil Menon",
@@ -247,7 +247,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 157
+      "jours": 158
      },
      {
       "nom": "Anna Kikina",
@@ -255,7 +255,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 157
+      "jours": 158
      },
      {
       "nom": "Joshua Kutryk",
@@ -263,7 +263,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 78
+      "jours": 79
      },
      {
       "nom": "Luke Delaney",
@@ -271,7 +271,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 78
+      "jours": 79
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -279,7 +279,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 78
+      "jours": 79
      },
      {
       "nom": "Jessica Watkins",
@@ -287,7 +287,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 78
+      "jours": 79
      }
     ],
     "equipage": 7
@@ -301,7 +301,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 208
+      "jours": 209
      },
      {
       "nom": "Tang Hongbo",
@@ -323,13 +323,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-19T14:12:07Z",
+  "le": "2026-12-19T18:26:55Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 2.67,
-  "le": "2026-12-19T12:00:00Z",
-  "max_24h": 3.67
+  "actuel": 2.33,
+  "le": "2026-12-19T18:00:00Z",
+  "max_24h": 4.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -339,7 +339,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 517,
+    "vues": 519,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -347,7 +347,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 458,
+    "vues": 459,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -371,7 +371,7 @@
     "id": "ZR-UVnTj2No",
     "titre": "ECLIPSE 2026 : Les Mythes et Légendes avec l'astrophysicienne Yaël Nazé",
     "date": "2026-05-25",
-    "vues": 447,
+    "vues": 448,
     "court": false,
     "miniature": "miniatures/ZR-UVnTj2No.jpg"
    },
