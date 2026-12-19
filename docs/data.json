@@ -1,12 +1,12 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-18T21:59:56Z",
+ "genere_le": "2026-12-19T01:18:17Z",
  "exoplanetes": {
   "total": 8771,
   "libelle": "Objets extrasolaires confirmés",
   "maj_catalogue": "2026-12-18",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 7,
+  "nouvelles_24h": 0,
   "nouvelles_7j": 15,
   "nouvelles_30j": null,
   "derniere_variation": {
@@ -119,17 +119,21 @@
    {
     "date": "2026-12-18",
     "total": 8771
+   },
+   {
+    "date": "2026-12-19",
+    "total": 8771
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-18",
-  "id": "juice_distance",
-  "valeur": "76,3",
-  "unite": "millions de km",
-  "legende": "Juice · distance",
-  "texte": "La sonde européenne Juice, en route vers Jupiter, est à 76,3 millions de km de la Terre.",
-  "explication": "Juice (JUpiter ICy moons Explorer) a décollé de Kourou sur une Ariane 5 en avril 2023. Elle doit arriver près de Jupiter en 2031, puis se placer en orbite autour de Ganymède : ce sera la première sonde en orbite autour d'une lune autre que la nôtre. Ganymède, Europe et Callisto pourraient abriter des océans souterrains."
+  "date": "2026-12-19",
+  "id": "etoiles_visibles",
+  "valeur": "6 000",
+  "unite": "à 9 000",
+  "legende": "Étoiles visibles à l'œil nu sur tout le ciel",
+  "texte": "Sous un ciel parfaitement noir, on voit 6 000 à 9 000 étoiles à l'œil nu sur l'ensemble du ciel.",
+  "explication": "À un instant donné, on ne voit que la moitié du ciel, soit environ 2 500 à 4 500 étoiles dans les meilleures conditions. En ville, la pollution lumineuse en laisse parfois moins d'une centaine. Plus d'un tiers de l'humanité ne peut plus voir la Voie lactée depuis chez soi."
  },
  "lancements": [
   {
@@ -149,6 +153,24 @@
    "type_mission": "Télécommunications",
    "orbite": "Orbite basse",
    "description_en": "Amazon Leo, formerly known as Project Kuiper, is a mega constellation of satellites in Low Earth Orbit designed to offer broadband internet access managed by Kuiper Systems LLC, a subsidiary of Amazon. This constellation is planned to be composed of 3,276 satellites. The satellites are projected to be placed in 98…"
+  },
+  {
+   "nom": "Ariane 62 | Metop-SG B1",
+   "fusee": "Ariane 62",
+   "fusee_complete": "Ariane 62",
+   "mission": "Metop-SG B1",
+   "operateur": "Arianespace",
+   "net": "2026-12-20T00:36:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Ariane Launch Area 4",
+   "lieu": "Guiana Space Centre, French Guiana",
+   "lieu_court": "Kourou",
+   "pays": "GUF",
+   "pays2": "FR",
+   "type_mission": "Observation de la Terre",
+   "orbite": "Orbite héliosynchrone",
+   "description_en": "Second of EUMETSAT's second generation of Metop weather satellites."
   },
   {
    "nom": "Falcon 9 Block 5 | Starlink Group 15-21",
@@ -203,24 +225,6 @@
    "type_mission": "Télécommunications",
    "orbite": "Orbite basse",
    "description_en": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. The constellation will eventually consists of 13000 satellites."
-  },
-  {
-   "nom": "Kuaizhou 11 | Unknown Payload",
-   "fusee": "Kuaizhou 11",
-   "fusee_complete": "Kuaizhou 11",
-   "mission": "Charge non communiquée",
-   "operateur": "ExPace",
-   "net": "2026-12-21T18:35:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Launch Area 95A",
-   "lieu": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "lieu_court": "Jiuquan",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "",
-   "orbite": "Unknown",
-   "description_en": "Details TBD."
   }
  ],
  "espace": {
@@ -305,7 +309,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 23
+      "jours": 24
      },
      {
       "nom": "Wu Yi",
@@ -313,18 +317,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 23
+      "jours": 24
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-18T21:59:56Z",
+  "le": "2026-12-19T01:18:17Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 2.33,
-  "le": "2026-12-18T21:00:00Z",
+  "actuel": 1.0,
+  "le": "2026-12-19T00:00:00Z",
   "max_24h": 3.33
  },
  "youtube": {
@@ -335,7 +339,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 513,
+    "vues": 515,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -351,7 +355,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 766,
+    "vues": 768,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -359,7 +363,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1090,
+    "vues": 1092,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },
@@ -375,7 +379,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4347,
+    "vues": 4373,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -383,7 +387,7 @@
     "id": "-A9fYTqsLZc",
     "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
     "date": "2025-11-25",
-    "vues": 731,
+    "vues": 732,
     "court": false,
     "miniature": "miniatures/-A9fYTqsLZc.jpg"
    },
@@ -391,7 +395,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3252,
+    "vues": 3253,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
