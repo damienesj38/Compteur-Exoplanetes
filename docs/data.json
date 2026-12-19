@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-19T18:26:55Z",
+ "genere_le": "2026-12-19T22:10:05Z",
  "exoplanetes": {
   "total": 8771,
   "libelle": "Objets extrasolaires confirmés",
@@ -323,13 +323,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-19T18:26:55Z",
+  "le": "2026-12-19T22:10:05Z",
   "corrige": true
  },
  "kp": {
   "actuel": 2.33,
-  "le": "2026-12-19T18:00:00Z",
-  "max_24h": 4.67
+  "le": "2026-12-19T21:00:00Z",
+  "max_24h": 5.0
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -339,7 +339,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 519,
+    "vues": 521,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -347,7 +347,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 459,
+    "vues": 460,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -379,7 +379,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4375,
+    "vues": 4376,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
