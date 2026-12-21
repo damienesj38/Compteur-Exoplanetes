@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-21T02:06:17Z",
+ "genere_le": "2026-12-21T08:55:38Z",
  "exoplanetes": {
   "total": 8771,
   "libelle": "Objets extrasolaires confirmés",
@@ -331,13 +331,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-21T02:06:17Z",
+  "le": "2026-12-21T08:55:38Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 4.67,
-  "le": "2026-12-21T00:00:00Z",
-  "max_24h": 4.67
+  "actuel": 4.0,
+  "le": "2026-12-21T06:00:00Z",
+  "max_24h": 4.0
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -347,7 +347,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 534,
+    "vues": 535,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -363,7 +363,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 771,
+    "vues": 774,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -387,7 +387,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4386,
+    "vues": 4388,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -403,7 +403,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3276,
+    "vues": 3279,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
