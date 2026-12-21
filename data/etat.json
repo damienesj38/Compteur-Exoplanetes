@@ -27,30 +27,13 @@
   "2026-12-17": 8764,
   "2026-12-18": 8771,
   "2026-12-19": 8771,
-  "2026-12-20": 8771
+  "2026-12-20": 8771,
+  "2026-12-21": 8771
  },
  "dernier_total": 8771,
  "date_catalogue": "2026-12-18",
  "source_compteur": "compteur",
  "lancements_cache": [
-  {
-   "nom": "Long March 8A | SatNet LEO Group TBD?",
-   "fusee": "Long March 8A",
-   "fusee_complete": "Long March 8A",
-   "mission": "SatNet LEO Group TBD?",
-   "operateur": "China Aerospace Science and Technology Corporation",
-   "net": "2026-12-21T00:40:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Commercial LC-1",
-   "lieu": "Wenchang Space Launch Site, People's Republic of China",
-   "lieu_court": "Wenchang",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "Télécommunications",
-   "orbite": "Orbite basse",
-   "description_en": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. The constellation will eventually consists of 13000 satellites."
-  },
   {
    "nom": "Kuaizhou 11 | Unknown Payload",
    "fusee": "Kuaizhou 11",
@@ -111,7 +94,7 @@
    "fusee_complete": "Electron",
    "mission": "LOX'd & Loaded (LOXSAT 1)",
    "operateur": "Rocket Lab",
-   "net": "2026-12-22T01:45:00Z",
+   "net": "2026-12-23T01:45:00Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Unknown Pad",
@@ -122,6 +105,24 @@
    "type_mission": "Technologie",
    "orbite": "Orbite basse",
    "description_en": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program. The system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9…"
+  },
+  {
+   "nom": "Vega-C | IRIDE 1",
+   "fusee": "Vega-C",
+   "fusee_complete": "Vega-C",
+   "mission": "IRIDE 1",
+   "operateur": "Avio S.p.A",
+   "net": "2026-12-23T09:44:25Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Ariane Launch Area 1 (ELV)",
+   "lieu": "Guiana Space Centre, French Guiana",
+   "lieu_court": "Kourou",
+   "pays": "GUF",
+   "pays2": "FR",
+   "type_mission": "Observation de la Terre",
+   "orbite": "Orbite basse",
+   "description_en": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."
   }
  ],
  "chiffres_vus": {
@@ -152,16 +153,17 @@
   "cometes": "2026-12-17",
   "juice_distance": "2026-12-18",
   "etoiles_visibles": "2026-12-19",
-  "toungouska": "2026-12-20"
+  "toungouska": "2026-12-20",
+  "bortle": "2026-12-21"
  },
  "chiffre_courant": {
-  "date": "2026-12-20",
-  "id": "toungouska",
-  "valeur": "1908",
-  "unite": "année",
-  "legende": "Toungouska : 80 millions d'arbres couchés",
-  "texte": "En 1908, l'explosion de la Toungouska a couché 80 millions d'arbres sur 2 000 km² en Sibérie.",
-  "explication": "Le 30 juin 1908, un objet de quelques dizaines de mètres a explosé au-dessus de la taïga sibérienne, sans laisser de cratère. La première expédition scientifique, menée par Leonid Koulik, n'a atteint le site qu'en 1927. Le 30 juin est aujourd'hui la Journée internationale des astéroïdes."
+  "date": "2026-12-21",
+  "id": "bortle",
+  "valeur": "9",
+  "unite": "classes",
+  "legende": "Échelle de Bortle de la qualité du ciel",
+  "texte": "L'échelle de Bortle classe le ciel nocturne de 1, ciel noir parfait, à 9, centre-ville.",
+  "explication": "L'échelle a été proposée en 2001 par l'astronome amateur américain John Bortle. Sous un ciel de classe 1, la Voie lactée projette presque des ombres et la lumière zodiacale est évidente. En classe 9, seules la Lune, les planètes et quelques étoiles brillantes restent visibles."
  },
  "derniere_variation": {
   "le": "2026-12-17T23:38:30Z",
@@ -251,7 +253,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 25
+      "jours": 26
      },
      {
       "nom": "Lai Ka-ying",
@@ -275,7 +277,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 25
+      "jours": 26
      },
      {
       "nom": "Wu Yi",
@@ -283,18 +285,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 25
+      "jours": 26
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-12-20T22:24:41Z"
+  "le": "2026-12-21T02:06:17Z"
  },
  "kp": {
-  "actuel": 5.0,
-  "le": "2026-12-20T21:00:00Z",
-  "max_24h": 5.0
+  "actuel": 4.67,
+  "le": "2026-12-21T00:00:00Z",
+  "max_24h": 4.67
  },
  "exo_recentes": [
   {
@@ -429,7 +431,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-20T18:23:20Z",
+ "exo_recentes_le": "2026-12-21T02:06:17Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -442,7 +444,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 532,
+    "vues": 534,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -474,7 +476,7 @@
     "id": "ZR-UVnTj2No",
     "titre": "ECLIPSE 2026 : Les Mythes et Légendes avec l'astrophysicienne Yaël Nazé",
     "date": "2026-05-25",
-    "vues": 450,
+    "vues": 453,
     "court": false,
     "miniature": "miniatures/ZR-UVnTj2No.jpg"
    },
@@ -490,7 +492,7 @@
     "id": "-A9fYTqsLZc",
     "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
     "date": "2025-11-25",
-    "vues": 735,
+    "vues": 736,
     "court": false,
     "miniature": "miniatures/-A9fYTqsLZc.jpg"
    },
@@ -498,7 +500,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3272,
+    "vues": 3276,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -513,5 +515,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-20T22:24:41Z"
+ "youtube_le": "2026-12-21T02:06:17Z"
 }
