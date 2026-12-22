@@ -1,12 +1,12 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-21T18:58:13Z",
+ "genere_le": "2026-12-22T01:26:21Z",
  "exoplanetes": {
   "total": 8774,
   "libelle": "Objets extrasolaires confirmés",
   "maj_catalogue": "2026-12-21",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 3,
+  "nouvelles_24h": 0,
   "nouvelles_7j": 18,
   "nouvelles_30j": null,
   "derniere_variation": {
@@ -131,62 +131,30 @@
    {
     "date": "2026-12-21",
     "total": 8774
+   },
+   {
+    "date": "2026-12-22",
+    "total": 8774
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-21",
-  "id": "bortle",
-  "valeur": "9",
-  "unite": "classes",
-  "legende": "Échelle de Bortle de la qualité du ciel",
-  "texte": "L'échelle de Bortle classe le ciel nocturne de 1, ciel noir parfait, à 9, centre-ville.",
-  "explication": "L'échelle a été proposée en 2001 par l'astronome amateur américain John Bortle. Sous un ciel de classe 1, la Voie lactée projette presque des ombres et la lumière zodiacale est évidente. En classe 9, seules la Lune, les planètes et quelques étoiles brillantes restent visibles."
+  "date": "2026-12-22",
+  "id": "soleil_coeur",
+  "valeur": "15",
+  "unite": "millions de °C",
+  "legende": "Température au cœur du Soleil",
+  "texte": "Au cœur du Soleil, où l'hydrogène fusionne, il fait 15 millions de degrés.",
+  "explication": "Au centre du Soleil, la pression et la température sont si élevées que les noyaux d'hydrogène fusionnent pour former de l'hélium, en libérant de l'énergie. Cette énergie met très longtemps à remonter jusqu'à la surface, avant de rejoindre la Terre en un peu plus de 8 minutes."
  },
  "lancements": [
-  {
-   "nom": "Kuaizhou 11 | Unknown Payload",
-   "fusee": "Kuaizhou 11",
-   "fusee_complete": "Kuaizhou 11",
-   "mission": "Charge non communiquée",
-   "operateur": "ExPace",
-   "net": "2026-12-21T18:35:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Launch Area 95A",
-   "lieu": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "lieu_court": "Jiuquan",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "",
-   "orbite": "Unknown",
-   "description_en": "Details TBD."
-  },
-  {
-   "nom": "Starship | Starlink Group 31-3 (Starship Flight 16)",
-   "fusee": "Starship",
-   "fusee_complete": "Starship V3",
-   "mission": "Starlink Group 31-3 (Starship Flight 16)",
-   "operateur": "SpaceX",
-   "net": "2026-12-21T21:10:35Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Orbital Launch Pad 2",
-   "lieu": "SpaceX Starbase, TX, USA",
-   "lieu_court": "Starbase",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Télécommunications",
-   "orbite": "Orbite basse",
-   "description_en": "16th test flight of the two-stage Starship launch vehicle and 5th flight of Starship V3. 3rd Starship flight to deploy Starlink satellites (Starlink Group 31-3) into Low Earth Orbit. Both the booster and the ship are planned to be returned to their launch site at Pad 2 of Starbase by catching. The ship is expected…"
-  },
   {
    "nom": "Ariane 62 | Metop-SG B1",
    "fusee": "Ariane 62",
    "fusee_complete": "Ariane 62",
    "mission": "Metop-SG B1",
    "operateur": "Arianespace",
-   "net": "2026-12-22T00:36:00Z",
+   "net": "2026-12-23T00:36:00Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Ariane Launch Area 4",
@@ -217,14 +185,50 @@
    "description_en": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program. The system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9…"
   },
   {
+   "nom": "Falcon 9 Block 5 | Starlink Group 15-21",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "Starlink Group 15-21",
+   "operateur": "SpaceX",
+   "net": "2026-12-23T20:02:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Télécommunications",
+   "orbite": "Orbite basse",
+   "description_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
+  },
+  {
+   "nom": "Long March 2C | Unknown Payload",
+   "fusee": "Long March 2C",
+   "fusee_complete": "Long March 2C",
+   "mission": "Charge non communiquée",
+   "operateur": "China Aerospace Science and Technology Corporation",
+   "net": "2026-12-24T14:25:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Launch Complex 3 (LC-3/LA-1)",
+   "lieu": "Xichang Satellite Launch Center, People's Republic of China",
+   "lieu_court": "Xichang",
+   "pays": "CHN",
+   "pays2": "CN",
+   "type_mission": "",
+   "orbite": "Unknown",
+   "description_en": "Details TBD."
+  },
+  {
    "nom": "Vega-C | IRIDE 1",
    "fusee": "Vega-C",
    "fusee_complete": "Vega-C",
    "mission": "IRIDE 1",
    "operateur": "Avio S.p.A",
-   "net": "2026-12-23T09:44:25Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
+   "net": "2026-12-26T09:44:25Z",
+   "statut": "TBC",
+   "statut_fr": "À confirmer",
    "pas_de_tir": "Ariane Launch Area 1 (ELV)",
    "lieu": "Guiana Space Centre, French Guiana",
    "lieu_court": "Kourou",
@@ -317,7 +321,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 26
+      "jours": 27
      },
      {
       "nom": "Wu Yi",
@@ -325,19 +329,19 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 26
+      "jours": 27
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-21T18:58:13Z",
+  "le": "2026-12-22T01:26:21Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 3.0,
-  "le": "2026-12-21T18:00:00Z",
-  "max_24h": 4.67
+  "actuel": 1.33,
+  "le": "2026-12-21T21:00:00Z",
+  "max_24h": 2.0
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -347,7 +351,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 537,
+    "vues": 538,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -387,7 +391,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4389,
+    "vues": 4391,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -421,6 +425,45 @@
  "exo_recentes": {
   "source": "exoplanet.eu",
   "liste": [
+   {
+    "nom": "Euclid J1807+66 B",
+    "etoile": "",
+    "methode": "astrométrie",
+    "annee": 2026,
+    "masse_mj": 59.0,
+    "rayon_rj": null,
+    "periode_j": null,
+    "distance_al": null,
+    "ajoutee": "2026-12-21",
+    "description": "Géante gazeuse (59,0 fois la masse de Jupiter).",
+    "type": "geante"
+   },
+   {
+    "nom": "Euclid J1807+66 A",
+    "etoile": "",
+    "methode": "astrométrie",
+    "annee": 2026,
+    "masse_mj": 62.0,
+    "rayon_rj": null,
+    "periode_j": null,
+    "distance_al": null,
+    "ajoutee": "2026-12-21",
+    "description": "Géante gazeuse (62,0 fois la masse de Jupiter).",
+    "type": "geante"
+   },
+   {
+    "nom": "HD 102272 c",
+    "etoile": "HD 102272",
+    "methode": "vitesses radiales",
+    "annee": 2026,
+    "masse_mj": 1.25,
+    "rayon_rj": null,
+    "periode_j": 1824.0,
+    "distance_al": 1174,
+    "ajoutee": "2026-12-21",
+    "description": "Géante gazeuse (1,2 fois la masse de Jupiter), fait le tour de son étoile en 5 ans.",
+    "type": "geante"
+   },
    {
     "nom": "Gaia-13 b",
     "etoile": "HD 131724",
@@ -511,63 +554,10 @@
     "ajoutee": "2026-12-17",
     "description": "Géante gazeuse (3,6 fois la masse de Jupiter), fait le tour de son étoile en 4 ans.",
     "type": "geante"
-   },
-   {
-    "nom": "HD 25311 b",
-    "etoile": "HD 25311",
-    "methode": "vitesses radiales",
-    "annee": 2026,
-    "masse_mj": 1.46,
-    "rayon_rj": null,
-    "periode_j": 336.5,
-    "distance_al": null,
-    "ajoutee": "2026-12-17",
-    "description": "Géante gazeuse (1,5 fois la masse de Jupiter), fait le tour de son étoile en 336 jours.",
-    "type": "geante"
-   },
-   {
-    "nom": "HD 223869 b",
-    "etoile": "HD 223869",
-    "methode": "vitesses radiales",
-    "annee": 2026,
-    "masse_mj": 2.05,
-    "rayon_rj": null,
-    "periode_j": 576.7,
-    "distance_al": null,
-    "ajoutee": "2026-12-17",
-    "description": "Géante gazeuse (2,0 fois la masse de Jupiter), fait le tour de son étoile en 577 jours.",
-    "type": "geante"
-   },
-   {
-    "nom": "HD 85488 b",
-    "etoile": "HD 85488",
-    "methode": "vitesses radiales",
-    "annee": 2026,
-    "masse_mj": 1.05,
-    "rayon_rj": null,
-    "periode_j": 402.59,
-    "distance_al": null,
-    "ajoutee": "2026-12-17",
-    "description": "Géante gazeuse (1,1 fois la masse de Jupiter), fait le tour de son étoile en 403 jours.",
-    "type": "geante"
    }
   ]
  },
  "evenements": [
-  {
-   "date": "2026-12-21",
-   "heure": "21:50",
-   "type": "saison",
-   "titre": "Solstice d'hiver",
-   "detail": "La nuit la plus longue de l'année commence."
-  },
-  {
-   "date": "2026-12-21",
-   "heure": "23:22",
-   "type": "conjonction",
-   "titre": "La Lune devant les Pléiades",
-   "detail": "La Lune passe à 0,6° du centre des Pléiades et cache l'étoile Taygète de 23 h 22 à 0 h 21. Aux jumelles."
-  },
   {
    "date": "2026-12-22",
    "nuit": true,
@@ -656,6 +646,19 @@
    "type": "planete",
    "titre": "Mercure visible le matin",
    "detail": "Écartée de 28° du Soleil : à chercher bas à l'est avant le lever du Soleil."
+  },
+  {
+   "date": "2027-03-19",
+   "type": "conjonction",
+   "titre": "La Lune près de Jupiter, Mars et Régulus",
+   "detail": "Le soir, la Lune passe à 0,9° de Jupiter, avec Mars et Régulus tout près, dans le Lion."
+  },
+  {
+   "date": "2027-03-20",
+   "heure": "21:24",
+   "type": "saison",
+   "titre": "Équinoxe de printemps",
+   "detail": "Le jour et la nuit durent à peu près autant."
   }
  ],
  "firmware": {
