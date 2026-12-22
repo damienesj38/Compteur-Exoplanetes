@@ -29,29 +29,29 @@
   "2026-12-19": 8771,
   "2026-12-20": 8771,
   "2026-12-21": 8774,
-  "2026-12-22": 8774
+  "2026-12-22": 8775
  },
- "dernier_total": 8774,
- "date_catalogue": "2026-12-21",
+ "dernier_total": 8775,
+ "date_catalogue": "2026-12-22",
  "source_compteur": "compteur",
  "lancements_cache": [
   {
-   "nom": "Ariane 62 | Metop-SG B1",
-   "fusee": "Ariane 62",
-   "fusee_complete": "Ariane 62",
-   "mission": "Metop-SG B1",
-   "operateur": "Arianespace",
-   "net": "2026-12-23T00:36:00Z",
+   "nom": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
+   "fusee": "Soyuz 2.1b/Fregat",
+   "fusee_complete": "Soyuz 2.1b Fregat",
+   "mission": "Kosmos (EKS 7/Tundra 7?)",
+   "operateur": "Russian Space Forces",
+   "net": "2026-12-22T21:00:00Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
-   "pas_de_tir": "Ariane Launch Area 4",
-   "lieu": "Guiana Space Centre, French Guiana",
-   "lieu_court": "Kourou",
-   "pays": "GUF",
-   "pays2": "FR",
-   "type_mission": "Observation de la Terre",
-   "orbite": "Orbite héliosynchrone",
-   "description_en": "Second of EUMETSAT's second generation of Metop weather satellites."
+   "pas_de_tir": "Unknown Pad",
+   "lieu": "Plesetsk Cosmodrome, Russian Federation",
+   "lieu_court": "Plessetsk",
+   "pays": "RUS",
+   "pays2": "RU",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Orbite elliptique",
+   "description_en": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC. The Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites."
   },
   {
    "nom": "Electron | LOX'd & Loaded (LOXSAT 1)",
@@ -168,10 +168,10 @@
   "explication": "Au centre du Soleil, la pression et la température sont si élevées que les noyaux d'hydrogène fusionnent pour former de l'hélium, en libérant de l'énergie. Cette énergie met très longtemps à remonter jusqu'à la surface, avant de rejoindre la Terre en un peu plus de 8 minutes."
  },
  "derniere_variation": {
-  "le": "2026-12-21T18:58:13Z",
-  "de": 8771,
-  "a": 8774,
-  "nombre": 3
+  "le": "2026-12-22T16:47:08Z",
+  "de": 8774,
+  "a": 8775,
+  "nombre": 1
  },
  "espace": {
   "total": 13,
@@ -185,7 +185,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 160
+      "jours": 161
      },
      {
       "nom": "Anil Menon",
@@ -193,7 +193,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 160
+      "jours": 161
      },
      {
       "nom": "Anna Kikina",
@@ -201,7 +201,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 160
+      "jours": 161
      },
      {
       "nom": "Joshua Kutryk",
@@ -209,7 +209,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 81
+      "jours": 82
      },
      {
       "nom": "Luke Delaney",
@@ -217,7 +217,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 81
+      "jours": 82
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -225,7 +225,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 81
+      "jours": 82
      },
      {
       "nom": "Jessica Watkins",
@@ -233,7 +233,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 81
+      "jours": 82
      }
     ],
     "equipage": 7
@@ -247,7 +247,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 211
+      "jours": 212
      },
      {
       "nom": "Tang Hongbo",
@@ -263,7 +263,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 211
+      "jours": 212
      },
      {
       "nom": "Zhang Zhiyuan",
@@ -271,7 +271,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 211
+      "jours": 212
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -293,11 +293,11 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-22T08:54:59Z"
+  "le": "2026-12-22T16:47:08Z"
  },
  "kp": {
   "actuel": 2.33,
-  "le": "2026-12-22T06:00:00Z",
+  "le": "2026-12-22T15:00:00Z",
   "max_24h": 3.67
  },
  "exo_recentes": [
@@ -433,7 +433,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-22T08:54:59Z",
+ "exo_recentes_le": "2026-12-22T16:47:08Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -486,7 +486,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4391,
+    "vues": 4392,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -517,5 +517,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-22T08:54:59Z"
+ "youtube_le": "2026-12-22T16:47:08Z"
 }
