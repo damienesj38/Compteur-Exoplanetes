@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-22T16:47:08Z",
+ "genere_le": "2026-12-22T21:58:24Z",
  "exoplanetes": {
   "total": 8775,
   "libelle": "Objets extrasolaires confirmés",
@@ -149,33 +149,15 @@
  },
  "lancements": [
   {
-   "nom": "Soyuz 2.1b/Fregat | Kosmos (EKS 7/Tundra 7?)",
-   "fusee": "Soyuz 2.1b/Fregat",
-   "fusee_complete": "Soyuz 2.1b Fregat",
-   "mission": "Kosmos (EKS 7/Tundra 7?)",
-   "operateur": "Russian Space Forces",
-   "net": "2026-12-22T21:00:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Unknown Pad",
-   "lieu": "Plesetsk Cosmodrome, Russian Federation",
-   "lieu_court": "Plessetsk",
-   "pays": "RUS",
-   "pays2": "RU",
-   "type_mission": "Mission gouvernementale",
-   "orbite": "Orbite elliptique",
-   "description_en": "Note: Payload identity highly uncertain and is based on launch drop zone locations, TBC. The Tundra or EKS (meaning Unified Space System) series of satellites is the next generation of Russian early warning satellites."
-  },
-  {
    "nom": "Electron | LOX'd & Loaded (LOXSAT 1)",
    "fusee": "Electron",
    "fusee_complete": "Electron",
    "mission": "LOX'd & Loaded (LOXSAT 1)",
    "operateur": "Rocket Lab",
-   "net": "2026-12-23T01:45:00Z",
+   "net": "2026-12-23T04:45:00Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
-   "pas_de_tir": "Unknown Pad",
+   "pas_de_tir": "Rocket Lab Launch Complex 1B",
    "lieu": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
    "lieu_court": "Mahia (N.-Z.)",
    "pays": "NZL",
@@ -237,6 +219,24 @@
    "type_mission": "Observation de la Terre",
    "orbite": "Orbite basse",
    "description_en": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC. 7th of the BlackSky Gen-3 high resolution Earth-imaging satellites."
+  },
+  {
+   "nom": "Long March 4B | Unknown Payload",
+   "fusee": "Long March 4B",
+   "fusee_complete": "Long March 4B",
+   "mission": "Charge non communiquée",
+   "operateur": "China Aerospace Science and Technology Corporation",
+   "net": "2026-12-26T11:40:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Launch Area 94 (SLS-2 / 603)",
+   "lieu": "Jiuquan Satellite Launch Center, People's Republic of China",
+   "lieu_court": "Jiuquan",
+   "pays": "CHN",
+   "pays2": "CN",
+   "type_mission": "",
+   "orbite": "Unknown",
+   "description_en": "Details TBD."
   }
  ],
  "espace": {
@@ -335,13 +335,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-22T16:47:08Z",
+  "le": "2026-12-22T21:58:24Z",
   "corrige": true
  },
  "kp": {
   "actuel": 2.33,
-  "le": "2026-12-22T15:00:00Z",
-  "max_24h": 3.67
+  "le": "2026-12-22T21:00:00Z",
+  "max_24h": 4.0
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -391,7 +391,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4392,
+    "vues": 4393,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -407,7 +407,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3279,
+    "vues": 3280,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
