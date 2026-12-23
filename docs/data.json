@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-23T02:21:25Z",
+ "genere_le": "2026-12-23T10:00:28Z",
  "exoplanetes": {
   "total": 8775,
   "libelle": "Objets extrasolaires confirmés",
@@ -149,24 +149,6 @@
  },
  "lancements": [
   {
-   "nom": "Electron | LOX'd & Loaded (LOXSAT 1)",
-   "fusee": "Electron",
-   "fusee_complete": "Electron",
-   "mission": "LOX'd & Loaded (LOXSAT 1)",
-   "operateur": "Rocket Lab",
-   "net": "2026-12-23T04:45:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Rocket Lab Launch Complex 1B",
-   "lieu": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "lieu_court": "Mahia (N.-Z.)",
-   "pays": "NZL",
-   "pays2": "NZ",
-   "type_mission": "Technologie",
-   "orbite": "Orbite basse",
-   "description_en": "LOXSAT 1 is a demonstration satellite of a complete cryogenic oxygen fluid management system in orbit, developed by Eta Space and sponsored by NASA's Tipping Point program. The system will be integrated on a Rocket Lab Photon-LEO satellite bus and collect critical cryogenic fluid management data in orbit for 9…"
-  },
-  {
    "nom": "Falcon 9 Block 5 | Starlink Group 15-21",
    "fusee": "Falcon 9",
    "fusee_complete": "Falcon 9 Block 5",
@@ -237,6 +219,24 @@
    "type_mission": "",
    "orbite": "Unknown",
    "description_en": "Details TBD."
+  },
+  {
+   "nom": "Smart Dragon 3 | Geely Constellation Group 07?",
+   "fusee": "Smart Dragon 3",
+   "fusee_complete": "Smart Dragon 3",
+   "mission": "Geely Constellation Group 07?",
+   "operateur": "China Rocket Co. Ltd.",
+   "net": "2026-12-27T00:50:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Haiyang offshore launch location",
+   "lieu": "Haiyang Oriental Spaceport",
+   "lieu_court": "Haiyang Oriental Spaceport",
+   "pays": "CHN",
+   "pays2": "CN",
+   "type_mission": "Télécommunications",
+   "orbite": "Orbite basse",
+   "description_en": "12 LEO communications satellites for Chinese car manufacturer Geely Automotive for testing autonomous driving/inter-vehicle communication services. They also carry payloads for ocean observation."
   }
  ],
  "espace": {
@@ -335,13 +335,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-23T02:21:25Z",
+  "le": "2026-12-23T10:00:28Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 1.33,
-  "le": "2026-12-23T00:00:00Z",
-  "max_24h": 4.33
+  "actuel": 1.0,
+  "le": "2026-12-23T09:00:00Z",
+  "max_24h": 5.0
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
