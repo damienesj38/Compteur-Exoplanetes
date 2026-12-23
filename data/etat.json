@@ -30,10 +30,10 @@
   "2026-12-20": 8771,
   "2026-12-21": 8774,
   "2026-12-22": 8775,
-  "2026-12-23": 8775
+  "2026-12-23": 8777
  },
- "dernier_total": 8775,
- "date_catalogue": "2026-12-22",
+ "dernier_total": 8777,
+ "date_catalogue": "2026-12-23",
  "source_compteur": "compteur",
  "lancements_cache": [
   {
@@ -42,7 +42,7 @@
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "Starlink Group 15-21",
    "operateur": "SpaceX",
-   "net": "2026-12-23T20:02:00Z",
+   "net": "2026-12-23T22:49:25Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
@@ -170,10 +170,10 @@
   "explication": "Les astéroïdes de plus de 1 km pourraient provoquer une catastrophe à l'échelle planétaire. On pense en connaître la grande majorité, et aucun ne menace la Terre dans les prochains siècles. Les plus petits, capables de détruire une région, sont en revanche encore très mal recensés."
  },
  "derniere_variation": {
-  "le": "2026-12-22T16:47:08Z",
-  "de": 8774,
-  "a": 8775,
-  "nombre": 1
+  "le": "2026-12-23T17:18:16Z",
+  "de": 8775,
+  "a": 8777,
+  "nombre": 2
  },
  "espace": {
   "total": 13,
@@ -187,7 +187,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 161
+      "jours": 162
      },
      {
       "nom": "Anil Menon",
@@ -195,7 +195,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 161
+      "jours": 162
      },
      {
       "nom": "Anna Kikina",
@@ -203,7 +203,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 161
+      "jours": 162
      },
      {
       "nom": "Joshua Kutryk",
@@ -211,7 +211,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 82
+      "jours": 83
      },
      {
       "nom": "Luke Delaney",
@@ -219,7 +219,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 82
+      "jours": 83
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -227,7 +227,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 82
+      "jours": 83
      },
      {
       "nom": "Jessica Watkins",
@@ -235,7 +235,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 82
+      "jours": 83
      }
     ],
     "equipage": 7
@@ -249,7 +249,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 212
+      "jours": 213
      },
      {
       "nom": "Tang Hongbo",
@@ -265,7 +265,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 212
+      "jours": 213
      },
      {
       "nom": "Zhang Zhiyuan",
@@ -273,7 +273,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 212
+      "jours": 213
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -295,11 +295,11 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-23T10:00:28Z"
+  "le": "2026-12-23T17:18:16Z"
  },
  "kp": {
-  "actuel": 1.0,
-  "le": "2026-12-23T09:00:00Z",
+  "actuel": 1.67,
+  "le": "2026-12-23T15:00:00Z",
   "max_24h": 5.0
  },
  "exo_recentes": [
@@ -435,7 +435,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-23T10:00:28Z",
+ "exo_recentes_le": "2026-12-23T17:18:16Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -456,7 +456,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 466,
+    "vues": 467,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -488,7 +488,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4394,
+    "vues": 4395,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -519,5 +519,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-23T10:00:28Z"
+ "youtube_le": "2026-12-23T17:18:16Z"
 }
