@@ -1,14 +1,14 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-22T21:58:24Z",
+ "genere_le": "2026-12-23T02:21:25Z",
  "exoplanetes": {
   "total": 8775,
   "libelle": "Objets extrasolaires confirmés",
   "maj_catalogue": "2026-12-22",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 1,
+  "nouvelles_24h": 0,
   "nouvelles_7j": 19,
-  "nouvelles_30j": null,
+  "nouvelles_30j": 229,
   "derniere_variation": {
    "le": "2026-12-22T16:47:08Z",
    "de": 8774,
@@ -16,10 +16,6 @@
    "nombre": 1
   },
   "historique_30j": [
-   {
-    "date": "2026-11-23",
-    "total": 8546
-   },
    {
     "date": "2026-11-24",
     "total": 8570
@@ -135,17 +131,21 @@
    {
     "date": "2026-12-22",
     "total": 8775
+   },
+   {
+    "date": "2026-12-23",
+    "total": 8775
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-22",
-  "id": "soleil_coeur",
-  "valeur": "15",
-  "unite": "millions de °C",
-  "legende": "Température au cœur du Soleil",
-  "texte": "Au cœur du Soleil, où l'hydrogène fusionne, il fait 15 millions de degrés.",
-  "explication": "Au centre du Soleil, la pression et la température sont si élevées que les noyaux d'hydrogène fusionnent pour former de l'hélium, en libérant de l'énergie. Cette énergie met très longtemps à remonter jusqu'à la surface, avant de rejoindre la Terre en un peu plus de 8 minutes."
+  "date": "2026-12-23",
+  "id": "geocroiseurs_1km",
+  "valeur": "95",
+  "unite": "%",
+  "legende": "Géocroiseurs de plus de 1 km déjà découverts",
+  "texte": "On estime avoir découvert environ 95 % des géocroiseurs de plus de 1 km.",
+  "explication": "Les astéroïdes de plus de 1 km pourraient provoquer une catastrophe à l'échelle planétaire. On pense en connaître la grande majorité, et aucun ne menace la Terre dans les prochains siècles. Les plus petits, capables de détruire une région, sont en revanche encore très mal recensés."
  },
  "lancements": [
   {
@@ -321,7 +321,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 27
+      "jours": 28
      },
      {
       "nom": "Wu Yi",
@@ -329,19 +329,19 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 27
+      "jours": 28
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-22T21:58:24Z",
+  "le": "2026-12-23T02:21:25Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 2.33,
-  "le": "2026-12-22T21:00:00Z",
-  "max_24h": 4.0
+  "actuel": 1.33,
+  "le": "2026-12-23T00:00:00Z",
+  "max_24h": 4.33
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -391,7 +391,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4393,
+    "vues": 4394,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -407,7 +407,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3280,
+    "vues": 3281,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -425,6 +425,19 @@
  "exo_recentes": {
   "source": "exoplanet.eu",
   "liste": [
+   {
+    "nom": "BD+70 0503 b",
+    "etoile": "BD+70 0503",
+    "methode": "vitesses radiales",
+    "annee": 2026,
+    "masse_mj": 5.97,
+    "rayon_rj": null,
+    "periode_j": 4033.0,
+    "distance_al": null,
+    "ajoutee": "2026-12-22",
+    "description": "Géante gazeuse (6,0 fois la masse de Jupiter), fait le tour de son étoile en 11 ans.",
+    "type": "geante"
+   },
    {
     "nom": "Euclid J1807+66 B",
     "etoile": "",
@@ -541,30 +554,10 @@
     "ajoutee": "2026-12-17",
     "description": "Géante gazeuse (1,4 fois la masse de Jupiter), fait le tour de son étoile en 5 ans.",
     "type": "geante"
-   },
-   {
-    "nom": "Gaia-7 b",
-    "etoile": "HD 26736",
-    "methode": "astrométrie",
-    "annee": 2026,
-    "masse_mj": 3.6,
-    "rayon_rj": null,
-    "periode_j": 1446.0,
-    "distance_al": null,
-    "ajoutee": "2026-12-17",
-    "description": "Géante gazeuse (3,6 fois la masse de Jupiter), fait le tour de son étoile en 4 ans.",
-    "type": "geante"
    }
   ]
  },
  "evenements": [
-  {
-   "date": "2026-12-22",
-   "nuit": true,
-   "type": "meteores",
-   "titre": "Ursides",
-   "detail": "Petit essaim, une dizaine de météores par heure. Lune presque pleine, gênante."
-  },
   {
    "date": "2026-12-24",
    "heure": "02:28",
@@ -659,6 +652,12 @@
    "type": "saison",
    "titre": "Équinoxe de printemps",
    "detail": "Le jour et la nuit durent à peu près autant."
+  },
+  {
+   "date": "2027-04-04",
+   "type": "conjonction",
+   "titre": "La Lune près de Vénus",
+   "detail": "Un fin croissant de Lune à côté de Vénus, le matin avant l'aube."
   }
  ],
  "firmware": {

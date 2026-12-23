@@ -29,7 +29,8 @@
   "2026-12-19": 8771,
   "2026-12-20": 8771,
   "2026-12-21": 8774,
-  "2026-12-22": 8775
+  "2026-12-22": 8775,
+  "2026-12-23": 8775
  },
  "dernier_total": 8775,
  "date_catalogue": "2026-12-22",
@@ -156,16 +157,17 @@
   "etoiles_visibles": "2026-12-19",
   "toungouska": "2026-12-20",
   "bortle": "2026-12-21",
-  "soleil_coeur": "2026-12-22"
+  "soleil_coeur": "2026-12-22",
+  "geocroiseurs_1km": "2026-12-23"
  },
  "chiffre_courant": {
-  "date": "2026-12-22",
-  "id": "soleil_coeur",
-  "valeur": "15",
-  "unite": "millions de °C",
-  "legende": "Température au cœur du Soleil",
-  "texte": "Au cœur du Soleil, où l'hydrogène fusionne, il fait 15 millions de degrés.",
-  "explication": "Au centre du Soleil, la pression et la température sont si élevées que les noyaux d'hydrogène fusionnent pour former de l'hélium, en libérant de l'énergie. Cette énergie met très longtemps à remonter jusqu'à la surface, avant de rejoindre la Terre en un peu plus de 8 minutes."
+  "date": "2026-12-23",
+  "id": "geocroiseurs_1km",
+  "valeur": "95",
+  "unite": "%",
+  "legende": "Géocroiseurs de plus de 1 km déjà découverts",
+  "texte": "On estime avoir découvert environ 95 % des géocroiseurs de plus de 1 km.",
+  "explication": "Les astéroïdes de plus de 1 km pourraient provoquer une catastrophe à l'échelle planétaire. On pense en connaître la grande majorité, et aucun ne menace la Terre dans les prochains siècles. Les plus petits, capables de détruire une région, sont en revanche encore très mal recensés."
  },
  "derniere_variation": {
   "le": "2026-12-22T16:47:08Z",
@@ -255,7 +257,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 27
+      "jours": 28
      },
      {
       "nom": "Lai Ka-ying",
@@ -279,7 +281,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 27
+      "jours": 28
      },
      {
       "nom": "Wu Yi",
@@ -287,20 +289,33 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 27
+      "jours": 28
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-12-22T21:58:24Z"
+  "le": "2026-12-23T02:21:25Z"
  },
  "kp": {
-  "actuel": 2.33,
-  "le": "2026-12-22T21:00:00Z",
-  "max_24h": 4.0
+  "actuel": 1.33,
+  "le": "2026-12-23T00:00:00Z",
+  "max_24h": 4.33
  },
  "exo_recentes": [
+  {
+   "nom": "BD+70 0503 b",
+   "etoile": "BD+70 0503",
+   "methode": "vitesses radiales",
+   "annee": 2026,
+   "masse_mj": 5.97,
+   "rayon_rj": null,
+   "periode_j": 4033.0,
+   "distance_al": null,
+   "ajoutee": "2026-12-22",
+   "description": "Géante gazeuse (6,0 fois la masse de Jupiter), fait le tour de son étoile en 11 ans.",
+   "type": "geante"
+  },
   {
    "nom": "Euclid J1807+66 B",
    "etoile": "",
@@ -417,23 +432,10 @@
    "ajoutee": "2026-12-17",
    "description": "Géante gazeuse (1,4 fois la masse de Jupiter), fait le tour de son étoile en 5 ans.",
    "type": "geante"
-  },
-  {
-   "nom": "Gaia-7 b",
-   "etoile": "HD 26736",
-   "methode": "astrométrie",
-   "annee": 2026,
-   "masse_mj": 3.6,
-   "rayon_rj": null,
-   "periode_j": 1446.0,
-   "distance_al": null,
-   "ajoutee": "2026-12-17",
-   "description": "Géante gazeuse (3,6 fois la masse de Jupiter), fait le tour de son étoile en 4 ans.",
-   "type": "geante"
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-22T16:47:08Z",
+ "exo_recentes_le": "2026-12-23T02:21:25Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -486,7 +488,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4393,
+    "vues": 4394,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -502,7 +504,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3280,
+    "vues": 3281,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -517,5 +519,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-22T21:58:24Z"
+ "youtube_le": "2026-12-23T02:21:25Z"
 }
