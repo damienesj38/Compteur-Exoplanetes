@@ -1,18 +1,18 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-24T10:36:40Z",
+ "genere_le": "2026-12-24T17:45:30Z",
  "exoplanetes": {
-  "total": 8778,
+  "total": 8779,
   "libelle": "Objets extrasolaires confirmés",
   "maj_catalogue": "2026-12-24",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 1,
-  "nouvelles_7j": 14,
-  "nouvelles_30j": 208,
+  "nouvelles_24h": 2,
+  "nouvelles_7j": 15,
+  "nouvelles_30j": 209,
   "derniere_variation": {
-   "le": "2026-12-24T10:36:40Z",
-   "de": 8777,
-   "a": 8778,
+   "le": "2026-12-24T17:45:30Z",
+   "de": 8778,
+   "a": 8779,
    "nombre": 1
   },
   "historique_30j": [
@@ -134,7 +134,7 @@
    },
    {
     "date": "2026-12-24",
-    "total": 8778
+    "total": 8779
    }
   ]
  },
@@ -148,24 +148,6 @@
   "explication": "La photosphère est la couche d'où s'échappe la lumière que nous voyons. Les taches solaires y paraissent sombres parce qu'elles sont plus froides, environ 1 500 °C de moins, à cause d'un champ magnétique intense qui freine la remontée de la chaleur."
  },
  "lancements": [
-  {
-   "nom": "Long March 2C | Unknown Payload",
-   "fusee": "Long March 2C",
-   "fusee_complete": "Long March 2C",
-   "mission": "Charge non communiquée",
-   "operateur": "China Aerospace Science and Technology Corporation",
-   "net": "2026-12-24T14:25:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Launch Complex 3 (LC-3/LA-1)",
-   "lieu": "Xichang Satellite Launch Center, People's Republic of China",
-   "lieu_court": "Xichang",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "",
-   "orbite": "Unknown",
-   "description_en": "Details TBD."
-  },
   {
    "nom": "Long March 4B | Unknown Payload",
    "fusee": "Long March 4B",
@@ -237,6 +219,24 @@
    "type_mission": "Télécommunications",
    "orbite": "Orbite basse",
    "description_en": "12 LEO communications satellites for Chinese car manufacturer Geely Automotive for testing autonomous driving/inter-vehicle communication services. They also carry payloads for ocean observation."
+  },
+  {
+   "nom": "Vega-C | IRIDE 1",
+   "fusee": "Vega-C",
+   "fusee_complete": "Vega-C",
+   "mission": "IRIDE 1",
+   "operateur": "Avio S.p.A",
+   "net": "2026-12-28T09:44:25Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Ariane Launch Area 1 (ELV)",
+   "lieu": "Guiana Space Centre, French Guiana",
+   "lieu_court": "Kourou",
+   "pays": "GUF",
+   "pays2": "FR",
+   "type_mission": "Observation de la Terre",
+   "orbite": "Orbite basse",
+   "description_en": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."
   }
  ],
  "espace": {
@@ -251,7 +251,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 162
+      "jours": 163
      },
      {
       "nom": "Anil Menon",
@@ -259,7 +259,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 162
+      "jours": 163
      },
      {
       "nom": "Anna Kikina",
@@ -267,7 +267,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 162
+      "jours": 163
      },
      {
       "nom": "Joshua Kutryk",
@@ -275,7 +275,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 83
+      "jours": 84
      },
      {
       "nom": "Luke Delaney",
@@ -283,7 +283,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 83
+      "jours": 84
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -291,7 +291,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 83
+      "jours": 84
      },
      {
       "nom": "Jessica Watkins",
@@ -299,7 +299,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 83
+      "jours": 84
      }
     ],
     "equipage": 7
@@ -313,7 +313,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 213
+      "jours": 214
      },
      {
       "nom": "Tang Hongbo",
@@ -335,12 +335,12 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-24T10:36:40Z",
+  "le": "2026-12-24T17:45:30Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 4.33,
-  "le": "2026-12-24T09:00:00Z",
+  "actuel": 4.0,
+  "le": "2026-12-24T15:00:00Z",
   "max_24h": 4.67
  },
  "youtube": {
@@ -351,7 +351,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 562,
+    "vues": 563,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -359,7 +359,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 467,
+    "vues": 468,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -367,7 +367,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 785,
+    "vues": 786,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
