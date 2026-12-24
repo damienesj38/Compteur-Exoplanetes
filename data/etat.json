@@ -30,30 +30,13 @@
   "2026-12-20": 8771,
   "2026-12-21": 8774,
   "2026-12-22": 8775,
-  "2026-12-23": 8777
+  "2026-12-23": 8777,
+  "2026-12-24": 8777
  },
  "dernier_total": 8777,
  "date_catalogue": "2026-12-23",
  "source_compteur": "compteur",
  "lancements_cache": [
-  {
-   "nom": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "Starlink Group 15-21",
-   "operateur": "SpaceX",
-   "net": "2026-12-23T23:08:47Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Télécommunications",
-   "orbite": "Orbite basse",
-   "description_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
-  },
   {
    "nom": "Long March 2C | Unknown Payload",
    "fusee": "Long March 2C",
@@ -71,6 +54,24 @@
    "type_mission": "",
    "orbite": "Unknown",
    "description_en": "Details TBD."
+  },
+  {
+   "nom": "Falcon 9 Block 5 | Starlink Group 15-21",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "Starlink Group 15-21",
+   "operateur": "SpaceX",
+   "net": "2026-12-24T19:47:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Télécommunications",
+   "orbite": "Orbite basse",
+   "description_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
   },
   {
    "nom": "Long March 4B | Unknown Payload",
@@ -158,16 +159,17 @@
   "toungouska": "2026-12-20",
   "bortle": "2026-12-21",
   "soleil_coeur": "2026-12-22",
-  "geocroiseurs_1km": "2026-12-23"
+  "geocroiseurs_1km": "2026-12-23",
+  "soleil_surface": "2026-12-24"
  },
  "chiffre_courant": {
-  "date": "2026-12-23",
-  "id": "geocroiseurs_1km",
-  "valeur": "95",
-  "unite": "%",
-  "legende": "Géocroiseurs de plus de 1 km déjà découverts",
-  "texte": "On estime avoir découvert environ 95 % des géocroiseurs de plus de 1 km.",
-  "explication": "Les astéroïdes de plus de 1 km pourraient provoquer une catastrophe à l'échelle planétaire. On pense en connaître la grande majorité, et aucun ne menace la Terre dans les prochains siècles. Les plus petits, capables de détruire une région, sont en revanche encore très mal recensés."
+  "date": "2026-12-24",
+  "id": "soleil_surface",
+  "valeur": "5 500",
+  "unite": "°C",
+  "legende": "Température de la surface visible du Soleil",
+  "texte": "La photosphère, surface visible du Soleil, est à environ 5 500 °C.",
+  "explication": "La photosphère est la couche d'où s'échappe la lumière que nous voyons. Les taches solaires y paraissent sombres parce qu'elles sont plus froides, environ 1 500 °C de moins, à cause d'un champ magnétique intense qui freine la remontée de la chaleur."
  },
  "derniere_variation": {
   "le": "2026-12-23T17:18:16Z",
@@ -257,7 +259,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 28
+      "jours": 29
      },
      {
       "nom": "Lai Ka-ying",
@@ -281,7 +283,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 28
+      "jours": 29
      },
      {
       "nom": "Wu Yi",
@@ -289,20 +291,46 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 28
+      "jours": 29
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-12-23T22:56:59Z"
+  "le": "2026-12-24T03:15:59Z"
  },
  "kp": {
-  "actuel": 4.67,
-  "le": "2026-12-23T21:00:00Z",
-  "max_24h": 5.0
+  "actuel": 3.67,
+  "le": "2026-12-23T18:00:00Z",
+  "max_24h": 3.67
  },
  "exo_recentes": [
+  {
+   "nom": "TIC 393229954 b",
+   "etoile": "TIC 393229954",
+   "methode": "astrométrie",
+   "annee": 2026,
+   "masse_mj": 59.0,
+   "rayon_rj": 0.8,
+   "periode_j": 108.251,
+   "distance_al": null,
+   "ajoutee": "2026-12-23",
+   "description": "Géante gazeuse (0,80 fois le rayon de Jupiter), fait le tour de son étoile en 108 jours.",
+   "type": "geante"
+  },
+  {
+   "nom": "TIC 271693722 b",
+   "etoile": "TIC 271693722",
+   "methode": "transit",
+   "annee": 2026,
+   "masse_mj": 0.0043,
+   "rayon_rj": 0.1008,
+   "periode_j": 0.392,
+   "distance_al": null,
+   "ajoutee": "2026-12-23",
+   "description": "Planète brûlante de la taille de la Terre (1,1 fois le rayon de la Terre), fait le tour de son étoile en 9 heures.",
+   "type": "brulante"
+  },
   {
    "nom": "BD+70 0503 b",
    "etoile": "BD+70 0503",
@@ -406,36 +434,10 @@
    "ajoutee": "2026-12-17",
    "description": "Géante gazeuse (10,0 fois la masse de Jupiter), fait le tour de son étoile en 324 jours.",
    "type": "geante"
-  },
-  {
-   "nom": "Gaia-9 b",
-   "etoile": "sig1 CrB",
-   "methode": "astrométrie",
-   "annee": 2026,
-   "masse_mj": 1.1,
-   "rayon_rj": null,
-   "periode_j": 952.0,
-   "distance_al": null,
-   "ajoutee": "2026-12-17",
-   "description": "Géante gazeuse (1,1 fois la masse de Jupiter), fait le tour de son étoile en 952 jours.",
-   "type": "geante"
-  },
-  {
-   "nom": "Gaia-8 b",
-   "etoile": "HD 200297",
-   "methode": "astrométrie",
-   "annee": 2026,
-   "masse_mj": 1.4,
-   "rayon_rj": null,
-   "periode_j": 1651.0,
-   "distance_al": null,
-   "ajoutee": "2026-12-17",
-   "description": "Géante gazeuse (1,4 fois la masse de Jupiter), fait le tour de son étoile en 5 ans.",
-   "type": "geante"
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-23T17:18:16Z",
+ "exo_recentes_le": "2026-12-24T03:15:59Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
