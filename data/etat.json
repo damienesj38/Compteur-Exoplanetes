@@ -56,24 +56,6 @@
    "description_en": "Details TBD."
   },
   {
-   "nom": "Electron | BlackSky Gen-3 7",
-   "fusee": "Electron",
-   "fusee_complete": "Electron",
-   "mission": "BlackSky Gen-3 7",
-   "operateur": "Rocket Lab",
-   "net": "2026-12-26T12:45:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Unknown Pad",
-   "lieu": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
-   "lieu_court": "Mahia (N.-Z.)",
-   "pays": "NZL",
-   "pays2": "NZ",
-   "type_mission": "Observation de la Terre",
-   "orbite": "Orbite basse",
-   "description_en": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC. 7th of the BlackSky Gen-3 high resolution Earth-imaging satellites."
-  },
-  {
    "nom": "Falcon 9 Block 5 | Starlink Group 15-21",
    "fusee": "Falcon 9",
    "fusee_complete": "Falcon 9 Block 5",
@@ -108,6 +90,24 @@
    "type_mission": "Télécommunications",
    "orbite": "Orbite basse",
    "description_en": "12 LEO communications satellites for Chinese car manufacturer Geely Automotive for testing autonomous driving/inter-vehicle communication services. They also carry payloads for ocean observation."
+  },
+  {
+   "nom": "Electron | BlackSky Gen-3 7",
+   "fusee": "Electron",
+   "fusee_complete": "Electron",
+   "mission": "BlackSky Gen-3 7",
+   "operateur": "Rocket Lab",
+   "net": "2026-12-27T12:15:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Unknown Pad",
+   "lieu": "Rocket Lab Launch Complex 1, Mahia Peninsula, New Zealand",
+   "lieu_court": "Mahia (N.-Z.)",
+   "pays": "NZL",
+   "pays2": "NZ",
+   "type_mission": "Observation de la Terre",
+   "orbite": "Orbite basse",
+   "description_en": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC. 7th of the BlackSky Gen-3 high resolution Earth-imaging satellites."
   },
   {
    "nom": "Vega-C | IRIDE 1",
@@ -297,11 +297,11 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-24T17:45:30Z"
+  "le": "2026-12-24T22:55:52Z"
  },
  "kp": {
   "actuel": 4.0,
-  "le": "2026-12-24T15:00:00Z",
+  "le": "2026-12-24T21:00:00Z",
   "max_24h": 4.67
  },
  "exo_recentes": [
@@ -450,7 +450,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 563,
+    "vues": 567,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -466,7 +466,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 786,
+    "vues": 787,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -506,7 +506,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3285,
+    "vues": 3286,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -521,5 +521,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-24T17:45:30Z"
+ "youtube_le": "2026-12-24T22:55:52Z"
 }
