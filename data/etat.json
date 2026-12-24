@@ -31,10 +31,10 @@
   "2026-12-21": 8774,
   "2026-12-22": 8775,
   "2026-12-23": 8777,
-  "2026-12-24": 8777
+  "2026-12-24": 8778
  },
- "dernier_total": 8777,
- "date_catalogue": "2026-12-23",
+ "dernier_total": 8778,
+ "date_catalogue": "2026-12-24",
  "source_compteur": "compteur",
  "lancements_cache": [
   {
@@ -54,24 +54,6 @@
    "type_mission": "",
    "orbite": "Unknown",
    "description_en": "Details TBD."
-  },
-  {
-   "nom": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "Starlink Group 15-21",
-   "operateur": "SpaceX",
-   "net": "2026-12-24T19:47:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Télécommunications",
-   "orbite": "Orbite basse",
-   "description_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
   },
   {
    "nom": "Long March 4B | Unknown Payload",
@@ -108,6 +90,24 @@
    "type_mission": "Observation de la Terre",
    "orbite": "Orbite basse",
    "description_en": "Note: Payload and customer identities uncertain and is per launch drop zones locations, TBC. 7th of the BlackSky Gen-3 high resolution Earth-imaging satellites."
+  },
+  {
+   "nom": "Falcon 9 Block 5 | Starlink Group 15-21",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "Starlink Group 15-21",
+   "operateur": "SpaceX",
+   "net": "2026-12-26T19:18:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Télécommunications",
+   "orbite": "Orbite basse",
+   "description_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
   },
   {
    "nom": "Smart Dragon 3 | Geely Constellation Group 07?",
@@ -172,10 +172,10 @@
   "explication": "La photosphère est la couche d'où s'échappe la lumière que nous voyons. Les taches solaires y paraissent sombres parce qu'elles sont plus froides, environ 1 500 °C de moins, à cause d'un champ magnétique intense qui freine la remontée de la chaleur."
  },
  "derniere_variation": {
-  "le": "2026-12-23T17:18:16Z",
-  "de": 8775,
-  "a": 8777,
-  "nombre": 2
+  "le": "2026-12-24T10:36:40Z",
+  "de": 8777,
+  "a": 8778,
+  "nombre": 1
  },
  "espace": {
   "total": 13,
@@ -297,12 +297,12 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-24T03:15:59Z"
+  "le": "2026-12-24T10:36:40Z"
  },
  "kp": {
-  "actuel": 3.67,
-  "le": "2026-12-23T18:00:00Z",
-  "max_24h": 3.67
+  "actuel": 4.33,
+  "le": "2026-12-24T09:00:00Z",
+  "max_24h": 4.67
  },
  "exo_recentes": [
   {
@@ -437,7 +437,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-24T03:15:59Z",
+ "exo_recentes_le": "2026-12-24T10:36:40Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -450,7 +450,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 538,
+    "vues": 562,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -466,7 +466,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 780,
+    "vues": 785,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -474,7 +474,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1093,
+    "vues": 1096,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },
@@ -490,7 +490,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4395,
+    "vues": 4396,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -506,7 +506,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3282,
+    "vues": 3285,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -521,5 +521,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-23T22:56:59Z"
+ "youtube_le": "2026-12-24T10:36:40Z"
 }
