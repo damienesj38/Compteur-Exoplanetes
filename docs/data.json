@@ -1,10 +1,10 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-25T10:34:31Z",
+ "genere_le": "2026-12-25T17:46:34Z",
  "exoplanetes": {
   "total": 8779,
   "libelle": "Objets extrasolaires confirmés",
-  "maj_catalogue": "2026-12-24",
+  "maj_catalogue": "2026-12-25",
   "source": "exoplanet.eu (Observatoire de Paris)",
   "nouvelles_24h": 0,
   "nouvelles_7j": 8,
@@ -251,7 +251,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 163
+      "jours": 164
      },
      {
       "nom": "Anil Menon",
@@ -259,7 +259,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 163
+      "jours": 164
      },
      {
       "nom": "Anna Kikina",
@@ -267,7 +267,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 163
+      "jours": 164
      },
      {
       "nom": "Joshua Kutryk",
@@ -275,7 +275,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 84
+      "jours": 85
      },
      {
       "nom": "Luke Delaney",
@@ -283,7 +283,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 84
+      "jours": 85
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -291,7 +291,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 84
+      "jours": 85
      },
      {
       "nom": "Jessica Watkins",
@@ -299,7 +299,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 84
+      "jours": 85
      }
     ],
     "equipage": 7
@@ -313,7 +313,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 214
+      "jours": 215
      },
      {
       "nom": "Tang Hongbo",
@@ -335,13 +335,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-25T10:34:31Z",
+  "le": "2026-12-25T17:46:34Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 4.0,
-  "le": "2026-12-25T09:00:00Z",
-  "max_24h": 4.0
+  "actuel": 2.33,
+  "le": "2026-12-25T15:00:00Z",
+  "max_24h": 4.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -351,7 +351,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 568,
+    "vues": 569,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -375,7 +375,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1096,
+    "vues": 1097,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },

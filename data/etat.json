@@ -35,7 +35,7 @@
   "2026-12-25": 8779
  },
  "dernier_total": 8779,
- "date_catalogue": "2026-12-24",
+ "date_catalogue": "2026-12-25",
  "source_compteur": "compteur",
  "lancements_cache": [
   {
@@ -191,7 +191,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 163
+      "jours": 164
      },
      {
       "nom": "Anil Menon",
@@ -199,7 +199,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 163
+      "jours": 164
      },
      {
       "nom": "Anna Kikina",
@@ -207,7 +207,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 163
+      "jours": 164
      },
      {
       "nom": "Joshua Kutryk",
@@ -215,7 +215,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 84
+      "jours": 85
      },
      {
       "nom": "Luke Delaney",
@@ -223,7 +223,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 84
+      "jours": 85
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -231,7 +231,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 84
+      "jours": 85
      },
      {
       "nom": "Jessica Watkins",
@@ -239,7 +239,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 84
+      "jours": 85
      }
     ],
     "equipage": 7
@@ -253,7 +253,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 214
+      "jours": 215
      },
      {
       "nom": "Tang Hongbo",
@@ -269,7 +269,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 214
+      "jours": 215
      },
      {
       "nom": "Zhang Zhiyuan",
@@ -277,7 +277,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 214
+      "jours": 215
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -299,12 +299,12 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-25T10:34:31Z"
+  "le": "2026-12-25T17:46:34Z"
  },
  "kp": {
-  "actuel": 4.0,
-  "le": "2026-12-25T09:00:00Z",
-  "max_24h": 4.0
+  "actuel": 2.33,
+  "le": "2026-12-25T15:00:00Z",
+  "max_24h": 4.67
  },
  "exo_recentes": [
   {
@@ -439,7 +439,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-25T10:34:31Z",
+ "exo_recentes_le": "2026-12-25T17:46:34Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -452,7 +452,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 568,
+    "vues": 569,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -476,7 +476,7 @@
     "id": "gn2tIQaKwNE",
     "titre": "Il découvre une forme géométrique sur Saturne. L’interview de l’astronome amateur Jean-Paul Oger",
     "date": "2026-09-13",
-    "vues": 1096,
+    "vues": 1097,
     "court": false,
     "miniature": "miniatures/gn2tIQaKwNE.jpg"
    },
@@ -523,5 +523,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-25T10:34:31Z"
+ "youtube_le": "2026-12-25T17:46:34Z"
 }
