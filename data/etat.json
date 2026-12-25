@@ -31,7 +31,8 @@
   "2026-12-21": 8774,
   "2026-12-22": 8775,
   "2026-12-23": 8777,
-  "2026-12-24": 8779
+  "2026-12-24": 8779,
+  "2026-12-25": 8779
  },
  "dernier_total": 8779,
  "date_catalogue": "2026-12-24",
@@ -160,16 +161,17 @@
   "bortle": "2026-12-21",
   "soleil_coeur": "2026-12-22",
   "geocroiseurs_1km": "2026-12-23",
-  "soleil_surface": "2026-12-24"
+  "soleil_surface": "2026-12-24",
+  "lune_temperature": "2026-12-25"
  },
  "chiffre_courant": {
-  "date": "2026-12-24",
-  "id": "soleil_surface",
-  "valeur": "5 500",
+  "date": "2026-12-25",
+  "id": "lune_temperature",
+  "valeur": "120",
   "unite": "°C",
-  "legende": "Température de la surface visible du Soleil",
-  "texte": "La photosphère, surface visible du Soleil, est à environ 5 500 °C.",
-  "explication": "La photosphère est la couche d'où s'échappe la lumière que nous voyons. Les taches solaires y paraissent sombres parce qu'elles sont plus froides, environ 1 500 °C de moins, à cause d'un champ magnétique intense qui freine la remontée de la chaleur."
+  "legende": "Jour lunaire à l'équateur (-130 °C la nuit)",
+  "texte": "À l'équateur lunaire, il fait environ 120 °C le jour et -130 °C la nuit.",
+  "explication": "Sans atmosphère pour garder la chaleur, la surface lunaire passe d'un extrême à l'autre. Une journée lunaire dure environ deux semaines terrestres, suivie d'une nuit aussi longue. Au fond de certains cratères des pôles, jamais éclairés, il fait moins de -230 °C et de la glace d'eau y est piégée."
  },
  "derniere_variation": {
   "le": "2026-12-24T17:45:30Z",
@@ -259,7 +261,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 29
+      "jours": 30
      },
      {
       "nom": "Lai Ka-ying",
@@ -283,7 +285,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 29
+      "jours": 30
      },
      {
       "nom": "Wu Yi",
@@ -291,20 +293,46 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 29
+      "jours": 30
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-12-24T22:55:52Z"
+  "le": "2026-12-25T03:08:04Z"
  },
  "kp": {
-  "actuel": 4.0,
-  "le": "2026-12-24T21:00:00Z",
-  "max_24h": 4.67
+  "actuel": 4.33,
+  "le": "2026-12-25T03:00:00Z",
+  "max_24h": 4.33
  },
  "exo_recentes": [
+  {
+   "nom": "Gaia-ASOI-06624",
+   "etoile": "TIC 172308570",
+   "methode": "astrométrie",
+   "annee": 2026,
+   "masse_mj": 12.4,
+   "rayon_rj": null,
+   "periode_j": 3200.0,
+   "distance_al": null,
+   "ajoutee": "2026-12-24",
+   "description": "Géante gazeuse (12,4 fois la masse de Jupiter), fait le tour de son étoile en 9 ans.",
+   "type": "geante"
+  },
+  {
+   "nom": "Gaia-15 B b",
+   "etoile": "Gaia-15 B",
+   "methode": "transit",
+   "annee": 2026,
+   "masse_mj": 51.1,
+   "rayon_rj": 0.96,
+   "periode_j": 74.16,
+   "distance_al": null,
+   "ajoutee": "2026-12-24",
+   "description": "Géante gazeuse (0,96 fois le rayon de Jupiter), fait le tour de son étoile en 74 jours.",
+   "type": "geante"
+  },
   {
    "nom": "TIC 393229954 b",
    "etoile": "TIC 393229954",
@@ -408,36 +436,10 @@
    "ajoutee": "2026-12-17",
    "description": "Géante gazeuse (16,0 fois la masse de Jupiter), fait le tour de son étoile en 457 jours.",
    "type": "geante"
-  },
-  {
-   "nom": "Gaia-12 b",
-   "etoile": "HD 85801",
-   "methode": "astrométrie",
-   "annee": 2026,
-   "masse_mj": 24.0,
-   "rayon_rj": null,
-   "periode_j": 1612.0,
-   "distance_al": null,
-   "ajoutee": "2026-12-17",
-   "description": "Géante gazeuse (24,0 fois la masse de Jupiter), fait le tour de son étoile en 4 ans.",
-   "type": "geante"
-  },
-  {
-   "nom": "Gaia-10 b",
-   "etoile": "HD 120056",
-   "methode": "astrométrie",
-   "annee": 2026,
-   "masse_mj": 10.0,
-   "rayon_rj": null,
-   "periode_j": 324.5,
-   "distance_al": null,
-   "ajoutee": "2026-12-17",
-   "description": "Géante gazeuse (10,0 fois la masse de Jupiter), fait le tour de son étoile en 324 jours.",
-   "type": "geante"
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-24T17:45:30Z",
+ "exo_recentes_le": "2026-12-25T03:08:04Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
