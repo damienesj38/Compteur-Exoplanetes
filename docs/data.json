@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-25T03:08:04Z",
+ "genere_le": "2026-12-25T10:34:31Z",
  "exoplanetes": {
   "total": 8779,
   "libelle": "Objets extrasolaires confirmés",
@@ -335,13 +335,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-25T03:08:04Z",
+  "le": "2026-12-25T10:34:31Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 4.33,
-  "le": "2026-12-25T03:00:00Z",
-  "max_24h": 4.33
+  "actuel": 4.0,
+  "le": "2026-12-25T09:00:00Z",
+  "max_24h": 4.0
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -351,7 +351,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 567,
+    "vues": 568,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -359,7 +359,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 468,
+    "vues": 469,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -367,7 +367,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 787,
+    "vues": 788,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -407,7 +407,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3286,
+    "vues": 3289,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -663,8 +663,5 @@
   "version": "1.7.2",
   "url": "https://damienesj38.github.io/Compteur-Exoplanetes/firmware/compteur-{rev}.bin"
  },
- "alertes": [
-  "YouTube (vidéos longues) : https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYAvEsqVidlYJ80BLENCY0A : HTTP Error 503: Service Unavailable",
-  "YouTube : https://www.youtube.com/feeds/videos.xml?channel_id=UCYAvEsqVidlYJ80BLENCY0A : HTTP Error 503: Service Unavailable"
- ]
+ "alertes": []
 }
