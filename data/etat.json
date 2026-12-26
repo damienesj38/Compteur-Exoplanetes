@@ -40,30 +40,12 @@
  "source_compteur": "compteur",
  "lancements_cache": [
   {
-   "nom": "Long March 4B | Unknown Payload",
-   "fusee": "Long March 4B",
-   "fusee_complete": "Long March 4B",
-   "mission": "Charge non communiquée",
-   "operateur": "China Aerospace Science and Technology Corporation",
-   "net": "2026-12-26T11:40:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Launch Area 94 (SLS-2 / 603)",
-   "lieu": "Jiuquan Satellite Launch Center, People's Republic of China",
-   "lieu_court": "Jiuquan",
-   "pays": "CHN",
-   "pays2": "CN",
-   "type_mission": "",
-   "orbite": "Unknown",
-   "description_en": "Details TBD."
-  },
-  {
    "nom": "Falcon 9 Block 5 | Starlink Group 15-21",
    "fusee": "Falcon 9",
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "Starlink Group 15-21",
    "operateur": "SpaceX",
-   "net": "2026-12-26T20:00:00Z",
+   "net": "2026-12-26T20:07:45Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
@@ -128,6 +110,24 @@
    "type_mission": "Observation de la Terre",
    "orbite": "Orbite basse",
    "description_en": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."
+  },
+  {
+   "nom": "Falcon 9 Block 5 | USSF-494",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "USSF-494",
+   "operateur": "SpaceX",
+   "net": "2026-12-30T01:20:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Orbite basse",
+   "description_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity,…"
   }
  ],
  "chiffres_vus": {
@@ -193,7 +193,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 164
+      "jours": 165
      },
      {
       "nom": "Anil Menon",
@@ -201,7 +201,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 164
+      "jours": 165
      },
      {
       "nom": "Anna Kikina",
@@ -209,7 +209,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 164
+      "jours": 165
      },
      {
       "nom": "Joshua Kutryk",
@@ -217,7 +217,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 85
+      "jours": 86
      },
      {
       "nom": "Luke Delaney",
@@ -225,7 +225,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 85
+      "jours": 86
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -233,7 +233,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 85
+      "jours": 86
      },
      {
       "nom": "Jessica Watkins",
@@ -241,7 +241,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 85
+      "jours": 86
      }
     ],
     "equipage": 7
@@ -255,7 +255,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-05-24",
-      "jours": 215
+      "jours": 216
      },
      {
       "nom": "Tang Hongbo",
@@ -271,7 +271,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 215
+      "jours": 216
      },
      {
       "nom": "Zhang Zhiyuan",
@@ -279,7 +279,7 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-05-24",
-      "jours": 215
+      "jours": 216
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -301,11 +301,11 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-26T09:59:42Z"
+  "le": "2026-12-26T16:26:05Z"
  },
  "kp": {
   "actuel": 2.33,
-  "le": "2026-12-26T09:00:00Z",
+  "le": "2026-12-26T15:00:00Z",
   "max_24h": 3.67
  },
  "exo_recentes": [
@@ -441,7 +441,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-26T09:59:42Z",
+ "exo_recentes_le": "2026-12-26T16:26:05Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -494,7 +494,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4399,
+    "vues": 4400,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -525,5 +525,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-26T09:59:42Z"
+ "youtube_le": "2026-12-26T16:26:05Z"
 }
