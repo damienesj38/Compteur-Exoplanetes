@@ -45,7 +45,7 @@
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "Starlink Group 15-21",
    "operateur": "SpaceX",
-   "net": "2026-12-26T20:07:45Z",
+   "net": "2026-12-26T22:13:09Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
@@ -182,7 +182,7 @@
   "nombre": 1
  },
  "espace": {
-  "total": 13,
+  "total": 10,
   "stations": [
    {
     "nom": "ISS",
@@ -250,36 +250,12 @@
     "nom": "Tiangong",
     "astronautes": [
      {
-      "nom": "Zhu Yangzhu",
-      "pays": "CN",
-      "agence": "CMSA (Chine)",
-      "role": "Commandant",
-      "depuis": "2026-05-24",
-      "jours": 216
-     },
-     {
       "nom": "Tang Hongbo",
       "pays": "CN",
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
       "jours": 31
-     },
-     {
-      "nom": "Lai Ka-ying",
-      "pays": "CN",
-      "agence": "CMSA (Chine)",
-      "role": "Opérateur",
-      "depuis": "2026-05-24",
-      "jours": 216
-     },
-     {
-      "nom": "Zhang Zhiyuan",
-      "pays": "CN",
-      "agence": "CMSA (Chine)",
-      "role": "Opérateur",
-      "depuis": "2026-05-24",
-      "jours": 216
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -298,14 +274,14 @@
       "jours": 31
      }
     ],
-    "equipage": 6
+    "equipage": 3
    }
   ],
-  "le": "2026-12-26T16:26:05Z"
+  "le": "2026-12-26T20:54:54Z"
  },
  "kp": {
-  "actuel": 2.33,
-  "le": "2026-12-26T15:00:00Z",
+  "actuel": 3.0,
+  "le": "2026-12-26T18:00:00Z",
   "max_24h": 3.67
  },
  "exo_recentes": [
@@ -462,7 +438,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 469,
+    "vues": 470,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -510,7 +486,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3290,
+    "vues": 3291,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -525,5 +501,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-26T16:26:05Z"
+ "youtube_le": "2026-12-26T20:54:54Z"
 }
