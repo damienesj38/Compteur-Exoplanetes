@@ -36,7 +36,7 @@
   "2026-12-26": 8779
  },
  "dernier_total": 8779,
- "date_catalogue": "2026-12-25",
+ "date_catalogue": "2026-12-26",
  "source_compteur": "compteur",
  "lancements_cache": [
   {
@@ -301,12 +301,12 @@
     "equipage": 6
    }
   ],
-  "le": "2026-12-26T03:01:26Z"
+  "le": "2026-12-26T09:59:42Z"
  },
  "kp": {
-  "actuel": 4.0,
-  "le": "2026-12-26T03:00:00Z",
-  "max_24h": 4.0
+  "actuel": 2.33,
+  "le": "2026-12-26T09:00:00Z",
+  "max_24h": 3.67
  },
  "exo_recentes": [
   {
@@ -441,7 +441,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-26T03:01:26Z",
+ "exo_recentes_le": "2026-12-26T09:59:42Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -510,7 +510,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3289,
+    "vues": 3290,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -525,5 +525,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-26T03:01:26Z"
+ "youtube_le": "2026-12-26T09:59:42Z"
 }

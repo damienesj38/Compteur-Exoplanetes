@@ -1,10 +1,10 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-26T03:01:26Z",
+ "genere_le": "2026-12-26T09:59:42Z",
  "exoplanetes": {
   "total": 8779,
   "libelle": "Objets extrasolaires confirmés",
-  "maj_catalogue": "2026-12-25",
+  "maj_catalogue": "2026-12-26",
   "source": "exoplanet.eu (Observatoire de Paris)",
   "nouvelles_24h": 0,
   "nouvelles_7j": 8,
@@ -335,13 +335,13 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-26T03:01:26Z",
+  "le": "2026-12-26T09:59:42Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 4.0,
-  "le": "2026-12-26T03:00:00Z",
-  "max_24h": 4.0
+  "actuel": 2.33,
+  "le": "2026-12-26T09:00:00Z",
+  "max_24h": 3.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -407,7 +407,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3289,
+    "vues": 3290,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
