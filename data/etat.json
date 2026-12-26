@@ -32,7 +32,8 @@
   "2026-12-22": 8775,
   "2026-12-23": 8777,
   "2026-12-24": 8779,
-  "2026-12-25": 8779
+  "2026-12-25": 8779,
+  "2026-12-26": 8779
  },
  "dernier_total": 8779,
  "date_catalogue": "2026-12-25",
@@ -162,16 +163,17 @@
   "soleil_coeur": "2026-12-22",
   "geocroiseurs_1km": "2026-12-23",
   "soleil_surface": "2026-12-24",
-  "lune_temperature": "2026-12-25"
+  "lune_temperature": "2026-12-25",
+  "orbite_basse": "2026-12-26"
  },
  "chiffre_courant": {
-  "date": "2026-12-25",
-  "id": "lune_temperature",
-  "valeur": "120",
-  "unite": "°C",
-  "legende": "Jour lunaire à l'équateur (-130 °C la nuit)",
-  "texte": "À l'équateur lunaire, il fait environ 120 °C le jour et -130 °C la nuit.",
-  "explication": "Sans atmosphère pour garder la chaleur, la surface lunaire passe d'un extrême à l'autre. Une journée lunaire dure environ deux semaines terrestres, suivie d'une nuit aussi longue. Au fond de certains cratères des pôles, jamais éclairés, il fait moins de -230 °C et de la glace d'eau y est piégée."
+  "date": "2026-12-26",
+  "id": "orbite_basse",
+  "valeur": "7,8",
+  "unite": "km/s",
+  "legende": "Vitesse pour rester en orbite basse, comme l'ISS",
+  "texte": "En orbite basse, comme l'ISS, il faut filer à 7,8 km/s, environ 28 000 km/h.",
+  "explication": "Être en orbite, c'est tomber sans arrêt autour de la Terre en allant assez vite pour toujours « rater » le sol. À cette vitesse, l'ISS fait le tour de la planète en environ 90 minutes. Les astronautes flottent non pas faute de gravité, mais parce qu'ils tombent en même temps que la station."
  },
  "derniere_variation": {
   "le": "2026-12-24T17:45:30Z",
@@ -261,7 +263,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 30
+      "jours": 31
      },
      {
       "nom": "Lai Ka-ying",
@@ -285,7 +287,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 30
+      "jours": 31
      },
      {
       "nom": "Wu Yi",
@@ -293,18 +295,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 30
+      "jours": 31
      }
     ],
     "equipage": 6
    }
   ],
-  "le": "2026-12-25T22:55:56Z"
+  "le": "2026-12-26T03:01:26Z"
  },
  "kp": {
-  "actuel": 4.67,
-  "le": "2026-12-25T21:00:00Z",
-  "max_24h": 4.67
+  "actuel": 4.0,
+  "le": "2026-12-26T03:00:00Z",
+  "max_24h": 4.0
  },
  "exo_recentes": [
   {
@@ -439,7 +441,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-25T17:46:34Z",
+ "exo_recentes_le": "2026-12-26T03:01:26Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -452,7 +454,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 569,
+    "vues": 571,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -492,7 +494,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4398,
+    "vues": 4399,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -523,5 +525,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-25T22:55:56Z"
+ "youtube_le": "2026-12-26T03:01:26Z"
 }
