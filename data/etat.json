@@ -195,7 +195,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 165
+      "jours": 166
      },
      {
       "nom": "Anil Menon",
@@ -203,7 +203,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 165
+      "jours": 166
      },
      {
       "nom": "Anna Kikina",
@@ -211,7 +211,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 165
+      "jours": 166
      },
      {
       "nom": "Joshua Kutryk",
@@ -219,7 +219,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 86
+      "jours": 87
      },
      {
       "nom": "Luke Delaney",
@@ -227,7 +227,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 86
+      "jours": 87
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -235,7 +235,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 86
+      "jours": 87
      },
      {
       "nom": "Jessica Watkins",
@@ -243,7 +243,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 86
+      "jours": 87
      }
     ],
     "equipage": 7
@@ -279,11 +279,11 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-27T14:39:26Z"
+  "le": "2026-12-27T19:48:35Z"
  },
  "kp": {
-  "actuel": 2.0,
-  "le": "2026-12-27T12:00:00Z",
+  "actuel": 3.0,
+  "le": "2026-12-27T18:00:00Z",
   "max_24h": 3.67
  },
  "exo_recentes": [
@@ -488,7 +488,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3291,
+    "vues": 3292,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -503,5 +503,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-27T14:39:26Z"
+ "youtube_le": "2026-12-27T19:48:35Z"
 }
