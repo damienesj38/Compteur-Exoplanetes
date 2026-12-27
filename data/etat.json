@@ -34,7 +34,8 @@
   "2026-12-24": 8779,
   "2026-12-25": 8779,
   "2026-12-26": 8779,
-  "2026-12-27": 8779
+  "2026-12-27": 8779,
+  "2026-12-28": 8779
  },
  "dernier_total": 8779,
  "date_catalogue": "2026-12-27",
@@ -166,16 +167,17 @@
   "soleil_surface": "2026-12-24",
   "lune_temperature": "2026-12-25",
   "orbite_basse": "2026-12-26",
-  "messier": "2026-12-27"
+  "messier": "2026-12-27",
+  "magnitude_limite": "2026-12-28"
  },
  "chiffre_courant": {
-  "date": "2026-12-27",
-  "id": "messier",
-  "valeur": "110",
-  "unite": "objets",
-  "legende": "Catalogue de Messier, de M1 à M110",
-  "texte": "Le catalogue de Charles Messier compte 110 objets du ciel profond.",
-  "explication": "Charles Messier, chasseur de comètes à Paris au XVIIIe siècle, a dressé cette liste d'objets flous pour ne plus les confondre avec des comètes. Ironie de l'histoire : c'est ce catalogue, et non ses comètes, qui l'a rendu célèbre. Les astronomes amateurs tentent chaque printemps le « marathon Messier », les 110 objets en une nuit."
+  "date": "2026-12-28",
+  "id": "magnitude_limite",
+  "valeur": "6,5",
+  "unite": "magnitude",
+  "legende": "Étoiles les plus faibles visibles à l'œil nu",
+  "texte": "Sous un ciel sans pollution lumineuse, l'œil voit jusqu'à la magnitude 6,5.",
+  "explication": "Plus la magnitude est grande, plus l'étoile est faible. Ce système remonte à l'astronome grec Hipparque, qui classait les étoiles de la 1re grandeur (les plus brillantes) à la 6e (les plus faibles). Des jumelles permettent déjà d'atteindre la magnitude 9 ou 10."
  },
  "derniere_variation": {
   "le": "2026-12-24T17:45:30Z",
@@ -279,11 +281,11 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-27T19:48:35Z"
+  "le": "2026-12-27T23:55:42Z"
  },
  "kp": {
-  "actuel": 3.0,
-  "le": "2026-12-27T18:00:00Z",
+  "actuel": 3.67,
+  "le": "2026-12-27T21:00:00Z",
   "max_24h": 3.67
  },
  "exo_recentes": [
@@ -419,7 +421,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-27T14:39:26Z",
+ "exo_recentes_le": "2026-12-27T23:55:42Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -440,7 +442,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 470,
+    "vues": 469,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -488,7 +490,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3292,
+    "vues": 3294,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -503,5 +505,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-27T19:48:35Z"
+ "youtube_le": "2026-12-27T23:55:42Z"
 }
