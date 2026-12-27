@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-26T20:54:54Z",
+ "genere_le": "2026-12-27T00:49:55Z",
  "exoplanetes": {
   "total": 8779,
   "libelle": "Objets extrasolaires confirmés",
@@ -8,7 +8,7 @@
   "source": "exoplanet.eu (Observatoire de Paris)",
   "nouvelles_24h": 0,
   "nouvelles_7j": 8,
-  "nouvelles_30j": 114,
+  "nouvelles_30j": 40,
   "derniere_variation": {
    "le": "2026-12-24T17:45:30Z",
    "de": 8778,
@@ -16,10 +16,6 @@
    "nombre": 1
   },
   "historique_30j": [
-   {
-    "date": "2026-11-27",
-    "total": 8739
-   },
    {
     "date": "2026-11-28",
     "total": 8739
@@ -135,37 +131,23 @@
    {
     "date": "2026-12-26",
     "total": 8779
+   },
+   {
+    "date": "2026-12-27",
+    "total": 8779
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-26",
-  "id": "orbite_basse",
-  "valeur": "7,8",
-  "unite": "km/s",
-  "legende": "Vitesse pour rester en orbite basse, comme l'ISS",
-  "texte": "En orbite basse, comme l'ISS, il faut filer à 7,8 km/s, environ 28 000 km/h.",
-  "explication": "Être en orbite, c'est tomber sans arrêt autour de la Terre en allant assez vite pour toujours « rater » le sol. À cette vitesse, l'ISS fait le tour de la planète en environ 90 minutes. Les astronautes flottent non pas faute de gravité, mais parce qu'ils tombent en même temps que la station."
+  "date": "2026-12-27",
+  "id": "messier",
+  "valeur": "110",
+  "unite": "objets",
+  "legende": "Catalogue de Messier, de M1 à M110",
+  "texte": "Le catalogue de Charles Messier compte 110 objets du ciel profond.",
+  "explication": "Charles Messier, chasseur de comètes à Paris au XVIIIe siècle, a dressé cette liste d'objets flous pour ne plus les confondre avec des comètes. Ironie de l'histoire : c'est ce catalogue, et non ses comètes, qui l'a rendu célèbre. Les astronomes amateurs tentent chaque printemps le « marathon Messier », les 110 objets en une nuit."
  },
  "lancements": [
-  {
-   "nom": "Falcon 9 Block 5 | Starlink Group 15-21",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "Starlink Group 15-21",
-   "operateur": "SpaceX",
-   "net": "2026-12-26T22:13:09Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Télécommunications",
-   "orbite": "Orbite basse",
-   "description_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
-  },
   {
    "nom": "Smart Dragon 3 | Geely Constellation Group 07?",
    "fusee": "Smart Dragon 3",
@@ -237,6 +219,24 @@
    "type_mission": "Mission gouvernementale",
    "orbite": "Orbite basse",
    "description_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity,…"
+  },
+  {
+   "nom": "Falcon 9 Block 5 | Starlink Group 15-19",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "Starlink Group 15-19",
+   "operateur": "SpaceX",
+   "net": "2027-01-02T17:38:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Télécommunications",
+   "orbite": "Orbite basse",
+   "description_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
   }
  ],
  "espace": {
@@ -313,7 +313,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 31
+      "jours": 32
      },
      {
       "nom": "Wu Yi",
@@ -321,18 +321,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 31
+      "jours": 32
      }
     ],
     "equipage": 2
    }
   ],
-  "le": "2026-12-26T20:54:54Z",
+  "le": "2026-12-27T00:49:55Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 3.0,
-  "le": "2026-12-26T18:00:00Z",
+  "actuel": 2.0,
+  "le": "2026-12-27T00:00:00Z",
   "max_24h": 3.67
  },
  "youtube": {
