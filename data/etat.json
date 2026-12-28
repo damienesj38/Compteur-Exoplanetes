@@ -35,30 +35,12 @@
   "2026-12-25": 8779,
   "2026-12-26": 8779,
   "2026-12-27": 8779,
-  "2026-12-28": 8779
+  "2026-12-28": 8778
  },
- "dernier_total": 8779,
+ "dernier_total": 8778,
  "date_catalogue": "2026-12-28",
  "source_compteur": "compteur",
  "lancements_cache": [
-  {
-   "nom": "Vega-C | IRIDE 1",
-   "fusee": "Vega-C",
-   "fusee_complete": "Vega-C",
-   "mission": "IRIDE 1",
-   "operateur": "Avio S.p.A",
-   "net": "2026-12-28T09:44:25Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Ariane Launch Area 1 (ELV)",
-   "lieu": "Guiana Space Centre, French Guiana",
-   "lieu_court": "Kourou",
-   "pays": "GUF",
-   "pays2": "FR",
-   "type_mission": "Observation de la Terre",
-   "orbite": "Orbite basse",
-   "description_en": "First dedicated launch for the European Space Agency's IRIDE Earth observation constellation, with six Nimbus SAR satellites onboard."
-  },
   {
    "nom": "Falcon 9 Block 5 | USSF-494",
    "fusee": "Falcon 9",
@@ -130,6 +112,24 @@
    "type_mission": "Télécommunications",
    "orbite": "Orbite basse",
    "description_en": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. The constellation will eventually consists of 13000 satellites."
+  },
+  {
+   "nom": "Atlas V N22 | Starliner-1",
+   "fusee": "Atlas V N22",
+   "fusee_complete": "Atlas V N22",
+   "mission": "Starliner-1",
+   "operateur": "United Launch Alliance",
+   "net": "2027-01-19T19:35:00Z",
+   "statut": "TBC",
+   "statut_fr": "À confirmer",
+   "pas_de_tir": "Space Launch Complex 41",
+   "lieu": "Cape Canaveral SFS, FL, USA",
+   "lieu_court": "Cap Canaveral",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Vol habité",
+   "orbite": "Orbite basse",
+   "description_en": "Starliner-1 is the first operational flight of a Starliner spacecraft to the International Space Station as part of NASA's Commercial Crew Program. Due to problems with the Starliner spacecraft's RCS attitude control system during the Crew Flight Test mission in 2024, this mission has been re-scoped to not carry a…"
   }
  ],
  "chiffres_vus": {
@@ -180,10 +180,10 @@
   "explication": "Plus la magnitude est grande, plus l'étoile est faible. Ce système remonte à l'astronome grec Hipparque, qui classait les étoiles de la 1re grandeur (les plus brillantes) à la 6e (les plus faibles). Des jumelles permettent déjà d'atteindre la magnitude 9 ou 10."
  },
  "derniere_variation": {
-  "le": "2026-12-24T17:45:30Z",
-  "de": 8778,
-  "a": 8779,
-  "nombre": 1
+  "le": "2026-12-28T17:50:16Z",
+  "de": 8779,
+  "a": 8778,
+  "nombre": -1
  },
  "espace": {
   "total": 10,
@@ -197,7 +197,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 166
+      "jours": 167
      },
      {
       "nom": "Anil Menon",
@@ -205,7 +205,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 166
+      "jours": 167
      },
      {
       "nom": "Anna Kikina",
@@ -213,7 +213,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 166
+      "jours": 167
      },
      {
       "nom": "Joshua Kutryk",
@@ -221,7 +221,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 87
+      "jours": 88
      },
      {
       "nom": "Luke Delaney",
@@ -229,7 +229,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 87
+      "jours": 88
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -237,7 +237,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 87
+      "jours": 88
      },
      {
       "nom": "Jessica Watkins",
@@ -245,7 +245,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 87
+      "jours": 88
      }
     ],
     "equipage": 7
@@ -281,11 +281,11 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-28T06:35:46Z"
+  "le": "2026-12-28T17:50:16Z"
  },
  "kp": {
   "actuel": 1.33,
-  "le": "2026-12-28T06:00:00Z",
+  "le": "2026-12-28T15:00:00Z",
   "max_24h": 1.67
  },
  "exo_recentes": [
@@ -421,7 +421,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-28T06:35:46Z",
+ "exo_recentes_le": "2026-12-28T17:50:16Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -434,7 +434,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 573,
+    "vues": 576,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -490,7 +490,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3294,
+    "vues": 3296,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -505,5 +505,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-27T23:55:42Z"
+ "youtube_le": "2026-12-28T17:50:16Z"
 }
