@@ -38,7 +38,7 @@
   "2026-12-28": 8779
  },
  "dernier_total": 8779,
- "date_catalogue": "2026-12-27",
+ "date_catalogue": "2026-12-28",
  "source_compteur": "compteur",
  "lancements_cache": [
   {
@@ -259,7 +259,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 32
+      "jours": 33
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -267,7 +267,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 32
+      "jours": 33
      },
      {
       "nom": "Wu Yi",
@@ -275,18 +275,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 32
+      "jours": 33
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-27T23:55:42Z"
+  "le": "2026-12-28T06:35:46Z"
  },
  "kp": {
-  "actuel": 3.67,
-  "le": "2026-12-27T21:00:00Z",
-  "max_24h": 3.67
+  "actuel": 1.33,
+  "le": "2026-12-28T06:00:00Z",
+  "max_24h": 1.67
  },
  "exo_recentes": [
   {
@@ -421,7 +421,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-27T23:55:42Z",
+ "exo_recentes_le": "2026-12-28T06:35:46Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"

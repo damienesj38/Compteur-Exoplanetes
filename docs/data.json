@@ -1,10 +1,10 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-27T23:55:42Z",
+ "genere_le": "2026-12-28T06:35:46Z",
  "exoplanetes": {
   "total": 8779,
   "libelle": "Objets extrasolaires confirmés",
-  "maj_catalogue": "2026-12-27",
+  "maj_catalogue": "2026-12-28",
   "source": "exoplanet.eu (Observatoire de Paris)",
   "nouvelles_24h": 0,
   "nouvelles_7j": 5,
@@ -313,7 +313,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 32
+      "jours": 33
      },
      {
       "nom": "Wu Yi",
@@ -321,19 +321,19 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 32
+      "jours": 33
      }
     ],
     "equipage": 2
    }
   ],
-  "le": "2026-12-27T23:55:42Z",
+  "le": "2026-12-28T06:35:46Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 3.67,
-  "le": "2026-12-27T21:00:00Z",
-  "max_24h": 3.67
+  "actuel": 1.33,
+  "le": "2026-12-28T06:00:00Z",
+  "max_24h": 1.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -655,5 +655,8 @@
   "version": "1.7.2",
   "url": "https://damienesj38.github.io/Compteur-Exoplanetes/firmware/compteur-{rev}.bin"
  },
- "alertes": []
+ "alertes": [
+  "YouTube (vidéos longues) : https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYAvEsqVidlYJ80BLENCY0A : HTTP Error 503: Service Unavailable",
+  "YouTube : https://www.youtube.com/feeds/videos.xml?channel_id=UCYAvEsqVidlYJ80BLENCY0A : HTTP Error 503: Service Unavailable"
+ ]
 }
