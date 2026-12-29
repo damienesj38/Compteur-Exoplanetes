@@ -36,9 +36,9 @@
   "2026-12-26": 8779,
   "2026-12-27": 8779,
   "2026-12-28": 8778,
-  "2026-12-29": 8780
+  "2026-12-29": 8783
  },
- "dernier_total": 8780,
+ "dernier_total": 8783,
  "date_catalogue": "2026-12-29",
  "source_compteur": "compteur",
  "lancements_cache": [
@@ -48,7 +48,7 @@
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "USSF-494",
    "operateur": "SpaceX",
-   "net": "2026-12-30T01:20:00Z",
+   "net": "2026-12-30T01:28:11Z",
    "statut": "Go",
    "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 4E",
@@ -182,10 +182,10 @@
   "explication": "L'impact a libéré une énergie équivalente à des milliards de bombes atomiques, provoqué des incendies, des tsunamis et un long hiver dû aux poussières. Environ trois quarts des espèces ont disparu. L'hypothèse a été proposée en 1980 par Luis et Walter Alvarez, grâce à une couche riche en iridium."
  },
  "derniere_variation": {
-  "le": "2026-12-29T09:37:21Z",
-  "de": 8778,
-  "a": 8780,
-  "nombre": 2
+  "le": "2026-12-29T18:01:49Z",
+  "de": 8780,
+  "a": 8783,
+  "nombre": 3
  },
  "espace": {
   "total": 10,
@@ -199,7 +199,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 167
+      "jours": 168
      },
      {
       "nom": "Anil Menon",
@@ -207,7 +207,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 167
+      "jours": 168
      },
      {
       "nom": "Anna Kikina",
@@ -215,7 +215,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 167
+      "jours": 168
      },
      {
       "nom": "Joshua Kutryk",
@@ -223,7 +223,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 88
+      "jours": 89
      },
      {
       "nom": "Luke Delaney",
@@ -231,7 +231,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 88
+      "jours": 89
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -239,7 +239,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 88
+      "jours": 89
      },
      {
       "nom": "Jessica Watkins",
@@ -247,7 +247,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 88
+      "jours": 89
      }
     ],
     "equipage": 7
@@ -283,12 +283,12 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-29T09:37:21Z"
+  "le": "2026-12-29T18:01:49Z"
  },
  "kp": {
-  "actuel": 1.33,
-  "le": "2026-12-29T09:00:00Z",
-  "max_24h": 1.67
+  "actuel": 1.67,
+  "le": "2026-12-29T18:00:00Z",
+  "max_24h": 3.0
  },
  "exo_recentes": [
   {
@@ -423,7 +423,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-29T09:37:21Z",
+ "exo_recentes_le": "2026-12-29T18:01:49Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -436,7 +436,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 576,
+    "vues": 580,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -444,7 +444,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 470,
+    "vues": 471,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -476,7 +476,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4403,
+    "vues": 4404,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -484,7 +484,7 @@
     "id": "-A9fYTqsLZc",
     "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
     "date": "2025-11-25",
-    "vues": 736,
+    "vues": 737,
     "court": false,
     "miniature": "miniatures/-A9fYTqsLZc.jpg"
    },
@@ -492,7 +492,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3298,
+    "vues": 3299,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -507,5 +507,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-29T09:37:21Z"
+ "youtube_le": "2026-12-29T18:01:49Z"
 }
