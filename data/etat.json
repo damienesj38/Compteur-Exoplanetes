@@ -35,7 +35,8 @@
   "2026-12-25": 8779,
   "2026-12-26": 8779,
   "2026-12-27": 8779,
-  "2026-12-28": 8778
+  "2026-12-28": 8778,
+  "2026-12-29": 8778
  },
  "dernier_total": 8778,
  "date_catalogue": "2026-12-28",
@@ -168,16 +169,17 @@
   "lune_temperature": "2026-12-25",
   "orbite_basse": "2026-12-26",
   "messier": "2026-12-27",
-  "magnitude_limite": "2026-12-28"
+  "magnitude_limite": "2026-12-28",
+  "chicxulub_asteroide": "2026-12-29"
  },
  "chiffre_courant": {
-  "date": "2026-12-28",
-  "id": "magnitude_limite",
-  "valeur": "6,5",
-  "unite": "magnitude",
-  "legende": "Étoiles les plus faibles visibles à l'œil nu",
-  "texte": "Sous un ciel sans pollution lumineuse, l'œil voit jusqu'à la magnitude 6,5.",
-  "explication": "Plus la magnitude est grande, plus l'étoile est faible. Ce système remonte à l'astronome grec Hipparque, qui classait les étoiles de la 1re grandeur (les plus brillantes) à la 6e (les plus faibles). Des jumelles permettent déjà d'atteindre la magnitude 9 ou 10."
+  "date": "2026-12-29",
+  "id": "chicxulub_asteroide",
+  "valeur": "10",
+  "unite": "à 15 km",
+  "legende": "Astéroïde de la fin des dinosaures",
+  "texte": "L'astéroïde qui a mis fin aux dinosaures il y a 66 millions d'années mesurait 10 à 15 km.",
+  "explication": "L'impact a libéré une énergie équivalente à des milliards de bombes atomiques, provoqué des incendies, des tsunamis et un long hiver dû aux poussières. Environ trois quarts des espèces ont disparu. L'hypothèse a été proposée en 1980 par Luis et Walter Alvarez, grâce à une couche riche en iridium."
  },
  "derniere_variation": {
   "le": "2026-12-28T17:50:16Z",
@@ -259,7 +261,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 33
+      "jours": 34
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -267,7 +269,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 33
+      "jours": 34
      },
      {
       "nom": "Wu Yi",
@@ -275,17 +277,17 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 33
+      "jours": 34
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-28T17:50:16Z"
+  "le": "2026-12-29T01:54:55Z"
  },
  "kp": {
-  "actuel": 1.33,
-  "le": "2026-12-28T15:00:00Z",
+  "actuel": 1.67,
+  "le": "2026-12-29T00:00:00Z",
   "max_24h": 1.67
  },
  "exo_recentes": [
@@ -421,7 +423,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-28T17:50:16Z",
+ "exo_recentes_le": "2026-12-29T01:54:55Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -442,7 +444,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 469,
+    "vues": 470,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -474,7 +476,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4402,
+    "vues": 4403,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -490,7 +492,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3296,
+    "vues": 3298,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -505,5 +507,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-28T17:50:16Z"
+ "youtube_le": "2026-12-29T01:54:55Z"
 }
