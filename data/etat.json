@@ -36,10 +36,10 @@
   "2026-12-26": 8779,
   "2026-12-27": 8779,
   "2026-12-28": 8778,
-  "2026-12-29": 8778
+  "2026-12-29": 8780
  },
- "dernier_total": 8778,
- "date_catalogue": "2026-12-28",
+ "dernier_total": 8780,
+ "date_catalogue": "2026-12-29",
  "source_compteur": "compteur",
  "lancements_cache": [
   {
@@ -182,10 +182,10 @@
   "explication": "L'impact a libéré une énergie équivalente à des milliards de bombes atomiques, provoqué des incendies, des tsunamis et un long hiver dû aux poussières. Environ trois quarts des espèces ont disparu. L'hypothèse a été proposée en 1980 par Luis et Walter Alvarez, grâce à une couche riche en iridium."
  },
  "derniere_variation": {
-  "le": "2026-12-28T17:50:16Z",
-  "de": 8779,
-  "a": 8778,
-  "nombre": -1
+  "le": "2026-12-29T09:37:21Z",
+  "de": 8778,
+  "a": 8780,
+  "nombre": 2
  },
  "espace": {
   "total": 10,
@@ -283,11 +283,11 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-29T01:54:55Z"
+  "le": "2026-12-29T09:37:21Z"
  },
  "kp": {
-  "actuel": 1.67,
-  "le": "2026-12-29T00:00:00Z",
+  "actuel": 1.33,
+  "le": "2026-12-29T09:00:00Z",
   "max_24h": 1.67
  },
  "exo_recentes": [
@@ -423,7 +423,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-29T01:54:55Z",
+ "exo_recentes_le": "2026-12-29T09:37:21Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -507,5 +507,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-29T01:54:55Z"
+ "youtube_le": "2026-12-29T09:37:21Z"
 }
