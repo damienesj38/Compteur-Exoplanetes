@@ -36,30 +36,13 @@
   "2026-12-26": 8779,
   "2026-12-27": 8779,
   "2026-12-28": 8778,
-  "2026-12-29": 8783
+  "2026-12-29": 8783,
+  "2026-12-30": 8783
  },
  "dernier_total": 8783,
  "date_catalogue": "2026-12-29",
  "source_compteur": "compteur",
  "lancements_cache": [
-  {
-   "nom": "Falcon 9 Block 5 | USSF-494",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "USSF-494",
-   "operateur": "SpaceX",
-   "net": "2026-12-30T01:28:11Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Mission gouvernementale",
-   "orbite": "Orbite basse",
-   "description_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity,…"
-  },
   {
    "nom": "Falcon 9 Block 5 | Starlink Group 15-19",
    "fusee": "Falcon 9",
@@ -97,6 +80,24 @@
    "description_en": "The IGS Optical Time Diversification 1 is a Japanese optical reconnaissance satellite. The satellite is operated by the Cabinet Satellite Information Center. The satellite serves both Japan's national defense and civil natural disaster monitoring. The Time Diversification series include reconnaissance satellites in…"
   },
   {
+   "nom": "Falcon 9 Block 5 | NROL-159",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "NROL-159",
+   "operateur": "SpaceX",
+   "net": "2027-01-12T18:20:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Orbite basse",
+   "description_en": "Seventeenth batch of satellites for a reconnaissance satellite constellation built by SpaceX and Northrop Grumman for the National Reconnaissance Office to provide imaging and other reconnaissance capabilities."
+  },
+  {
    "nom": "Long March 12 | SatNet LEO Group TBD?",
    "fusee": "Long March 12",
    "fusee_complete": "Long March 12",
@@ -121,8 +122,8 @@
    "mission": "Starliner-1",
    "operateur": "United Launch Alliance",
    "net": "2027-01-19T19:35:00Z",
-   "statut": "TBC",
-   "statut_fr": "À confirmer",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 41",
    "lieu": "Cape Canaveral SFS, FL, USA",
    "lieu_court": "Cap Canaveral",
@@ -170,16 +171,17 @@
   "orbite_basse": "2026-12-26",
   "messier": "2026-12-27",
   "magnitude_limite": "2026-12-28",
-  "chicxulub_asteroide": "2026-12-29"
+  "chicxulub_asteroide": "2026-12-29",
+  "vierge": "2026-12-30"
  },
  "chiffre_courant": {
-  "date": "2026-12-29",
-  "id": "chicxulub_asteroide",
-  "valeur": "10",
-  "unite": "à 15 km",
-  "legende": "Astéroïde de la fin des dinosaures",
-  "texte": "L'astéroïde qui a mis fin aux dinosaures il y a 66 millions d'années mesurait 10 à 15 km.",
-  "explication": "L'impact a libéré une énergie équivalente à des milliards de bombes atomiques, provoqué des incendies, des tsunamis et un long hiver dû aux poussières. Environ trois quarts des espèces ont disparu. L'hypothèse a été proposée en 1980 par Luis et Walter Alvarez, grâce à une couche riche en iridium."
+  "date": "2026-12-30",
+  "id": "vierge",
+  "valeur": "100",
+  "unite": "millions d'a.-l.",
+  "legende": "Étendue du superamas de la Vierge",
+  "texte": "Le superamas de la Vierge, qui contient notre Groupe local, s'étend sur environ 100 millions d'années-lumière.",
+  "explication": "Au cœur du superamas se trouve l'amas de la Vierge, qui compte plus d'un millier de galaxies, à environ 54 millions d'années-lumière, avec la galaxie géante M87. Notre Groupe local en est situé en périphérie."
  },
  "derniere_variation": {
   "le": "2026-12-29T18:01:49Z",
@@ -283,12 +285,12 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-29T18:01:49Z"
+  "le": "2026-12-29T23:39:22Z"
  },
  "kp": {
   "actuel": 1.67,
-  "le": "2026-12-29T18:00:00Z",
-  "max_24h": 3.0
+  "le": "2026-12-29T21:00:00Z",
+  "max_24h": 4.67
  },
  "exo_recentes": [
   {
@@ -452,7 +454,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 790,
+    "vues": 791,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -507,5 +509,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-29T18:01:49Z"
+ "youtube_le": "2026-12-29T23:39:22Z"
 }
