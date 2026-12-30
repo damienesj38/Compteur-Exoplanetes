@@ -62,6 +62,24 @@
    "description_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
   },
   {
+   "nom": "Falcon 9 Block 5 | USSF-494",
+   "fusee": "Falcon 9",
+   "fusee_complete": "Falcon 9 Block 5",
+   "mission": "USSF-494",
+   "operateur": "SpaceX",
+   "net": "2027-01-04T00:11:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 4E",
+   "lieu": "Vandenberg SFB, CA, USA",
+   "lieu_court": "Vandenberg",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Mission gouvernementale",
+   "orbite": "Orbite basse",
+   "description_en": "A classified mission for the United States Space Force, with a batch of Starshield satellites for the SDN Backbone program. The Space Data Network Backbone (SDN Backbone) is a proliferated LEO satellite constellation which functions as an integrated communication network, providing robust, resilient, high-capacity,…"
+  },
+  {
    "nom": "H3-30 | IGS Optical Time Diversification 1",
    "fusee": "H3-30",
    "fusee_complete": "H3-30",
@@ -114,24 +132,6 @@
    "type_mission": "Télécommunications",
    "orbite": "Orbite basse",
    "description_en": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. The constellation will eventually consists of 13000 satellites."
-  },
-  {
-   "nom": "Atlas V N22 | Starliner-1",
-   "fusee": "Atlas V N22",
-   "fusee_complete": "Atlas V N22",
-   "mission": "Starliner-1",
-   "operateur": "United Launch Alliance",
-   "net": "2027-01-19T19:35:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 41",
-   "lieu": "Cape Canaveral SFS, FL, USA",
-   "lieu_court": "Cap Canaveral",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Vol habité",
-   "orbite": "Orbite basse",
-   "description_en": "Starliner-1 is the first operational flight of a Starliner spacecraft to the International Space Station as part of NASA's Commercial Crew Program. Due to problems with the Starliner spacecraft's RCS attitude control system during the Crew Flight Test mission in 2024, this mission has been re-scoped to not carry a…"
   }
  ],
  "chiffres_vus": {
@@ -263,7 +263,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 34
+      "jours": 35
      },
      {
       "nom": "Muhammad Zeeshan Ali",
@@ -271,7 +271,7 @@
       "agence": "SUPARCO",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 34
+      "jours": 35
      },
      {
       "nom": "Wu Yi",
@@ -279,20 +279,59 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 34
+      "jours": 35
      }
     ],
     "equipage": 3
    }
   ],
-  "le": "2026-12-29T23:39:22Z"
+  "le": "2026-12-30T06:29:20Z"
  },
  "kp": {
-  "actuel": 1.67,
-  "le": "2026-12-29T21:00:00Z",
-  "max_24h": 4.67
+  "actuel": 3.0,
+  "le": "2026-12-30T06:00:00Z",
+  "max_24h": 3.67
  },
  "exo_recentes": [
+  {
+   "nom": "L 143-23 b",
+   "etoile": "L 143-23",
+   "methode": "astrométrie",
+   "annee": 2026,
+   "masse_mj": 0.057,
+   "rayon_rj": null,
+   "periode_j": 443.0,
+   "distance_al": 16,
+   "ajoutee": "2026-12-29",
+   "description": "Planète de type Neptune (18,1 fois la masse de la Terre), fait le tour de son étoile en 443 jours.",
+   "type": "neptune"
+  },
+  {
+   "nom": "LP 368-128 b",
+   "etoile": "LHS 2090",
+   "methode": "astrométrie",
+   "annee": 2026,
+   "masse_mj": 0.13,
+   "rayon_rj": null,
+   "periode_j": 1623.0,
+   "distance_al": 21,
+   "ajoutee": "2026-12-29",
+   "description": "Planète de type Neptune (41,3 fois la masse de la Terre), fait le tour de son étoile en 4 ans.",
+   "type": "neptune"
+  },
+  {
+   "nom": "G 254-29 b",
+   "etoile": "Gj 445",
+   "methode": "astrométrie",
+   "annee": 2026,
+   "masse_mj": 0.08,
+   "rayon_rj": null,
+   "periode_j": 467.0,
+   "distance_al": 17,
+   "ajoutee": "2026-12-29",
+   "description": "Planète de type Neptune (25,4 fois la masse de la Terre), fait le tour de son étoile en 467 jours.",
+   "type": "neptune"
+  },
   {
    "nom": "Gaia-ASOI-06624",
    "etoile": "TIC 172308570",
@@ -383,49 +422,10 @@
    "ajoutee": "2026-12-21",
    "description": "Géante gazeuse (62,0 fois la masse de Jupiter).",
    "type": "geante"
-  },
-  {
-   "nom": "HD 102272 c",
-   "etoile": "HD 102272",
-   "methode": "vitesses radiales",
-   "annee": 2026,
-   "masse_mj": 1.25,
-   "rayon_rj": null,
-   "periode_j": 1824.0,
-   "distance_al": 1174,
-   "ajoutee": "2026-12-21",
-   "description": "Géante gazeuse (1,2 fois la masse de Jupiter), fait le tour de son étoile en 5 ans.",
-   "type": "geante"
-  },
-  {
-   "nom": "Gaia-13 b",
-   "etoile": "HD 131724",
-   "methode": "astrométrie",
-   "annee": 2026,
-   "masse_mj": 19.0,
-   "rayon_rj": null,
-   "periode_j": 539.0,
-   "distance_al": null,
-   "ajoutee": "2026-12-17",
-   "description": "Géante gazeuse (19,0 fois la masse de Jupiter), fait le tour de son étoile en 539 jours.",
-   "type": "geante"
-  },
-  {
-   "nom": "Gaia-11 b",
-   "etoile": "HD 89703",
-   "methode": "astrométrie",
-   "annee": 2026,
-   "masse_mj": 16.0,
-   "rayon_rj": null,
-   "periode_j": 457.0,
-   "distance_al": null,
-   "ajoutee": "2026-12-17",
-   "description": "Géante gazeuse (16,0 fois la masse de Jupiter), fait le tour de son étoile en 457 jours.",
-   "type": "geante"
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-29T18:01:49Z",
+ "exo_recentes_le": "2026-12-30T06:29:20Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
