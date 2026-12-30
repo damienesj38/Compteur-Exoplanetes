@@ -1,19 +1,19 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-30T06:29:20Z",
+ "genere_le": "2026-12-30T15:11:37Z",
  "exoplanetes": {
-  "total": 8783,
+  "total": 8787,
   "libelle": "Objets extrasolaires confirmés",
-  "maj_catalogue": "2026-12-29",
+  "maj_catalogue": "2026-12-30",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 0,
-  "nouvelles_7j": 6,
-  "nouvelles_30j": 40,
+  "nouvelles_24h": 4,
+  "nouvelles_7j": 10,
+  "nouvelles_30j": 44,
   "derniere_variation": {
-   "le": "2026-12-29T18:01:49Z",
-   "de": 8780,
-   "a": 8783,
-   "nombre": 3
+   "le": "2026-12-30T15:11:37Z",
+   "de": 8783,
+   "a": 8787,
+   "nombre": 4
   },
   "historique_30j": [
    {
@@ -134,7 +134,7 @@
    },
    {
     "date": "2026-12-30",
-    "total": 8783
+    "total": 8787
    }
   ]
  },
@@ -148,24 +148,6 @@
   "explication": "Au cœur du superamas se trouve l'amas de la Vierge, qui compte plus d'un millier de galaxies, à environ 54 millions d'années-lumière, avec la galaxie géante M87. Notre Groupe local en est situé en périphérie."
  },
  "lancements": [
-  {
-   "nom": "Falcon 9 Block 5 | Starlink Group 15-19",
-   "fusee": "Falcon 9",
-   "fusee_complete": "Falcon 9 Block 5",
-   "mission": "Starlink Group 15-19",
-   "operateur": "SpaceX",
-   "net": "2027-01-02T17:38:00Z",
-   "statut": "Go",
-   "statut_fr": "Feu vert",
-   "pas_de_tir": "Space Launch Complex 4E",
-   "lieu": "Vandenberg SFB, CA, USA",
-   "lieu_court": "Vandenberg",
-   "pays": "USA",
-   "pays2": "US",
-   "type_mission": "Télécommunications",
-   "orbite": "Orbite basse",
-   "description_en": "A batch of 27 satellites for the Starlink mega-constellation - SpaceX's project for space-based Internet communication system."
-  },
   {
    "nom": "Falcon 9 Block 5 | USSF-494",
    "fusee": "Falcon 9",
@@ -237,6 +219,24 @@
    "type_mission": "Télécommunications",
    "orbite": "Orbite basse",
    "description_en": "A batch of 9 Low Earth Orbit communication satellites for the Chinese state owned SatNet constellation operated by the China Satellite Network Group. The constellation will eventually consists of 13000 satellites."
+  },
+  {
+   "nom": "Atlas V N22 | Starliner-1",
+   "fusee": "Atlas V N22",
+   "fusee_complete": "Atlas V N22",
+   "mission": "Starliner-1",
+   "operateur": "United Launch Alliance",
+   "net": "2027-01-19T19:35:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
+   "pas_de_tir": "Space Launch Complex 41",
+   "lieu": "Cape Canaveral SFS, FL, USA",
+   "lieu_court": "Cap Canaveral",
+   "pays": "USA",
+   "pays2": "US",
+   "type_mission": "Vol habité",
+   "orbite": "Orbite basse",
+   "description_en": "Starliner-1 is the first operational flight of a Starliner spacecraft to the International Space Station as part of NASA's Commercial Crew Program. Due to problems with the Starliner spacecraft's RCS attitude control system during the Crew Flight Test mission in 2024, this mission has been re-scoped to not carry a…"
   }
  ],
  "espace": {
@@ -251,7 +251,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 168
+      "jours": 169
      },
      {
       "nom": "Anil Menon",
@@ -259,7 +259,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 168
+      "jours": 169
      },
      {
       "nom": "Anna Kikina",
@@ -267,7 +267,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 168
+      "jours": 169
      },
      {
       "nom": "Joshua Kutryk",
@@ -275,7 +275,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 89
+      "jours": 90
      },
      {
       "nom": "Luke Delaney",
@@ -283,7 +283,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 89
+      "jours": 90
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -291,7 +291,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 89
+      "jours": 90
      },
      {
       "nom": "Jessica Watkins",
@@ -299,7 +299,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 89
+      "jours": 90
      }
     ],
     "equipage": 7
@@ -327,13 +327,13 @@
     "equipage": 2
    }
   ],
-  "le": "2026-12-30T06:29:20Z",
+  "le": "2026-12-30T15:11:37Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 3.0,
-  "le": "2026-12-30T06:00:00Z",
-  "max_24h": 3.67
+  "actuel": 2.67,
+  "le": "2026-12-30T15:00:00Z",
+  "max_24h": 5.33
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -343,7 +343,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 580,
+    "vues": 581,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -359,7 +359,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 791,
+    "vues": 792,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -375,7 +375,7 @@
     "id": "ZR-UVnTj2No",
     "titre": "ECLIPSE 2026 : Les Mythes et Légendes avec l'astrophysicienne Yaël Nazé",
     "date": "2026-05-25",
-    "vues": 453,
+    "vues": 454,
     "court": false,
     "miniature": "miniatures/ZR-UVnTj2No.jpg"
    },
@@ -655,8 +655,5 @@
   "version": "1.7.2",
   "url": "https://damienesj38.github.io/Compteur-Exoplanetes/firmware/compteur-{rev}.bin"
  },
- "alertes": [
-  "YouTube (vidéos longues) : https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYAvEsqVidlYJ80BLENCY0A : HTTP Error 503: Service Unavailable",
-  "YouTube : https://www.youtube.com/feeds/videos.xml?channel_id=UCYAvEsqVidlYJ80BLENCY0A : HTTP Error 503: Service Unavailable"
- ]
+ "alertes": []
 }
