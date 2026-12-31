@@ -38,9 +38,9 @@
   "2026-12-28": 8778,
   "2026-12-29": 8783,
   "2026-12-30": 8792,
-  "2026-12-31": 8792
+  "2026-12-31": 8795
  },
- "dernier_total": 8792,
+ "dernier_total": 8795,
  "date_catalogue": "2026-12-31",
  "source_compteur": "compteur",
  "lancements_cache": [
@@ -50,9 +50,9 @@
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "Amazon Leo (LF-05)",
    "operateur": "SpaceX",
-   "net": "2027-01-07T23:49:00Z",
-   "statut": "TBC",
-   "statut_fr": "À confirmer",
+   "net": "2027-01-07T23:59:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 40",
    "lieu": "Cape Canaveral SFS, FL, USA",
    "lieu_court": "Cap Canaveral",
@@ -186,10 +186,10 @@
   "explication": "En 1856, l'Anglais Norman Pogson a fixé cette règle pour rendre précis le vieux système d'Hipparque : chaque magnitude correspond à un facteur d'environ 2,5. Ainsi une étoile de magnitude 1 est 100 fois plus brillante qu'une étoile de magnitude 6."
  },
  "derniere_variation": {
-  "le": "2026-12-30T21:25:07Z",
-  "de": 8787,
-  "a": 8792,
-  "nombre": 5
+  "le": "2026-12-31T18:46:22Z",
+  "de": 8792,
+  "a": 8795,
+  "nombre": 3
  },
  "espace": {
   "total": 10,
@@ -203,7 +203,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 169
+      "jours": 170
      },
      {
       "nom": "Anil Menon",
@@ -211,7 +211,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 169
+      "jours": 170
      },
      {
       "nom": "Anna Kikina",
@@ -219,7 +219,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 169
+      "jours": 170
      },
      {
       "nom": "Joshua Kutryk",
@@ -227,7 +227,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 90
+      "jours": 91
      },
      {
       "nom": "Luke Delaney",
@@ -235,7 +235,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 90
+      "jours": 91
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -243,7 +243,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 90
+      "jours": 91
      },
      {
       "nom": "Jessica Watkins",
@@ -251,7 +251,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 90
+      "jours": 91
      }
     ],
     "equipage": 7
@@ -287,11 +287,11 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-31T10:56:51Z"
+  "le": "2026-12-31T18:46:22Z"
  },
  "kp": {
-  "actuel": 3.0,
-  "le": "2026-12-31T09:00:00Z",
+  "actuel": 3.67,
+  "le": "2026-12-31T18:00:00Z",
   "max_24h": 5.0
  },
  "exo_recentes": [
@@ -427,7 +427,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-31T10:56:51Z",
+ "exo_recentes_le": "2026-12-31T18:46:22Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -511,5 +511,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-31T10:56:51Z"
+ "youtube_le": "2026-12-31T18:46:22Z"
 }

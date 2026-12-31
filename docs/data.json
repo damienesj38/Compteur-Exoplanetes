@@ -1,19 +1,19 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-31T10:56:51Z",
+ "genere_le": "2026-12-31T18:46:22Z",
  "exoplanetes": {
-  "total": 8792,
+  "total": 8795,
   "libelle": "Objets extrasolaires confirmés",
   "maj_catalogue": "2026-12-31",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 0,
-  "nouvelles_7j": 13,
-  "nouvelles_30j": 49,
+  "nouvelles_24h": 3,
+  "nouvelles_7j": 16,
+  "nouvelles_30j": 52,
   "derniere_variation": {
-   "le": "2026-12-30T21:25:07Z",
-   "de": 8787,
-   "a": 8792,
-   "nombre": 5
+   "le": "2026-12-31T18:46:22Z",
+   "de": 8792,
+   "a": 8795,
+   "nombre": 3
   },
   "historique_30j": [
    {
@@ -134,7 +134,7 @@
    },
    {
     "date": "2026-12-31",
-    "total": 8792
+    "total": 8795
    }
   ]
  },
@@ -154,9 +154,9 @@
    "fusee_complete": "Falcon 9 Block 5",
    "mission": "Amazon Leo (LF-05)",
    "operateur": "SpaceX",
-   "net": "2027-01-07T23:49:00Z",
-   "statut": "TBC",
-   "statut_fr": "À confirmer",
+   "net": "2027-01-07T23:59:00Z",
+   "statut": "Go",
+   "statut_fr": "Feu vert",
    "pas_de_tir": "Space Launch Complex 40",
    "lieu": "Cape Canaveral SFS, FL, USA",
    "lieu_court": "Cap Canaveral",
@@ -251,7 +251,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 169
+      "jours": 170
      },
      {
       "nom": "Anil Menon",
@@ -259,7 +259,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 169
+      "jours": 170
      },
      {
       "nom": "Anna Kikina",
@@ -267,7 +267,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 169
+      "jours": 170
      },
      {
       "nom": "Joshua Kutryk",
@@ -275,7 +275,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 90
+      "jours": 91
      },
      {
       "nom": "Luke Delaney",
@@ -283,7 +283,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 90
+      "jours": 91
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -291,7 +291,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 90
+      "jours": 91
      },
      {
       "nom": "Jessica Watkins",
@@ -299,7 +299,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 90
+      "jours": 91
      }
     ],
     "equipage": 7
@@ -327,12 +327,12 @@
     "equipage": 2
    }
   ],
-  "le": "2026-12-31T10:56:51Z",
+  "le": "2026-12-31T18:46:22Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 3.0,
-  "le": "2026-12-31T09:00:00Z",
+  "actuel": 3.67,
+  "le": "2026-12-31T18:00:00Z",
   "max_24h": 5.0
  },
  "youtube": {
