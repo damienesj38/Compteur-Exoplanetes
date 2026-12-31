@@ -1,13 +1,13 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-30T21:25:07Z",
+ "genere_le": "2026-12-31T02:43:32Z",
  "exoplanetes": {
   "total": 8792,
   "libelle": "Objets extrasolaires confirmés",
   "maj_catalogue": "2026-12-30",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 9,
-  "nouvelles_7j": 15,
+  "nouvelles_24h": 0,
+  "nouvelles_7j": 13,
   "nouvelles_30j": 49,
   "derniere_variation": {
    "le": "2026-12-30T21:25:07Z",
@@ -16,10 +16,6 @@
    "nombre": 5
   },
   "historique_30j": [
-   {
-    "date": "2026-12-01",
-    "total": 8743
-   },
    {
     "date": "2026-12-02",
     "total": 8751
@@ -135,17 +131,21 @@
    {
     "date": "2026-12-30",
     "total": 8792
+   },
+   {
+    "date": "2026-12-31",
+    "total": 8792
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-30",
-  "id": "vierge",
+  "date": "2026-12-31",
+  "id": "magnitudes_100",
   "valeur": "100",
-  "unite": "millions d'a.-l.",
-  "legende": "Étendue du superamas de la Vierge",
-  "texte": "Le superamas de la Vierge, qui contient notre Groupe local, s'étend sur environ 100 millions d'années-lumière.",
-  "explication": "Au cœur du superamas se trouve l'amas de la Vierge, qui compte plus d'un millier de galaxies, à environ 54 millions d'années-lumière, avec la galaxie géante M87. Notre Groupe local en est situé en périphérie."
+  "unite": "fois",
+  "legende": "Écart d'éclat pour 5 magnitudes",
+  "texte": "Un écart de 5 magnitudes correspond à un éclat 100 fois plus faible ou plus fort.",
+  "explication": "En 1856, l'Anglais Norman Pogson a fixé cette règle pour rendre précis le vieux système d'Hipparque : chaque magnitude correspond à un facteur d'environ 2,5. Ainsi une étoile de magnitude 1 est 100 fois plus brillante qu'une étoile de magnitude 6."
  },
  "lancements": [
   {
@@ -313,7 +313,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 35
+      "jours": 36
      },
      {
       "nom": "Wu Yi",
@@ -321,19 +321,19 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 35
+      "jours": 36
      }
     ],
     "equipage": 2
    }
   ],
-  "le": "2026-12-30T21:25:07Z",
+  "le": "2026-12-31T02:43:32Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 5.33,
-  "le": "2026-12-30T21:00:00Z",
-  "max_24h": 5.33
+  "actuel": 2.33,
+  "le": "2026-12-31T00:00:00Z",
+  "max_24h": 4.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
