@@ -41,7 +41,7 @@
   "2026-12-31": 8792
  },
  "dernier_total": 8792,
- "date_catalogue": "2026-12-30",
+ "date_catalogue": "2026-12-31",
  "source_compteur": "compteur",
  "lancements_cache": [
   {
@@ -287,14 +287,131 @@
     "equipage": 3
    }
   ],
-  "le": "2026-12-31T02:43:32Z"
+  "le": "2026-12-31T10:56:51Z"
  },
  "kp": {
-  "actuel": 2.33,
-  "le": "2026-12-31T00:00:00Z",
-  "max_24h": 4.67
+  "actuel": 3.0,
+  "le": "2026-12-31T09:00:00Z",
+  "max_24h": 5.0
  },
  "exo_recentes": [
+  {
+   "nom": "LP 655-48 b",
+   "etoile": "LP 655-48",
+   "methode": "astrométrie",
+   "annee": 2026,
+   "masse_mj": 0.456,
+   "rayon_rj": null,
+   "periode_j": 1158.0,
+   "distance_al": 30,
+   "ajoutee": "2026-12-30",
+   "description": "Géante gazeuse (0,46 fois la masse de Jupiter), fait le tour de son étoile en 3 ans.",
+   "type": "geante"
+  },
+  {
+   "nom": "PM J20502-3424",
+   "etoile": "PM J20502-3424",
+   "methode": "astrométrie",
+   "annee": 2026,
+   "masse_mj": 0.11,
+   "rayon_rj": null,
+   "periode_j": 773.0,
+   "distance_al": 29,
+   "ajoutee": "2026-12-30",
+   "description": "Planète de type Neptune (35,0 fois la masse de la Terre), fait le tour de son étoile en 773 jours.",
+   "type": "neptune"
+  },
+  {
+   "nom": "L 35-12 b",
+   "etoile": "L 35-12",
+   "methode": "astrométrie",
+   "annee": 2026,
+   "masse_mj": 0.83,
+   "rayon_rj": null,
+   "periode_j": 62.7,
+   "distance_al": 30,
+   "ajoutee": "2026-12-30",
+   "description": "Géante gazeuse (0,83 fois la masse de Jupiter), fait le tour de son étoile en 63 jours.",
+   "type": "geante"
+  },
+  {
+   "nom": "EGGR 41 b",
+   "etoile": "Gl 3306",
+   "methode": "astrométrie",
+   "annee": 2026,
+   "masse_mj": 0.38,
+   "rayon_rj": null,
+   "periode_j": 403.0,
+   "distance_al": 31,
+   "ajoutee": "2026-12-30",
+   "description": "Géante gazeuse (0,38 fois la masse de Jupiter), fait le tour de son étoile en 403 jours.",
+   "type": "geante"
+  },
+  {
+   "nom": "V374 Peg b",
+   "etoile": "V374 Peg",
+   "methode": "astrométrie",
+   "annee": 2026,
+   "masse_mj": 0.26,
+   "rayon_rj": null,
+   "periode_j": 461.0,
+   "distance_al": 30,
+   "ajoutee": "2026-12-30",
+   "description": "Géante gazeuse (0,26 fois la masse de Jupiter), fait le tour de son étoile en 461 jours.",
+   "type": "geante"
+  },
+  {
+   "nom": "GJ 4248 b",
+   "etoile": "L 499-56",
+   "methode": "astrométrie",
+   "annee": 2026,
+   "masse_mj": 0.43,
+   "rayon_rj": null,
+   "periode_j": 142.4,
+   "distance_al": 25,
+   "ajoutee": "2026-12-30",
+   "description": "Géante gazeuse (0,43 fois la masse de Jupiter), fait le tour de son étoile en 142 jours.",
+   "type": "geante"
+  },
+  {
+   "nom": "Gl 4053 b",
+   "etoile": "Gl 4053",
+   "methode": "astrométrie",
+   "annee": 2026,
+   "masse_mj": 0.037,
+   "rayon_rj": null,
+   "periode_j": 1818.0,
+   "distance_al": null,
+   "ajoutee": "2026-12-30",
+   "description": "Planète de type Neptune (11,8 fois la masse de la Terre), fait le tour de son étoile en 5 ans.",
+   "type": "neptune"
+  },
+  {
+   "nom": "L 788-34 d",
+   "etoile": "GJ 4274",
+   "methode": "astrométrie",
+   "annee": 2026,
+   "masse_mj": 0.77,
+   "rayon_rj": null,
+   "periode_j": 5152.0,
+   "distance_al": 24,
+   "ajoutee": "2026-12-30",
+   "description": "Géante gazeuse (0,77 fois la masse de Jupiter), fait le tour de son étoile en 14 ans.",
+   "type": "geante"
+  },
+  {
+   "nom": "TOI-4647 b",
+   "etoile": "TOI-4647",
+   "methode": "transit",
+   "annee": 2026,
+   "masse_mj": 0.008,
+   "rayon_rj": 0.2427,
+   "periode_j": 8.836,
+   "distance_al": null,
+   "ajoutee": "2026-12-30",
+   "description": "Mini-Neptune (2,7 fois le rayon de la Terre), fait le tour de son étoile en 8,8 jours.",
+   "type": "mini_neptune"
+  },
   {
    "nom": "L 143-23 b",
    "etoile": "L 143-23",
@@ -307,127 +424,10 @@
    "ajoutee": "2026-12-29",
    "description": "Planète de type Neptune (18,1 fois la masse de la Terre), fait le tour de son étoile en 443 jours.",
    "type": "neptune"
-  },
-  {
-   "nom": "LP 368-128 b",
-   "etoile": "LHS 2090",
-   "methode": "astrométrie",
-   "annee": 2026,
-   "masse_mj": 0.13,
-   "rayon_rj": null,
-   "periode_j": 1623.0,
-   "distance_al": 21,
-   "ajoutee": "2026-12-29",
-   "description": "Planète de type Neptune (41,3 fois la masse de la Terre), fait le tour de son étoile en 4 ans.",
-   "type": "neptune"
-  },
-  {
-   "nom": "G 254-29 b",
-   "etoile": "Gj 445",
-   "methode": "astrométrie",
-   "annee": 2026,
-   "masse_mj": 0.08,
-   "rayon_rj": null,
-   "periode_j": 467.0,
-   "distance_al": 17,
-   "ajoutee": "2026-12-29",
-   "description": "Planète de type Neptune (25,4 fois la masse de la Terre), fait le tour de son étoile en 467 jours.",
-   "type": "neptune"
-  },
-  {
-   "nom": "Gaia-ASOI-06624",
-   "etoile": "TIC 172308570",
-   "methode": "astrométrie",
-   "annee": 2026,
-   "masse_mj": 12.4,
-   "rayon_rj": null,
-   "periode_j": 3200.0,
-   "distance_al": null,
-   "ajoutee": "2026-12-24",
-   "description": "Géante gazeuse (12,4 fois la masse de Jupiter), fait le tour de son étoile en 9 ans.",
-   "type": "geante"
-  },
-  {
-   "nom": "Gaia-15 B b",
-   "etoile": "Gaia-15 B",
-   "methode": "transit",
-   "annee": 2026,
-   "masse_mj": 51.1,
-   "rayon_rj": 0.96,
-   "periode_j": 74.16,
-   "distance_al": null,
-   "ajoutee": "2026-12-24",
-   "description": "Géante gazeuse (0,96 fois le rayon de Jupiter), fait le tour de son étoile en 74 jours.",
-   "type": "geante"
-  },
-  {
-   "nom": "TIC 393229954 b",
-   "etoile": "TIC 393229954",
-   "methode": "astrométrie",
-   "annee": 2026,
-   "masse_mj": 59.0,
-   "rayon_rj": 0.8,
-   "periode_j": 108.251,
-   "distance_al": null,
-   "ajoutee": "2026-12-23",
-   "description": "Géante gazeuse (0,80 fois le rayon de Jupiter), fait le tour de son étoile en 108 jours.",
-   "type": "geante"
-  },
-  {
-   "nom": "TIC 271693722 b",
-   "etoile": "TIC 271693722",
-   "methode": "transit",
-   "annee": 2026,
-   "masse_mj": 0.0043,
-   "rayon_rj": 0.1008,
-   "periode_j": 0.392,
-   "distance_al": null,
-   "ajoutee": "2026-12-23",
-   "description": "Planète brûlante de la taille de la Terre (1,1 fois le rayon de la Terre), fait le tour de son étoile en 9 heures.",
-   "type": "brulante"
-  },
-  {
-   "nom": "BD+70 0503 b",
-   "etoile": "BD+70 0503",
-   "methode": "vitesses radiales",
-   "annee": 2026,
-   "masse_mj": 5.97,
-   "rayon_rj": null,
-   "periode_j": 4033.0,
-   "distance_al": null,
-   "ajoutee": "2026-12-22",
-   "description": "Géante gazeuse (6,0 fois la masse de Jupiter), fait le tour de son étoile en 11 ans.",
-   "type": "geante"
-  },
-  {
-   "nom": "Euclid J1807+66 B",
-   "etoile": "",
-   "methode": "astrométrie",
-   "annee": 2026,
-   "masse_mj": 59.0,
-   "rayon_rj": null,
-   "periode_j": null,
-   "distance_al": null,
-   "ajoutee": "2026-12-21",
-   "description": "Géante gazeuse (59,0 fois la masse de Jupiter).",
-   "type": "geante"
-  },
-  {
-   "nom": "Euclid J1807+66 A",
-   "etoile": "",
-   "methode": "astrométrie",
-   "annee": 2026,
-   "masse_mj": 62.0,
-   "rayon_rj": null,
-   "periode_j": null,
-   "distance_al": null,
-   "ajoutee": "2026-12-21",
-   "description": "Géante gazeuse (62,0 fois la masse de Jupiter).",
-   "type": "geante"
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2026-12-30T21:25:07Z",
+ "exo_recentes_le": "2026-12-31T10:56:51Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -440,7 +440,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 582,
+    "vues": 583,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -456,7 +456,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 792,
+    "vues": 793,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -472,7 +472,7 @@
     "id": "ZR-UVnTj2No",
     "titre": "ECLIPSE 2026 : Les Mythes et Légendes avec l'astrophysicienne Yaël Nazé",
     "date": "2026-05-25",
-    "vues": 454,
+    "vues": 455,
     "court": false,
     "miniature": "miniatures/ZR-UVnTj2No.jpg"
    },
@@ -480,7 +480,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4404,
+    "vues": 4405,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -496,7 +496,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3299,
+    "vues": 3300,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -511,5 +511,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2026-12-31T02:43:32Z"
+ "youtube_le": "2026-12-31T10:56:51Z"
 }
