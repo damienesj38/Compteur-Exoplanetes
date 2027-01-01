@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2027-01-01T08:21:03Z",
+ "genere_le": "2027-01-01T17:26:12Z",
  "exoplanetes": {
   "total": 8795,
   "libelle": "Objets extrasolaires confirmés",
@@ -251,7 +251,7 @@
       "agence": "Roscosmos",
       "role": "Commandant",
       "depuis": "2026-07-14",
-      "jours": 170
+      "jours": 171
      },
      {
       "nom": "Anil Menon",
@@ -259,7 +259,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 170
+      "jours": 171
      },
      {
       "nom": "Anna Kikina",
@@ -267,7 +267,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-07-14",
-      "jours": 170
+      "jours": 171
      },
      {
       "nom": "Joshua Kutryk",
@@ -275,7 +275,7 @@
       "agence": "ASC (Canada)",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 91
+      "jours": 92
      },
      {
       "nom": "Luke Delaney",
@@ -283,7 +283,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 91
+      "jours": 92
      },
      {
       "nom": "Sergey Teteryatnikov",
@@ -291,7 +291,7 @@
       "agence": "Roscosmos",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 91
+      "jours": 92
      },
      {
       "nom": "Jessica Watkins",
@@ -299,7 +299,7 @@
       "agence": "NASA",
       "role": "Ingénieur de vol",
       "depuis": "2026-10-01",
-      "jours": 91
+      "jours": 92
      }
     ],
     "equipage": 7
@@ -327,13 +327,13 @@
     "equipage": 2
    }
   ],
-  "le": "2027-01-01T08:21:03Z",
+  "le": "2027-01-01T17:26:12Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 4.33,
-  "le": "2027-01-01T06:00:00Z",
-  "max_24h": 4.33
+  "actuel": 2.67,
+  "le": "2027-01-01T15:00:00Z",
+  "max_24h": 4.67
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -343,7 +343,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 583,
+    "vues": 584,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -375,7 +375,7 @@
     "id": "ZR-UVnTj2No",
     "titre": "ECLIPSE 2026 : Les Mythes et Légendes avec l'astrophysicienne Yaël Nazé",
     "date": "2026-05-25",
-    "vues": 455,
+    "vues": 456,
     "court": false,
     "miniature": "miniatures/ZR-UVnTj2No.jpg"
    },
@@ -391,7 +391,7 @@
     "id": "-A9fYTqsLZc",
     "titre": "Explor'Espace 2025 🚀 (avec Jean-François Clervoy / Yaël Nazé / David Elbaz / François Forget)",
     "date": "2025-11-25",
-    "vues": 738,
+    "vues": 739,
     "court": false,
     "miniature": "miniatures/-A9fYTqsLZc.jpg"
    },
@@ -399,7 +399,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3303,
+    "vues": 3304,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -655,5 +655,8 @@
   "version": "1.7.2",
   "url": "https://damienesj38.github.io/Compteur-Exoplanetes/firmware/compteur-{rev}.bin"
  },
- "alertes": []
+ "alertes": [
+  "exoplanet.eu (compteur) : https://exoplanet.eu/scholar_api/counter/simple/ : <urlopen error timed out>",
+  "exoplanet.eu (accueil) : https://exoplanet.eu/home/ : <urlopen error timed out>"
+ ]
 }
