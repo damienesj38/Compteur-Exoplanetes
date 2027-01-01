@@ -39,10 +39,11 @@
   "2026-12-29": 8783,
   "2026-12-30": 8792,
   "2026-12-31": 8795,
-  "2027-01-01": 8795
+  "2027-01-01": 8795,
+  "2027-01-02": 8796
  },
- "dernier_total": 8795,
- "date_catalogue": "2026-12-31",
+ "dernier_total": 8796,
+ "date_catalogue": "2027-01-01",
  "source_compteur": "compteur",
  "lancements_cache": [
   {
@@ -176,22 +177,23 @@
   "chicxulub_asteroide": "2026-12-29",
   "vierge": "2026-12-30",
   "magnitudes_100": "2026-12-31",
-  "fond_diffus": "2027-01-01"
+  "fond_diffus": "2027-01-01",
+  "energie_noire": "2027-01-02"
  },
  "chiffre_courant": {
-  "date": "2027-01-01",
-  "id": "fond_diffus",
-  "valeur": "2,725",
-  "unite": "kelvins",
-  "legende": "Température du fond diffus cosmologique",
-  "texte": "Le rayonnement fossile du Big Bang est à 2,725 K, soit -270,4 °C.",
-  "explication": "Ce rayonnement a été découvert par hasard en 1965 par Arno Penzias et Robert Wilson, qui ont d'abord soupçonné des fientes de pigeon dans leur antenne. Il leur a valu le prix Nobel en 1978. Une petite partie de la « neige » des anciennes télévisions venait de ce rayonnement."
+  "date": "2027-01-02",
+  "id": "energie_noire",
+  "valeur": "68",
+  "unite": "%",
+  "legende": "Part de l'énergie noire dans l'Univers",
+  "texte": "L'énergie noire, qui accélère l'expansion, représenterait environ 68 % de l'Univers.",
+  "explication": "En 1998, deux équipes ont découvert, grâce aux supernovae lointaines, que l'expansion de l'Univers accélère, travaux récompensés par le prix Nobel 2011. La cause, baptisée énergie noire, reste inconnue. Des relevés récents, comme celui du projet DESI, laissent penser qu'elle pourrait varier avec le temps."
  },
  "derniere_variation": {
-  "le": "2026-12-31T18:46:22Z",
-  "de": 8792,
-  "a": 8795,
-  "nombre": 3
+  "le": "2027-01-01T23:38:37Z",
+  "de": 8795,
+  "a": 8796,
+  "nombre": 1
  },
  "espace": {
   "total": 10,
@@ -289,11 +291,11 @@
     "equipage": 3
    }
   ],
-  "le": "2027-01-01T17:26:12Z"
+  "le": "2027-01-01T23:38:37Z"
  },
  "kp": {
-  "actuel": 2.67,
-  "le": "2027-01-01T15:00:00Z",
+  "actuel": 4.67,
+  "le": "2027-01-01T21:00:00Z",
   "max_24h": 4.67
  },
  "exo_recentes": [
@@ -429,7 +431,7 @@
   }
  ],
  "exo_recentes_source": "exoplanet.eu",
- "exo_recentes_le": "2027-01-01T17:26:12Z",
+ "exo_recentes_le": "2027-01-01T23:38:37Z",
  "youtube_id": {
   "pour": "https://www.youtube.com/@Escalesouslesetoiles",
   "id": "UCYAvEsqVidlYJ80BLENCY0A"
@@ -458,7 +460,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 793,
+    "vues": 800,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -474,7 +476,7 @@
     "id": "ZR-UVnTj2No",
     "titre": "ECLIPSE 2026 : Les Mythes et Légendes avec l'astrophysicienne Yaël Nazé",
     "date": "2026-05-25",
-    "vues": 456,
+    "vues": 457,
     "court": false,
     "miniature": "miniatures/ZR-UVnTj2No.jpg"
    },
@@ -498,7 +500,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3304,
+    "vues": 3306,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -513,5 +515,5 @@
   ],
   "page": "https://www.youtube.com/@Escalesouslesetoiles/videos"
  },
- "youtube_le": "2027-01-01T17:26:12Z"
+ "youtube_le": "2027-01-01T23:38:37Z"
 }

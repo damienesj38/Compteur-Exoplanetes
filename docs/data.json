@@ -1,25 +1,21 @@
 {
  "version_format": 1,
- "genere_le": "2027-01-01T17:26:12Z",
+ "genere_le": "2027-01-01T23:38:37Z",
  "exoplanetes": {
-  "total": 8795,
+  "total": 8796,
   "libelle": "Objets extrasolaires confirmés",
-  "maj_catalogue": "2026-12-31",
+  "maj_catalogue": "2027-01-01",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 0,
-  "nouvelles_7j": 16,
-  "nouvelles_30j": 44,
+  "nouvelles_24h": 1,
+  "nouvelles_7j": 17,
+  "nouvelles_30j": 45,
   "derniere_variation": {
-   "le": "2026-12-31T18:46:22Z",
-   "de": 8792,
-   "a": 8795,
-   "nombre": 3
+   "le": "2027-01-01T23:38:37Z",
+   "de": 8795,
+   "a": 8796,
+   "nombre": 1
   },
   "historique_30j": [
-   {
-    "date": "2026-12-03",
-    "total": 8751
-   },
    {
     "date": "2026-12-04",
     "total": 8751
@@ -135,17 +131,21 @@
    {
     "date": "2027-01-01",
     "total": 8795
+   },
+   {
+    "date": "2027-01-02",
+    "total": 8796
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2027-01-01",
-  "id": "fond_diffus",
-  "valeur": "2,725",
-  "unite": "kelvins",
-  "legende": "Température du fond diffus cosmologique",
-  "texte": "Le rayonnement fossile du Big Bang est à 2,725 K, soit -270,4 °C.",
-  "explication": "Ce rayonnement a été découvert par hasard en 1965 par Arno Penzias et Robert Wilson, qui ont d'abord soupçonné des fientes de pigeon dans leur antenne. Il leur a valu le prix Nobel en 1978. Une petite partie de la « neige » des anciennes télévisions venait de ce rayonnement."
+  "date": "2027-01-02",
+  "id": "energie_noire",
+  "valeur": "68",
+  "unite": "%",
+  "legende": "Part de l'énergie noire dans l'Univers",
+  "texte": "L'énergie noire, qui accélère l'expansion, représenterait environ 68 % de l'Univers.",
+  "explication": "En 1998, deux équipes ont découvert, grâce aux supernovae lointaines, que l'expansion de l'Univers accélère, travaux récompensés par le prix Nobel 2011. La cause, baptisée énergie noire, reste inconnue. Des relevés récents, comme celui du projet DESI, laissent penser qu'elle pourrait varier avec le temps."
  },
  "lancements": [
   {
@@ -327,12 +327,12 @@
     "equipage": 2
    }
   ],
-  "le": "2027-01-01T17:26:12Z",
+  "le": "2027-01-01T23:38:37Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 2.67,
-  "le": "2027-01-01T15:00:00Z",
+  "actuel": 4.67,
+  "le": "2027-01-01T21:00:00Z",
   "max_24h": 4.67
  },
  "youtube": {
@@ -359,7 +359,7 @@
     "id": "ax0GIPI1bSw",
     "titre": "Les Exoplanètes : ces mondes incroyables qui existent ailleurs dans l’Univers  !",
     "date": "2026-10-28",
-    "vues": 793,
+    "vues": 800,
     "court": false,
     "miniature": "miniatures/ax0GIPI1bSw.jpg"
    },
@@ -375,7 +375,7 @@
     "id": "ZR-UVnTj2No",
     "titre": "ECLIPSE 2026 : Les Mythes et Légendes avec l'astrophysicienne Yaël Nazé",
     "date": "2026-05-25",
-    "vues": 456,
+    "vues": 457,
     "court": false,
     "miniature": "miniatures/ZR-UVnTj2No.jpg"
    },
@@ -399,7 +399,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3304,
+    "vues": 3306,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -655,8 +655,5 @@
   "version": "1.7.2",
   "url": "https://damienesj38.github.io/Compteur-Exoplanetes/firmware/compteur-{rev}.bin"
  },
- "alertes": [
-  "exoplanet.eu (compteur) : https://exoplanet.eu/scholar_api/counter/simple/ : <urlopen error timed out>",
-  "exoplanet.eu (accueil) : https://exoplanet.eu/home/ : <urlopen error timed out>"
- ]
+ "alertes": []
 }
