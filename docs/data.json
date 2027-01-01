@@ -1,14 +1,14 @@
 {
  "version_format": 1,
- "genere_le": "2026-12-31T18:46:22Z",
+ "genere_le": "2027-01-01T00:36:52Z",
  "exoplanetes": {
   "total": 8795,
   "libelle": "Objets extrasolaires confirmés",
   "maj_catalogue": "2026-12-31",
   "source": "exoplanet.eu (Observatoire de Paris)",
-  "nouvelles_24h": 3,
+  "nouvelles_24h": 0,
   "nouvelles_7j": 16,
-  "nouvelles_30j": 52,
+  "nouvelles_30j": 44,
   "derniere_variation": {
    "le": "2026-12-31T18:46:22Z",
    "de": 8792,
@@ -16,10 +16,6 @@
    "nombre": 3
   },
   "historique_30j": [
-   {
-    "date": "2026-12-02",
-    "total": 8751
-   },
    {
     "date": "2026-12-03",
     "total": 8751
@@ -135,17 +131,21 @@
    {
     "date": "2026-12-31",
     "total": 8795
+   },
+   {
+    "date": "2027-01-01",
+    "total": 8795
    }
   ]
  },
  "chiffre_du_jour": {
-  "date": "2026-12-31",
-  "id": "magnitudes_100",
-  "valeur": "100",
-  "unite": "fois",
-  "legende": "Écart d'éclat pour 5 magnitudes",
-  "texte": "Un écart de 5 magnitudes correspond à un éclat 100 fois plus faible ou plus fort.",
-  "explication": "En 1856, l'Anglais Norman Pogson a fixé cette règle pour rendre précis le vieux système d'Hipparque : chaque magnitude correspond à un facteur d'environ 2,5. Ainsi une étoile de magnitude 1 est 100 fois plus brillante qu'une étoile de magnitude 6."
+  "date": "2027-01-01",
+  "id": "fond_diffus",
+  "valeur": "2,725",
+  "unite": "kelvins",
+  "legende": "Température du fond diffus cosmologique",
+  "texte": "Le rayonnement fossile du Big Bang est à 2,725 K, soit -270,4 °C.",
+  "explication": "Ce rayonnement a été découvert par hasard en 1965 par Arno Penzias et Robert Wilson, qui ont d'abord soupçonné des fientes de pigeon dans leur antenne. Il leur a valu le prix Nobel en 1978. Une petite partie de la « neige » des anciennes télévisions venait de ce rayonnement."
  },
  "lancements": [
   {
@@ -313,7 +313,7 @@
       "agence": "CMSA (Chine)",
       "role": "Commandant",
       "depuis": "2026-11-25",
-      "jours": 36
+      "jours": 37
      },
      {
       "nom": "Wu Yi",
@@ -321,18 +321,18 @@
       "agence": "CMSA (Chine)",
       "role": "Opérateur",
       "depuis": "2026-11-25",
-      "jours": 36
+      "jours": 37
      }
     ],
     "equipage": 2
    }
   ],
-  "le": "2026-12-31T18:46:22Z",
+  "le": "2027-01-01T00:36:52Z",
   "corrige": true
  },
  "kp": {
-  "actuel": 3.67,
-  "le": "2026-12-31T18:00:00Z",
+  "actuel": 4.33,
+  "le": "2027-01-01T00:00:00Z",
   "max_24h": 5.0
  },
  "youtube": {
@@ -383,7 +383,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4405,
+    "vues": 4407,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -399,7 +399,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3300,
+    "vues": 3301,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
