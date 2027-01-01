@@ -1,6 +1,6 @@
 {
  "version_format": 1,
- "genere_le": "2027-01-01T00:36:52Z",
+ "genere_le": "2027-01-01T08:21:03Z",
  "exoplanetes": {
   "total": 8795,
   "libelle": "Objets extrasolaires confirmés",
@@ -327,13 +327,13 @@
     "equipage": 2
    }
   ],
-  "le": "2027-01-01T00:36:52Z",
+  "le": "2027-01-01T08:21:03Z",
   "corrige": true
  },
  "kp": {
   "actuel": 4.33,
-  "le": "2027-01-01T00:00:00Z",
-  "max_24h": 5.0
+  "le": "2027-01-01T06:00:00Z",
+  "max_24h": 4.33
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -399,7 +399,7 @@
     "id": "hZCfjanLWyE",
     "titre": "De pilote de chasse à astronaute français : l’incroyable parcours de Philippe Perrin",
     "date": "2025-09-15",
-    "vues": 3301,
+    "vues": 3303,
     "court": false,
     "miniature": "miniatures/hZCfjanLWyE.jpg"
    },
@@ -417,6 +417,45 @@
  "exo_recentes": {
   "source": "exoplanet.eu",
   "liste": [
+   {
+    "nom": "HD 81466 b",
+    "etoile": "TOI-4361",
+    "methode": "vitesses radiales",
+    "annee": 2026,
+    "masse_mj": 17.6,
+    "rayon_rj": 0.2369,
+    "periode_j": 26.479,
+    "distance_al": 320,
+    "ajoutee": "2026-12-31",
+    "description": "Mini-Neptune (2,7 fois le rayon de la Terre), fait le tour de son étoile en 26 jours.",
+    "type": "mini_neptune"
+   },
+   {
+    "nom": "TOI-4647 c",
+    "etoile": "TOI-4647",
+    "methode": "transit",
+    "annee": 2026,
+    "masse_mj": 3.97,
+    "rayon_rj": null,
+    "periode_j": 11.069,
+    "distance_al": null,
+    "ajoutee": "2026-12-31",
+    "description": "Géante gazeuse (4,0 fois la masse de Jupiter), fait le tour de son étoile en 11 jours.",
+    "type": "geante"
+   },
+   {
+    "nom": "TIC 65575657",
+    "etoile": "TIC 65575657",
+    "methode": "transit",
+    "annee": 2026,
+    "masse_mj": null,
+    "rayon_rj": 0.3274,
+    "periode_j": 5.188,
+    "distance_al": 332,
+    "ajoutee": "2026-12-31",
+    "description": "Mini-Neptune (3,7 fois le rayon de la Terre), fait le tour de son étoile en 5,2 jours.",
+    "type": "mini_neptune"
+   },
    {
     "nom": "LP 655-48 b",
     "etoile": "LP 655-48",
@@ -506,45 +545,6 @@
     "distance_al": null,
     "ajoutee": "2026-12-30",
     "description": "Planète de type Neptune (11,8 fois la masse de la Terre), fait le tour de son étoile en 5 ans.",
-    "type": "neptune"
-   },
-   {
-    "nom": "L 788-34 d",
-    "etoile": "GJ 4274",
-    "methode": "astrométrie",
-    "annee": 2026,
-    "masse_mj": 0.77,
-    "rayon_rj": null,
-    "periode_j": 5152.0,
-    "distance_al": 24,
-    "ajoutee": "2026-12-30",
-    "description": "Géante gazeuse (0,77 fois la masse de Jupiter), fait le tour de son étoile en 14 ans.",
-    "type": "geante"
-   },
-   {
-    "nom": "TOI-4647 b",
-    "etoile": "TOI-4647",
-    "methode": "transit",
-    "annee": 2026,
-    "masse_mj": 0.008,
-    "rayon_rj": 0.2427,
-    "periode_j": 8.836,
-    "distance_al": null,
-    "ajoutee": "2026-12-30",
-    "description": "Mini-Neptune (2,7 fois le rayon de la Terre), fait le tour de son étoile en 8,8 jours.",
-    "type": "mini_neptune"
-   },
-   {
-    "nom": "L 143-23 b",
-    "etoile": "L 143-23",
-    "methode": "astrométrie",
-    "annee": 2026,
-    "masse_mj": 0.057,
-    "rayon_rj": null,
-    "periode_j": 443.0,
-    "distance_al": 16,
-    "ajoutee": "2026-12-29",
-    "description": "Planète de type Neptune (18,1 fois la masse de la Terre), fait le tour de son étoile en 443 jours.",
     "type": "neptune"
    }
   ]
