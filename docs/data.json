@@ -1,10 +1,10 @@
 {
  "version_format": 1,
- "genere_le": "2027-01-02T06:17:31Z",
+ "genere_le": "2027-01-02T14:29:00Z",
  "exoplanetes": {
   "total": 8796,
   "libelle": "Objets extrasolaires confirmés",
-  "maj_catalogue": "2027-01-01",
+  "maj_catalogue": "2027-01-02",
   "source": "exoplanet.eu (Observatoire de Paris)",
   "nouvelles_24h": 1,
   "nouvelles_7j": 17,
@@ -327,13 +327,13 @@
     "equipage": 2
    }
   ],
-  "le": "2027-01-02T06:17:31Z",
+  "le": "2027-01-02T14:29:00Z",
   "corrige": true
  },
  "kp": {
   "actuel": 2.67,
-  "le": "2027-01-02T06:00:00Z",
-  "max_24h": 3.67
+  "le": "2027-01-02T12:00:00Z",
+  "max_24h": 3.0
  },
  "youtube": {
   "chaine": "Escale sous les étoiles",
@@ -343,7 +343,7 @@
     "id": "Y1JAV_RFPvU",
     "titre": "Fabrique ton propre compteur d'exoplanètes connecté ! 🪐",
     "date": "2026-12-06",
-    "vues": 584,
+    "vues": 585,
     "court": false,
     "miniature": "miniatures/Y1JAV_RFPvU.jpg"
    },
@@ -351,7 +351,7 @@
     "id": "twFPMU2tpUw",
     "titre": "ASTÉROÏDES : peut-on vraiment protéger la Terre d'un impact ? | Patrick Michel",
     "date": "2026-11-23",
-    "vues": 471,
+    "vues": 472,
     "court": false,
     "miniature": "miniatures/twFPMU2tpUw.jpg"
    },
@@ -383,7 +383,7 @@
     "id": "BhKCvW5uV3Q",
     "titre": "On observe Jupiter depuis Paris avec l’un des meilleurs astrophotographes au monde 🔭😯",
     "date": "2026-02-23",
-    "vues": 4407,
+    "vues": 4408,
     "court": false,
     "miniature": "miniatures/BhKCvW5uV3Q.jpg"
    },
@@ -655,8 +655,5 @@
   "version": "1.7.2",
   "url": "https://damienesj38.github.io/Compteur-Exoplanetes/firmware/compteur-{rev}.bin"
  },
- "alertes": [
-  "YouTube (vidéos longues) : https://www.youtube.com/feeds/videos.xml?playlist_id=UULFYAvEsqVidlYJ80BLENCY0A : HTTP Error 503: Service Unavailable",
-  "YouTube : https://www.youtube.com/feeds/videos.xml?channel_id=UCYAvEsqVidlYJ80BLENCY0A : HTTP Error 503: Service Unavailable"
- ]
+ "alertes": []
 }
